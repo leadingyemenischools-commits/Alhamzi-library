@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الحمزي الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family:'Tajawal',sans-serif; background:#f8f7f4; color:#1f2937; margin:0; }
+  .amiri { font-family:'Amiri',serif; }
+  .hidden { display:none !important; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; z-index:50; padding:16px; }
+  .modal-box { background:#fff; border-radius:16px; max-width:640px; width:100%; max-height:92vh; overflow-y:auto; padding:24px; }
+  .btn { padding:10px 20px; border-radius:10px; font-weight:700; cursor:pointer; border:none; }
+  .btn-primary { background:#166534; color:#fff; }
+  .btn-ghost { background:#f3f4f6; color:#374151; }
+  .btn-sm { padding:6px 12px; font-size:13px; }
+  .input { width:100%; padding:10px 14px; border:1px solid #d1d5db; border-radius:10px; margin-bottom:12px; background:#fff; box-sizing:border-box; }
+  .tab { padding:10px 18px; border-radius:999px; background:#fff; border:1px solid #e5e7eb; cursor:pointer; font-weight:700; white-space:nowrap; }
+  .tab.active { background:#166534; color:#fff; }
+  .card { background:#fff; border-radius:16px; box-shadow:0 2px 8px rgba(0,0,0,.06); overflow:hidden; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:12px 24px; border-radius:10px; z-index:100; max-width:90vw; text-align:center; }
+  .spinner { width:40px; height:40px; border:4px solid #e5e7eb; border-top-color:#166534; border-radius:50%; animation:spin 1s linear infinite; margin:40px auto; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  audio, video { width:100%; border-radius:10px; }
+  .quote-box { background:linear-gradient(135deg,#14532d,#166534); color:#fff; border-radius:16px; padding:28px; text-align:center; }
+  .liked { color:#dc2626 !important; }
+  .comment { background:#f9fafb; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+  .badge { display:inline-block; background:#dcfce7; color:#166534; font-size:11px; font-weight:700; padding:2px 10px; border-radius:999px; margin-bottom:6px; }
+  /* تنسيقات احتياطية تعمل فوراً دون انتظار ملفات خارجية */
+  .max-w-6xl{max-width:72rem}.mx-auto{margin-left:auto;margin-right:auto}
+  .px-4{padding-left:1rem;padding-right:1rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}
+  .py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}
+  .flex{display:flex}.items-center{align-items:center}.items-start{align-items:flex-start}
+  .justify-between{justify-content:space-between}.justify-end{justify-content:flex-end}
+  .gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.flex-wrap{flex-wrap:wrap}
+  .bg-white{background:#fff}.bg-green-50{background:#f0fdf4}.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+  .sticky{position:sticky}.top-0{top:0}.z-40{z-index:40}.overflow-x-auto{overflow-x:auto}
+  .grid{display:grid}.grid-cols-1{grid-template-columns:1fr}
+  @media(min-width:768px){.md\:grid-cols-2{grid-template-columns:1fr 1fr}}
+  .w-full{width:100%}.w-12{width:3rem}.h-12{height:3rem}.rounded-full{border-radius:9999px}
+  .rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.object-cover{object-fit:cover}
+  .border{border:1px solid #e5e7eb}.cursor-pointer{cursor:pointer}.text-center{text-align:center}
+  .text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}
+  .text-2xl{font-size:1.5rem}.text-4xl{font-size:2.25rem}
+  .font-bold{font-weight:700}.font-extrabold{font-weight:800}
+  .text-green-800{color:#166534}.text-green-900{color:#14532d}.text-green-700{color:#15803d}.text-green-200{color:#bbf7d0}
+  .text-gray-400{color:#9ca3af}.text-gray-500{color:#6b7280}.text-gray-700{color:#374151}.text-gray-800{color:#1f2937}
+  .text-red-600{color:#dc2626}
+  .leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-loose{line-height:2}
+  .whitespace-pre-line{white-space:pre-line}.block{display:block}
+  .mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}
+  .mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}
+  .my-4{margin-top:1rem;margin-bottom:1rem}.py-16{padding-top:4rem;padding-bottom:4rem}
+  .p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}
+  h1,h2,h3,p{margin:0}
+</style>
+</head>
+<body>
+
+<header class="bg-white shadow-sm sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <img id="logoImg" class="hidden w-12 h-12 rounded-full object-cover" alt="شعار المكتبة">
+      <span id="logoEmoji" class="text-4xl">📚</span>
+      <div>
+        <h1 class="amiri text-2xl font-bold text-green-800 leading-none">مكتبة الحمزي الإلكترونية</h1>
+        <p class="text-xs text-gray-500">علمٌ يُنتفع به، وأثرٌ يبقى</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 flex-wrap justify-end">
+      <span id="userName" class="hidden text-sm font-bold text-gray-700"></span>
+      <button id="adminBtn" class="btn btn-ghost btn-sm hidden" onclick="openAdmin()">إدارة الأعضاء</button>
+      <button id="loginBtn" class="btn btn-primary btn-sm" onclick="openModal('authModal')">تسجيل الدخول</button>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm hidden" onclick="logout()">خروج</button>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto" id="tabsBar"></div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-6">
+  <div class="mb-4">
+    <input id="searchInput" class="input" style="margin-bottom:4px" placeholder="🔍 ابحث في المكتبة: عنوان، كلمة، اسم كاتب..." oninput="onSearch(this.value)">
+    <p id="searchInfo" class="hidden text-sm text-green-800 font-bold"></p>
+  </div>
+  <div id="homeHero"></div>
+  <div class="flex items-center justify-between mb-4">
+    <h2 id="sectionTitle" class="text-xl font-extrabold text-green-900"></h2>
+    <button id="addBtn" class="btn btn-primary btn-sm hidden" onclick="openAdd()">+ نشر محتوى</button>
+  </div>
+  <div id="loading" class="spinner"></div>
+  <div id="postsList" class="grid grid-cols-1 md:grid-cols-2 gap-4 hidden"></div>
+  <p id="emptyMsg" class="hidden text-center text-gray-500 py-16 text-lg">لا يوجد محتوى هنا بعد</p>
+</main>
+
+<footer class="text-center text-gray-400 text-sm py-8">مكتبة الحمزي الإلكترونية © 2026</footer>
+
+<!-- تسجيل الدخول -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-extrabold" id="authTitle">تسجيل الدخول</h2>
+      <button onclick="closeModal('authModal')" class="text-2xl text-gray-400">✕</button>
+    </div>
+    <input id="authName" class="input hidden" placeholder="الاسم الكامل">
+    <input id="authEmail" class="input" type="email" placeholder="البريد الإلكتروني">
+    <input id="authPass" class="input" type="password" placeholder="كلمة المرور">
+    <button class="btn btn-primary w-full" onclick="submitAuth()" id="authSubmit">دخول</button>
+    <p class="text-center text-sm text-gray-500 mt-3">
+      <span id="authToggleText">ليس لديك حساب؟</span>
+      <a href="#" onclick="toggleAuth(event)" class="text-green-700 font-bold" id="authToggle">إنشاء حساب</a>
+    </p>
+  </div>
+</div>
+
+<!-- نشر / تعديل محتوى -->
+<div id="addModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-extrabold" id="addTitle">نشر محتوى</h2>
+      <button onclick="closeModal('addModal')" class="text-2xl text-gray-400">✕</button>
+    </div>
+    <input id="pTitle" class="input" placeholder="العنوان *">
+    <textarea id="pBody" class="input" rows="6" placeholder="النص / العبارة / الحكمة / المقال..."></textarea>
+    <label class="block text-sm font-bold mb-1">الوسائط (صورة، صوت، فيديو، PDF)</label>
+    <input id="pFile" class="input" type="file" accept="image/*,audio/*,video/*,application/pdf,.mp3,.wav,.ogg,.m4a,.opus,.mp4,.webm,.mov">
+    <label class="block text-sm font-bold mb-1">أو رابط خارجي (رابط سونو، يوتيوب، أو أي رابط)</label>
+    <input id="pLink" class="input" placeholder="https://...">
+    <button class="btn btn-primary w-full" id="saveBtn" onclick="savePost()">نشر</button>
+  </div>
+</div>
+
+<!-- عرض المحتوى والتعليقات -->
+<div id="postModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="flex justify-between items-start mb-3">
+      <h2 class="text-lg font-extrabold">المحتوى</h2>
+      <button onclick="closeModal('postModal')" class="text-2xl text-gray-400">✕</button>
+    </div>
+    <div id="postDetails"></div>
+    <hr class="my-4">
+    <h3 class="font-extrabold mb-3">التعليقات</h3>
+    <div id="commentsList"></div>
+    <div id="commentForm" class="hidden mt-3">
+      <textarea id="commentText" class="input" rows="2" placeholder="اكتب تعليقك..."></textarea>
+      <button class="btn btn-primary btn-sm" onclick="addComment()">إرسال التعليق</button>
+    </div>
+    <p id="commentLoginHint" class="text-sm text-gray-500 mt-3">سجّل دخولك للتعليق والإعجاب.</p>
+  </div>
+</div>
+
+<!-- إدارة الأعضاء (للمحرر فقط) -->
+<div id="adminModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-extrabold">إدارة الأعضاء والناشرين</h2>
+      <button onclick="closeModal('adminModal')" class="text-2xl text-gray-400">✕</button>
+    </div>
+    <label class="block text-sm font-bold mb-1">صورة شعار المكتبة</label>
+    <input id="logoFile" class="input" type="file" accept="image/*">
+    <button class="btn btn-ghost btn-sm mb-4" onclick="saveLogo()">حفظ الشعار</button>
+    <div id="usersList"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAvU6A68qQAq2F8Kv3GWXKwKKtxYrWjZXE",
+  authDomain: "hamzi-library.firebaseapp.com",
+  projectId: "hamzi-library",
+  storageBucket: "hamzi-library.firebasestorage.app",
+  messagingSenderId: "126156877952",
+  appId: "1:126156877952:web:7929afff61e9c71a3ef665"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.firestore(), storage = firebase.storage();
+
+const ADMIN_EMAIL = "admin@hamzi.library";
+const SECTIONS = [
+  { id:"home",     name:"🏠 الصفحة الرئيسية" },
+  { id:"hija",     name:"🎙️ قاعدة الهجاء اليمانية" },
+  { id:"nasheed",  name:"🎵 الأناشيد" },
+  { id:"videos",   name:"🎬 الفيديوهات العلمية" },
+  { id:"duas",     name:"🤲 الأدعية القرآنية" },
+  { id:"articles", name:"📰 المقالات" },
+  { id:"books",    name:"📖 الكتب" }
+];
+let posts = [], currentUser = null, userRole = "follower", userName = "";
+let activeSection = "home", editingId = null, openPostId = null, isSignup = false;
+let commentsUnsub = null, searchQuery = "";
+
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),3500); }
+function openModal(id){ document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function isEditor(){ return userRole==='editor'; }
+function canPublish(){ return userRole==='editor' || userRole==='publisher'; }
+function canManage(p){ return isEditor() || (userRole==='publisher' && p.authorId===currentUser.uid); }
+function onSearch(v){ searchQuery = v.trim(); render(); }
+
+db.collection('settings').doc('site').onSnapshot(d=>{
+  if(d.exists && d.data().logoUrl){
+    const img=document.getElementById('logoImg'); img.src=d.data().logoUrl; img.classList.remove('hidden');
+    document.getElementById('logoEmoji').classList.add('hidden');
+  }
+});
+
+const tabsBar=document.getElementById('tabsBar');
+SECTIONS.forEach(s=>{
+  const b=document.createElement('button'); b.className='tab'+(s.id==='home'?' active':''); b.textContent=s.name; b.dataset.id=s.id;
+  b.onclick=()=>{ activeSection=s.id; searchQuery=''; document.getElementById('searchInput').value='';
+    document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.id===s.id)); render(); };
+  tabsBar.appendChild(b);
+});
+
+db.collection('posts').orderBy('createdAt','desc').onSnapshot(snap=>{
+  posts = snap.docs.map(d=>({id:d.id,...d.data()}));
+  document.getElementById('loading').classList.add('hidden');
+  document.getElementById('postsList').classList.remove('hidden');
+  render();
+}, e=>{ console.error(e); toast('تعذر تحميل المحتوى، تحقق من قواعد Firestore'); });
+
+function mediaHtml(p){
+  if(!p.mediaUrl) return '';
+  const t=p.mediaType||'';
+  if(t.startsWith('image')) return `<img src="${p.mediaUrl}" class="w-full" style="max-height:340px;object-fit:cover">`;
+  if(t.startsWith('audio')) return `<div class="p-4 bg-green-50"><audio controls src="${p.mediaUrl}"></audio></div>`;
+  if(t.startsWith('video')) return `<video controls src="${p.mediaUrl}"></video>`;
+  if(t==='application/pdf') return `<div class="p-4"><a class="btn btn-primary btn-sm" href="${p.mediaUrl}" target="_blank" rel="noopener">فتح ملف PDF</a></div>`;
+  return `<div class="p-4"><a class="btn btn-ghost btn-sm" href="${p.mediaUrl}" target="_blank" rel="noopener">فتح الملف المرفق</a></div>`;
+}
+function linkHtml(p){
+  if(!p.link) return '';
+  const yt = p.link.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+  if(yt) return `<div class="p-2"><iframe class="w-full rounded-lg" style="aspect-ratio:16/9" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe></div>`;
+  return `<div class="p-3"><a class="btn btn-ghost btn-sm" href="${esc(p.link)}" target="_blank" rel="noopener">🔗 فتح الرابط الخارجي</a></div>`;
+}
+function sharePost(id, title){
+  const url = location.href.split('#')[0] + '#post=' + id;
+  if(navigator.share){ navigator.share({title: title||'مكتبة الحمزي الإلكترونية', url}).catch(()=>{}); }
+  else { navigator.clipboard.writeText(url); toast('تم نسخ رابط المحتوى، شاركه أينما تريد'); }
+}
+function copyLink(id){ navigator.clipboard.writeText(location.href.split('#')[0]+'#post='+id); toast('تم نسخ الرابط'); }
+
+function render(){
+  const searching = searchQuery.length > 0;
+  const sec = SECTIONS.find(s=>s.id===activeSection);
+  document.getElementById('sectionTitle').textContent = searching ? 'نتائج البحث' : sec.name;
+  document.getElementById('addBtn').classList.toggle('hidden', !canPublish());
+  const hero = document.getElementById('homeHero');
+  if(activeSection==='home' && !searching){
+    const q = posts.find(p=>p.section==='home' && p.body);
+    hero.innerHTML = q ? `<div class="quote-box mb-6"><p class="amiri text-2xl leading-relaxed">${esc(q.body)}</p><p class="mt-3 text-green-200 text-sm">— ${esc(q.authorName||'مكتبة الحمزي')}</p></div>` : '';
+  } else hero.innerHTML='';
+  const q = searchQuery.toLowerCase();
+  const list = searching
+    ? posts.filter(p=> ((p.title||'')+' '+(p.body||'')+' '+(p.authorName||'')).toLowerCase().includes(q))
+    : posts.filter(p=>p.section===activeSection);
+  const si = document.getElementById('searchInfo');
+  si.classList.toggle('hidden', !searching);
+  if(searching) si.textContent = 'وجدنا ' + list.length + ' نتيجة عن: ' + searchQuery;
+  const em = document.getElementById('emptyMsg');
+  em.textContent = searching ? 'لا توجد نتائج مطابقة لبحثك، جرّب كلمة أخرى' : 'لا يوجد محتوى هنا بعد';
+  em.classList.toggle('hidden', list.length>0);
+  document.getElementById('postsList').innerHTML = list.map(p=>{
+    const likes = p.likes||[];
+    const liked = currentUser && likes.includes(currentUser.uid);
+    const secName = (SECTIONS.find(s=>s.id===p.section)||{}).name || '';
+    return `<article class="card">
+      ${mediaHtml(p)}${linkHtml(p)}
+      <div class="p-4">
+        ${searching ? `<span class="badge">${secName}</span>` : ''}
+        <h3 class="font-extrabold text-lg cursor-pointer" onclick="showPost('${p.id}')">${esc(p.title)}</h3>
+        <p class="text-xs text-gray-400 mt-1">بقلم: ${esc(p.authorName||'')} ${p.createdAt&&p.createdAt.toDate ? '• '+p.createdAt.toDate().toLocaleDateString('ar') : ''}</p>
+        ${p.body?`<p class="text-gray-700 mt-2 leading-relaxed" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(p.body)}</p>`:''}
+        <div class="flex gap-2 mt-4 flex-wrap items-center">
+          <button class="btn btn-ghost btn-sm ${liked?'liked':''}" onclick="toggleLike('${p.id}')">❤️ ${likes.length}</button>
+          <button class="btn btn-ghost btn-sm" onclick="showPost('${p.id}')">💬 تعليق</button>
+          <button class="btn btn-ghost btn-sm" onclick="sharePost('${p.id}','${esc(p.title)}')">↗ مشاركة</button>
+          <button class="btn btn-ghost btn-sm" onclick="copyLink('${p.id}')">نسخ الرابط</button>
+          ${canManage(p)?`<button class="btn btn-ghost btn-sm" onclick="editPost('${p.id}')">تعديل</button>
+          <button class="btn btn-sm" style="background:#fee2e2;color:#b91c1c" onclick="deletePost('${p.id}')">حذف</button>`:''}
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+async function toggleLike(id){
+  if(!currentUser) return openModal('authModal');
+  const ref=db.collection('posts').doc(id);
+  const p=posts.find(x=>x.id===id); const likes=p.likes||[];
+  const upd = likes.includes(currentUser.uid) ? likes.filter(u=>u!==currentUser.uid) : [...likes, currentUser.uid];
+  await ref.update({likes:upd});
+}
+
+function showPost(id){
+  const p=posts.find(x=>x.id===id); if(!p) return;
+  openPostId=id;
+  document.getElementById('postDetails').innerHTML = `
+    ${mediaHtml(p)}${linkHtml(p)}
+    <h3 class="amiri text-2xl font-bold mt-3">${esc(p.title)}</h3>
+    <p class="text-xs text-gray-400 mt-1">بقلم: ${esc(p.authorName||'')}</p>
+    <p class="text-gray-800 mt-3 leading-loose whitespace-pre-line">${esc(p.body)}</p>
+    <div class="flex gap-2 mt-4 flex-wrap">
+      <button class="btn btn-ghost btn-sm" onclick="toggleLike('${p.id}')">❤️ ${(p.likes||[]).length}</button>
+      <button class="btn btn-ghost btn-sm" onclick="sharePost('${p.id}','${esc(p.title)}')">↗ مشاركة</button>
+      <button class="btn btn-ghost btn-sm" onclick="copyLink('${p.id}')">نسخ الرابط</button>
+    </div>`;
+  document.getElementById('commentForm').classList.toggle('hidden', !currentUser);
+  document.getElementById('commentLoginHint').classList.toggle('hidden', !!currentUser);
+  if(commentsUnsub) commentsUnsub();
+  commentsUnsub = db.collection('posts').doc(id).collection('comments').orderBy('createdAt','asc').onSnapshot(snap=>{
+    document.getElementById('commentsList').innerHTML = snap.docs.map(d=>{
+      const c=d.data();
+      const canDel = isEditor() || (currentUser && c.authorId===currentUser.uid);
+      return `<div class="comment"><b class="text-sm">${esc(c.authorName)}</b>
+        <p class="text-gray-700 text-sm mt-1">${esc(c.text)}</p>
+        ${canDel?`<button class="text-xs text-red-600 mt-1" onclick="deleteComment('${d.id}')">حذف التعليق</button>`:''}</div>`;
+    }).join('') || '<p class="text-gray-400 text-sm">لا تعليقات بعد، كن أول من يعلق</p>';
+  });
+  openModal('postModal');
+}
+async function addComment(){
+  const text=document.getElementById('commentText').value.trim();
+  if(!text) return;
+  await db.collection('posts').doc(openPostId).collection('comments').add({
+    text, authorId: currentUser.uid, authorName: userName||currentUser.email,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+  document.getElementById('commentText').value='';
+}
+async function deleteComment(cid){ await db.collection('posts').doc(openPostId).collection('comments').doc(cid).delete(); }
+
+function openAdd(){ editingId=null; document.getElementById('addTitle').textContent='نشر محتوى جديد';
+  ['pTitle','pBody','pLink'].forEach(i=>document.getElementById(i).value=''); document.getElementById('pFile').value=''; openModal('addModal'); }
+function editPost(id){ const p=posts.find(x=>x.id===id); if(!p) return; editingId=id;
+  document.getElementById('addTitle').textContent='تعديل المحتوى';
+  document.getElementById('pTitle').value=p.title||''; document.getElementById('pBody').value=p.body||'';
+  document.getElementById('pLink').value=p.link||''; openModal('addModal'); }
+async function savePost(){
+  const title=document.getElementById('pTitle').value.trim();
+  if(!title) return toast('العنوان إلزامي');
+  const btn=document.getElementById('saveBtn'); btn.disabled=true; btn.textContent='جارٍ النشر...';
+  try{
+    const data={ title, body:document.getElementById('pBody').value.trim(), link:document.getElementById('pLink').value.trim(), section: editingId ? (posts.find(x=>x.id===editingId)||{}).section||activeSection : activeSection };
+    const file=document.getElementById('pFile').files[0];
+    if(file){
+      const ref=storage.ref('media/'+Date.now()+'_'+file.name);
+      await ref.put(file); data.mediaUrl=await ref.getDownloadURL(); data.mediaType=file.type;
+    }
+    if(editingId){ await db.collection('posts').doc(editingId).update(data); toast('تم تحديث المحتوى'); }
+    else{ data.authorId=currentUser.uid; data.authorName=userName||currentUser.email; data.likes=[]; data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection('posts').add(data); toast('تم النشر بنجاح'); }
+    closeModal('addModal');
+  }catch(e){ toast('حدث خطأ: '+e.message); }
+  btn.disabled=false; btn.textContent='نشر';
+}
+async function deletePost(id){ if(!confirm('حذف هذا المحتوى نهائيًا؟')) return;
+  await db.collection('posts').doc(id).delete(); toast('تم الحذف'); }
+
+function toggleAuth(e){ e.preventDefault(); isSignup=!isSignup;
+  document.getElementById('authTitle').textContent=isSignup?'إنشاء حساب':'تسجيل الدخول';
+  document.getElementById('authSubmit').textContent=isSignup?'إنشاء الحساب':'دخول';
+  document.getElementById('authName').classList.toggle('hidden',!isSignup);
+  document.getElementById('authToggleText').textContent=isSignup?'لديك حساب بالفعل؟':'ليس لديك حساب؟';
+  document.getElementById('authToggle').textContent=isSignup?'تسجيل الدخول':'إنشاء حساب'; }
+async function submitAuth(){
+  const email=document.getElementById('authEmail').value.trim(), pass=document.getElementById('authPass').value, name=document.getElementById('authName').value.trim();
+  if(!email||!pass) return toast('أدخل البريد وكلمة المرور');
+  try{
+    if(isSignup){
+      const cred=await auth.createUserWithEmailAndPassword(email,pass);
+      const role = email===ADMIN_EMAIL ? 'editor' : 'follower';
+      await db.collection('users').doc(cred.user.uid).set({name:name||email,email,role,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      toast('تم إنشاء الحساب');
+    } else { await auth.signInWithEmailAndPassword(email,pass); toast('مرحبًا بعودتك'); }
+    closeModal('authModal');
+  }catch(e){ toast(firebaseError(e)); }
+}
+function firebaseError(e){ const m={'auth/wrong-password':'كلمة المرور غير صحيحة','auth/user-not-found':'لا يوجد حساب بهذا البريد','auth/email-already-in-use':'هذا البريد مسجل مسبقًا','auth/weak-password':'كلمة المرور ضعيفة، 6 أحرف على الأقل','auth/invalid-email':'البريد غير صحيح','auth/invalid-credential':'بيانات الدخول غير صحيحة'}; return m[e.code]||'حدث خطأ: '+e.message; }
+function logout(){ auth.signOut(); toast('تم تسجيل الخروج'); }
+
+auth.onAuthStateChanged(async user=>{
+  currentUser=user;
+  const loginBtn=document.getElementById('loginBtn'), logoutBtn=document.getElementById('logoutBtn'), un=document.getElementById('userName'), ab=document.getElementById('adminBtn');
+  if(user){
+    const doc=await db.collection('users').doc(user.uid).get();
+    userRole = doc.exists ? (doc.data().role||'follower') : (user.email===ADMIN_EMAIL?'editor':'follower');
+    userName = doc.exists ? (doc.data().name||user.email) : user.email;
+    const roleAr = userRole==='editor'?'المحرر':userRole==='publisher'?'ناشر':'متابع';
+    un.textContent = userName+' ('+roleAr+')'; un.classList.remove('hidden');
+    loginBtn.classList.add('hidden'); logoutBtn.classList.remove('hidden');
+    ab.classList.toggle('hidden', !isEditor());
+  } else { userRole='follower'; userName=''; un.classList.add('hidden'); loginBtn.classList.remove('hidden'); logoutBtn.classList.add('hidden'); ab.classList.add('hidden'); }
+  render();
+});
+
+function openAdmin(){
+  openModal('adminModal');
+  db.collection('users').onSnapshot(snap=>{
+    document.getElementById('usersList').innerHTML = snap.docs.map(d=>{
+      const u=d.data();
+      return `<div class="flex items-center justify-between border rounded-xl p-3 mb-2">
+        <div><b>${esc(u.name||u.email)}</b><p class="text-xs text-gray-500">${esc(u.email)}</p></div>
+        <select class="border rounded-lg p-2" onchange="setRole('${d.id}', this.value)">
+          <option value="follower" ${u.role==='follower'?'selected':''}>متابع</option>
+          <option value="publisher" ${u.role==='publisher'?'selected':''}>ناشر</option>
+          <option value="editor" ${u.role==='editor'?'selected':''}>محرر</option>
+          <option value="banned" ${u.role==='banned'?'selected':''}>محظور</option>
+        </select></div>`;
+    }).join('') || '<p class="text-gray-400">لا أعضاء بعد</p>';
+  });
+}
+async function setRole(uid, role){ await db.collection('users').doc(uid).update({role}); toast('تم تحديث الصلاحية'); }
+async function saveLogo(){
+  const f=document.getElementById('logoFile').files[0]; if(!f) return toast('اختر صورة الشعار أولًا');
+  const ref=storage.ref('logo/'+Date.now()+'_'+f.name); await ref.put(f);
+  await db.collection('settings').doc('site').set({logoUrl: await ref.getDownloadURL()},{merge:true});
+  toast('تم حفظ الشعار');
+}
+
+window.addEventListener('load', ()=>{
+  const m=location.hash.match(/post=([\w-]+)/);
+  if(m){ const iv=setInterval(()=>{ if(posts.length){ showPost(m[1]); clearInterval(iv); } },500); setTimeout(()=>clearInterval(iv),8000); }
+});
+</script>
+<script src="https://cdn.tailwindcss.com"></script>
+</body>
+</html>
