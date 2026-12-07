@@ -3,84 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبة الحمزي | المدارس اليمنية الرائدة</title>
+<title>مكتبة الحمزي الإلكترونية</title>
 <style>
-    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
-  body { margin: 0; background: #f4f6f8; color: #1f2937; }
-  header { background: linear-gradient(135deg, #14532d, #166534); color: #fff; padding: 40px 20px; text-align: center; }
-  header h1 { margin: 0 0 8px; font-size: 32px; }
-  header p { margin: 0; opacity: .9; }
-  .search { max-width: 600px; margin: 25px auto 0; }
-  .search input { width: 100%; padding: 14px 18px; border: none; border-radius: 30px; font-size: 16px; outline: none; }
-  main { max-width: 1100px; margin: 30px auto; padding: 0 16px 40px; }
-  h2 { color: #14532d; border-right: 5px solid #16a34a; padding-right: 10px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
-  .card h3 { margin-top: 0; color: #166534; }
-  .card a { display: inline-block; margin-top: 10px; background: #16a34a; color: #fff; padding: 8px 16px; border-radius: 20px; text-decoration: none; }
-  footer { background: #14532d; color: #fff; text-align: center; padding: 20px; }
+body{font-family:Arial,sans-serif;background:#f4f1ea;margin:0;color:#222}
+header{background:#5b3a1e;color:#fff;text-align:center;padding:25px 10px}
+header img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #e8d9c5;background:#fff}
+header h1{margin:10px 0 4px;font-size:28px}
+header p{margin:3px 0;color:#e8d9c5}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:#3e2712;padding:10px;position:sticky;top:0}
+nav button{background:#e8d9c5;border:0;padding:9px 13px;border-radius:20px;cursor:pointer;font-size:14px}
+nav button.on{background:#c9973f;color:#fff}
+.wrap{max-width:850px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.card h3{color:#5b3a1e;margin:4px 0}
+.meta{color:#888;font-size:12px}
+.body{white-space:pre-wrap;line-height:1.9}
+.actions button{margin:4px 2px;padding:6px 12px;border:1px solid #ddd;background:#faf7f1;border-radius:16px;cursor:pointer}
+input,textarea,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-family:inherit}
+.btn{background:#5b3a1e;color:#fff;border:0;padding:11px 20px;border-radius:8px;cursor:pointer;margin:3px 0}
+.btn2{background:#c9973f;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;margin:2px}
+audio,video,iframe{width:100%;margin-top:8px;border:0}
+iframe{height:300px;border-radius:8px}
+img.post{width:100%;border-radius:8px;margin-top:8px}
+.comment{background:#f7f3ec;padding:7px 10px;border-radius:8px;margin-top:6px;font-size:14px}
+.hidden{display:none}
+.pubrow{display:flex;justify-content:space-between;align-items:center;background:#f7f3ec;padding:8px;border-radius:8px;margin:5px 0}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-  <h1>📚 مكتبة الحمزي</h1>
-  <p>المكتبة الرقمية للمدارس اليمنية الرائدة</p>
-  <div class="search">
-    <input type="text" placeholder="ابحث عن كتاب أو درس...">
-  </div>
+<img id="logo" src="https://via.placeholder.com/240x240?text=الحمزي" alt="شعار مكتبة الحمزي الإلكترونية">
+<h1>مكتبة الحمزي الإلكترونية</h1>
+<p>العلم نور، والمعرفة طريق الهدى</p>
+<p id="userBar"></p>
 </header>
 
-<main>
-  <h2>المراحل الدراسية</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>المرحلة الابتدائية</h3>
-      <p>كتب ودروس الصفوف من الأول إلى السادس</p>
-      <a href="#">تصفح الكتب</a>
-    </div>
-    <div class="card">
-      <h3>المرحلة الإعدادية</h3>
-      <p>كتب ودروس الصفوف من السابع إلى التاسع</p>
-      <a href="#">تصفح الكتب</a>
-    </div>
-    <div class="card">
-      <h3>المرحلة الثانوية</h3>
-      <p>كتب ودروس الصفوف من العاشر إلى الثاني عشر</p>
-      <a href="#">تصفح الكتب</a>
-    </div>
-  </div>
+<nav id="tabs"></nav>
 
-  <h2>أقسام المكتبة</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>القرآن الكريم والتربية الإسلامية</h3>
-      <a href="#">تصفح القسم</a>
-    </div>
-    <div class="card">
-      <h3>اللغة العربية</h3>
-      <a href="#">تصفح القسم</a>
-    </div>
-    <div class="card">
-      <h3>الرياضيات</h3>
-      <a href="#">تصفح القسم</a>
-    </div>
-    <div class="card">
-      <h3>العلوم</h3>
-      <a href="#">تصفح القسم</a>
-    </div>
-    <div class="card">
-      <h3>اللغة الإنجليزية</h3>
-      <a href="#">تصفح القسم</a>
-    </div>
-    <div class="card">
-      <h3>الاجتماعيات</h3>
-      <a href="#">تصفح القسم</a>
-    </div>
-  </div>
-</main>
+<div class="wrap">
+<div class="card">
+<h3>تسجيل الدخول</h3>
+<input id="u" placeholder="اسم المستخدم">
+<input id="p" type="password" placeholder="كلمة المرور">
+<button class="btn" onclick="login()">دخول</button>
+<button class="btn2" onclick="logout()">خروج</button>
+<p class="meta">المحرر المالك: المستخدم admin وكلمة المرور 1234، ويمكن تغييرها من لوحة التحكم.</p>
+</div>
 
-<footer>
-  <p>مكتبة الحمزي © 2026 - المدارس اليمنية الرائدة</p>
-</footer>
-</body>
-</html>
+<div class="card hidden" id="adminBox">
+<h3>لوحة تحكم المحرر المالك</h3>
+<input id="newLogo" placeholder="رابط صورة / شعار المكتبة">
+<button class="btn" onclick="setLogo()">تغيير الصورة</button>
+<input id="newPass" placeholder="كلمة مرور جديدة للمحرر">
+<button class="btn" onclick="setPass()">تغيير كلمة المرور</button>
+<hr>
+<h4>إدارة الناشرين</h4>
+<input id="pubName" placeholder="اسم ناشر جديد">
+<input id="pubPass" placeholder="كلمة مرور الناشر">
+<button class="btn" onclick="addPub()">إضافة ناشر</button>
+<div id="pubList"></div>
+</div>
+
+<div class="card hidden" id="postBox">
+<h3>نشر محتوى جديد</h3>
+<select id="sec" onchange="adjustArea()"></select>
+<input id="title" placeholder="العنوان">
+<textarea id="body" rows="5" placeholder="النص / العبارة / الحكمة / المقال"></textarea>
+<input id="media" placeholder="رابط صورة أو صوت أو فيديو أو يوتيوب أو سونو (اختياري)">
+<button class="btn" onclick="addPost()">نشر</button>
+</div>
+
+<div id="feed"></div>
+</div>
+<footer>مكتبة الحمزي الإلكترونية © 2026</footer>
+
+<script>
+const sections=["الصفحة الرئيسية","قاعدة الهجاء اليمانية","الأناشيد","الفيديوهات العلمية","الأدعية القرآنية","المقالات"];
+let cur=sections[0];
+let db=JSON.parse(localStorage.getItem("hamzi2")||"null")||{logo:"",adminPass:"1234",pubs:[],posts:[
+{id:1,sec:sections[0],title:"حكمة اليوم",body:"العلم في الصغر كالنقش على الحجر، وفي الكبر كالنقش على الماء.",media:"",author:"المحرر",likes:0,comments:[]},
+{id:2,sec:sections[0],title:"قول مأثور",body:"من جد وجد، ومن زرع حصد.",media:"",author:"المحرر",likes:0,comments:[]},
+{id:3,sec:sections[4],title:"دعاء قرآني",body:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",media:"",author:"المحرر",likes:0,comments:[]}
+]};
+let me=JSON.parse(sessionStorage.getItem("me2")||"null");
+function save(){localStorage.setItem("hamzi2",JSON.stringify(db))}
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function isAdmin(){return me&&me.role=="admin"}
+function canPost(){return me&&(me.role=="admin"||me.role=="pub")}
+function own(x){return isAdmin()||(me&&me.name==x.author)}
+function mediaHTML(m){
+ if(!m)return"";
+ m=m.trim();
+ if(/\.(mp3|wav|ogg|m4a)$/i.test(m))return `<audio controls src="${esc(m)}"></audio>`;
+ if(/\.(mp4|webm)$/i.test(m))return `<video controls src="${esc(m)}"></video>`;
+ let yt=m.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+ if(yt)return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`;
+ let sn=m.match(/suno\.com\/(?:song\/)?([\w-]+)/);
+ if(sn)return `<iframe src="https://suno.com/embed/${sn[1]}"></iframe><p><a href="${esc(m)}" target="_blank">فتح النشيد في سونو</a></p>`;
+ if(/\.(jpg|jpeg|png|gif|webp)$/i.test(m))return `<img class="post" src="${esc(m)}">`;
+ return `<p><a href="${esc(m)}" target="_blank">فتح الرابط</a></p>`;
+}
+function render(){
+ document.getElementById("tabs").innerHTML=sections.map(s=>`<button class="${s==cur?'on':''}" onclick="cur='${s}';render()">${s}</button>`).join("");
+ document.getElementById("sec").innerHTML=sections.map(s=>`<option ${s==cur?'selected':''}>${s}</option>`).join("");
+ if(db.logo)document.getElementById("logo").src=db.logo;
+ document.getElementById("userBar").textContent=me?("مرحبًا "+me.name+" ("+(me.role=="admin"?"المحرر المالك":"ناشر")+")"):"أنت تتصفح كمتابع";
+ document.getElementById("adminBox").classList.toggle("hidden",!isAdmin());
+ document.getElementById("postBox").classList.toggle("hidden",!canPost());
+ document.getElementById("pubList").innerHTML=db.pubs.map((x,i)=>`<div class="pubrow"><span>${esc(x.name)} ${x.banned?"(محظور)":""}</span><span><button class="btn2" onclick="toggleBan(${i})">${x.banned?"رفع الحظر":"حظر"}</button><button class="btn2" onclick="delPub(${i})">حذف</button></span></div>`).join("")||'<p class="meta">لا يوجد ناشرون بعد.</p>';
+ const list=db.posts.filter(x=>x.sec==cur);
+ document.getElementById("feed").innerHTML=list.length?list.map(x=>`
+ <div class="card">
+ <div class="meta">${esc(x.sec)} • نشر: ${esc(x.author)}</div>
+ <h3>${esc(x.title)}</h3>
+ <div class="body">${esc(x.body)}</div>
+ ${mediaHTML(x.media)}
+ <div class="actions">
+ <button onclick="like(${x.id})">❤️ إعجاب (${x.likes})</button>
+ <button onclick="copyPost(${x.id})">📋 نسخ المحتوى</button>
+ <button onclick="copyLink()">🔗 نسخ الرابط</button>
+ <button onclick="shareWA(${x.id})">مشاركة واتساب</button>
+ <button onclick="shareFB()">مشاركة فيسبوك</button>
+ ${own(x)?`<button onclick="editPost(${x.id})">✏️ تعديل</button><button onclick="delPost(${x.id})">🗑 حذف</button>`:""}
+ </div>
+ <input id="c${x.id}" placeholder="اكتب تعليقًا...">
+ <button class="btn" onclick="comment(${x.id})">تعليق</button>
+ ${x.comments.map(c=>`<div class="comment"><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join("")}
+ </div>`).join(""):'<div class="card">لا يوجد محتوى بعد في هذه النافذة.</div>';
+ adjustArea();
+}
+function adjustArea(){document.getElementById("body").rows=(document.getElementById("sec").value=="المقالات")?14:5}
+function find(id){return db.posts.find(x=>x.id==id)}
+function login(){
+ const u=document.getElementById("u").value.trim(),p=document.getElementById("p").value;
+ if(u=="admin"&&p==db.adminPass)me={name:"المحرر",role:"admin"};
+ else{const f=db.pubs.find(x=>x.name==u&&x.pass==p);if(!f)return alert("بيانات الدخول غير صحيحة");if(f.banned)return alert("هذا الحساب محظور من المحرر");me={name:f.name,role:"pub"}}
+ sessionStorage.setItem("me2",JSON.stringify(me));render();
+}
+function logout(){me=null;sessionStorage.removeItem("me2");render()}
+function setLogo(){db.logo=document.getElementById("newLogo").value.trim();save();render()}
+function setPass(){const v=document.getElementById("newPass").value.trim();if(v){db.adminPass=v;save();alert("تم تغيير كلمة المرور")}}
+function addPub(){const n=pubName.value.trim(),p=pubPass.value.trim
