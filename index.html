@@ -16,12 +16,14 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px}
 .headRow{display:flex;align-items:center;justify-content:center;gap:10px}
 #editorPhotoSmall{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
 #photoFallback{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px}
-#menuBtn{position:fixed;top:10px;left:10px;z-index:50;width:36px;height:36px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;line-height:1;display:none;padding:0}
-#settingsPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;overflow:auto;padding:12px}
-#settingsPanel .box{background:var(--card);border-radius:16px;padding:14px;max-width:520px;margin:16px auto;font-size:14px}
-#settingsPanel h3{color:var(--gold);margin:14px 0 6px;font-size:15px}
-.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.swatch{border:2px solid rgba(255,255,255,.35);border-radius:10px;height:40px;color:#fff;font-size:10px;font-weight:bold;padding:2px}
+#menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:36px;height:36px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;line-height:1;display:none;padding:0}
+#settingsPanel{display:none;position:fixed;top:54px;left:10px;z-index:65;width:min(340px,92vw);max-height:82vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px;font-size:13px}
+#settingsPanel h3{color:var(--gold);margin:12px 0 6px;font-size:14px}
+#panelHead{display:flex;align-items:center;justify-content:space-between}
+#panelHead h3{margin:0}
+#panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff;font-size:15px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.swatch{border:2px solid rgba(255,255,255,.35);border-radius:9px;height:34px;color:#fff;font-size:10px;font-weight:bold;padding:2px}
 .swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 2px #fbbf24}
 #loginBar{background:var(--card);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #loginBar button{padding:9px 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px}
@@ -32,16 +34,16 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px}
 section{display:none;padding:14px}
 section.active{display:block}
 section h2{margin:4px 0 12px;font-size:20px;color:var(--gold)}
-.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative}
 .card h3{margin:0 0 6px;font-size:16px;line-height:1.6}
 .card p{color:#e7f5ee;font-size:14px;line-height:1.9;white-space:pre-line}
 .card img{width:100%;border-radius:12px}
-audio,video,iframe{width:100%;margin:10px 0;border-radius:12px;border:0}
-input,textarea,select{width:100%;padding:12px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
+audio,video,iframe{width:100%;margin:8px 0;border-radius:12px;border:0;background:#000}
+input,textarea,select{width:100%;padding:11px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
 textarea{min-height:120px}
-.btn{width:100%;padding:13px;margin:5px 0;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:bold}
+.btn{width:100%;padding:12px;margin:5px 0;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:bold}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.row button{flex:1;min-width:100px;padding:10px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
+.row button{flex:1;min-width:90px;padding:10px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
 .date{color:var(--gold);font-size:12px}
 .comment{background:var(--bg);border-radius:10px;padding:9px;margin:6px 0;font-size:13px}
 .hidden{display:none}
@@ -53,10 +55,17 @@ textarea{min-height:120px}
 .hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
 .waiting{color:var(--soft);font-size:13px}
 .badge{background:var(--accent);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px}
-.pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
-.pubCard .pname{font-weight:bold;font-size:15px;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card)}
+.mediaBox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
+.mediaBar{display:flex;gap:6px;flex-wrap:wrap}
+.mediaBar button{flex:1;min-width:64px;padding:9px 4px;border:none;border-radius:9px;background:var(--card);color:var(--gold);font-size:13px;font-weight:bold}
+.mediaBar .playBtn{background:var(--accent);color:#fff}
+.mediaBar .closeBtn{background:#7f1d1d;color:#fff}
+.ownerBar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.ownerBar button{flex:1;min-width:62px;padding:8px 3px;border:none;border-radius:9px;background:#111827;color:#fbbf24;font-size:12px}
+.pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0}
+.pubCard .pname{font-weight:bold;font-size:14px;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card)}
 .sgroup{margin-top:8px}
-.sgroup .gtitle{font-size:13px;color:var(--gold);margin-bottom:4px}
+.sgroup .gtitle{font-size:12px;color:var(--gold);margin-bottom:4px}
 .sbtns{display:flex;gap:6px}
 .sbtns button{flex:1;padding:7px 2px;border-radius:8px;border:2px solid rgba(255,255,255,.3);font-size:12px;font-weight:bold;color:#fff}
 .sbtns button.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
@@ -66,16 +75,16 @@ textarea{min-height:120px}
 .bOrange{background:#ea580c}
 .bBlood{background:#7f1d1d}
 .banRow{display:flex;gap:6px;align-items:center;margin-top:6px}
-.banRow input{margin:0;padding:9px;font-size:13px}
-.banRow span{font-size:12px;color:var(--soft);white-space:nowrap}
-.banApply{width:100%;margin-top:6px;padding:10px;border:none;border-radius:9px;background:#374151;color:#fbbf24;font-size:13px;font-weight:bold}
-.finalBan{width:100%;margin-top:8px;padding:12px;border:2px solid #fca5a5;border-radius:10px;background:linear-gradient(180deg,#b91c1c,#450a0a);color:#fff;font-size:15px;font-weight:bold}
-.unban{width:100%;margin-top:6px;padding:9px;border:none;border-radius:9px;background:#065f46;color:#a7f3d0;font-size:13px}
+.banRow input{margin:0;padding:8px;font-size:12px}
+.banRow span{font-size:11px;color:var(--soft);white-space:nowrap}
+.banApply{width:100%;margin-top:6px;padding:9px;border:none;border-radius:9px;background:#374151;color:#fbbf24;font-size:12px;font-weight:bold}
+.finalBan{width:100%;margin-top:8px;padding:11px;border:2px solid #fca5a5;border-radius:10px;background:linear-gradient(180deg,#b91c1c,#450a0a);color:#fff;font-size:14px;font-weight:bold}
+.unban{width:100%;margin-top:6px;padding:8px;border:none;border-radius:9px;background:#065f46;color:#a7f3d0;font-size:12px}
 .statusLine{font-size:12px;color:#fca5a5;margin-top:6px}
 </style>
 </head>
 <body>
-<button id="menuBtn" onclick="toggleSettings(true)">☰</button>
+<button id="menuBtn" onclick="toggleSettings()">☰</button>
 <header>
 <div class="headRow">
 <img id="editorPhotoSmall" alt="صورة المحرر">
@@ -97,8 +106,10 @@ textarea{min-height:120px}
 <div id="nav"></div>
 
 <div id="settingsPanel">
-<div class="box">
-<h3 style="margin-top:0" id="panelTitle">☰ الإعدادات</h3>
+<div id="panelHead">
+<h3 id="panelTitle">☰ الإعدادات</h3>
+<button id="panelClose" onclick="toggleSettings(false)">✕</button>
+</div>
 <div id="editorOnly">
 <h3>🎨 ألوان المكتبة</h3>
 <div class="swatches" id="swatches"></div>
@@ -115,7 +126,6 @@ textarea{min-height:120px}
 <h3>⚖️ قائمة العقوبات</h3>
 <div id="pubList"></div>
 <button class="btn" style="background:#374151" onclick="toggleSettings(false)">إغلاق</button>
-</div>
 </div>
 
 <section id="sec-home">
@@ -229,6 +239,7 @@ var publishers=JSON.parse(localStorage.getItem('publishers')||'[]');
 var mails=JSON.parse(localStorage.getItem('mails')||'[]');
 var data=JSON.parse(localStorage.getItem('library')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
 var sections=[['home','🏠 الرئيسية'],['spelling','🎙️ الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات'],['mail','📬 بريد المكتبة']];
+var openPlayers={};
 
 var ARCHIVE=[
 ['حي في قلوبنا (1)','3:45','2026-12-01'],['حي في قلوبنا(2)','3:45','2026-12-01'],['حي في قلوبنا(3)','3:57','2026-12-01'],['حي في قلوبنا(4)','3:45','2026-12-01'],['حي عند ربه ما مات(1)','3:24','2026-12-01'],['حي عند ربه ما مات(2)','3:33','2026-12-01'],['رجال العهد(1)','2:47','2026-12-01'],['رجال العهد(2)','2:34','2026-12-01'],['رجال العهد(3)','2:21','2026-12-01'],['رجال العهد(4)','2:04','2026-12-01'],['حي في قلبيا - عبد المجيد الحمزي(1)','3:21','2026-12-01'],['حي في قلبيا - عبد المجيد الحمزي(2)','3:09','2026-12-01'],['يا أم الشهيد نامي قريرة - عبد المجيد الحمزي(1)','5:32','2026-12-01'],['يا أم الشهيد نامي قريرة - عبد المجيد الحمزي(2)','6:24','2026-12-01'],['يا يمّه ابنج حي - عبد المجيد الحمزي(2)','3:45','2026-12-01'],
@@ -283,7 +294,10 @@ function renderSwatches(){
 }
 function toggleSettings(open){
  if(!user)return;
- document.getElementById('settingsPanel').style.display=open?'block':'none';
+ var panel=document.getElementById('settingsPanel');
+ var show=(open===undefined)?(panel.style.display!=='block'):open;
+ panel.style.display=show?'block':'none';
+ if(!show)return;
  document.getElementById('editorOnly').style.display=isEditor()?'block':'none';
  document.getElementById('panelTitle').textContent=isEditor()?'☰ إعدادات المحرر':'☰ قائمة العقوبات (للعرض فقط)';
  if(isEditor()){document.getElementById('setName').value=localStorage.getItem('libName')||'مكتبة الحمزي الإلكترونية';renderSwatches();}
@@ -313,38 +327,79 @@ function buildNav(){
  document.getElementById('menuBtn').style.display=user?'block':'none';
 }
 function show(id,btn){
+ closeAllPlayers();
  document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
  document.getElementById('sec-'+id).classList.add('active');
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.remove('active');});
  if(btn)btn.classList.add('active');
  window.scrollTo(0,0);
 }
-function mediaHTML(p){
+function playerHTML(p){
  var h='';
  if(p.img)h+='<img src="'+p.img+'">';
  if(p.url){
   var m=p.url.match(/suno\.com\/song\/([A-Za-z0-9-]+)/);
-  if(m)h+='<iframe height="240" src="https://suno.com/embed/'+m[1]+'" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
-  else if(/\.(mp3|wav|m4a|ogg)/i.test(p.url)||p.url.indexOf('data:audio')===0)h+='<audio controls src="'+p.url+'"></audio>';
-  else if(/\.(mp4|webm)/i.test(p.url)||p.url.indexOf('data:video')===0)h+='<video controls src="'+p.url+'"></video>';
+  if(m)h+='<iframe height="330" src="https://suno.com/embed/'+m[1]+'" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+  else if(/\.(mp3|wav|m4a|ogg)/i.test(p.url)||p.url.indexOf('data:audio')===0)h+='<audio controls autoplay src="'+p.url+'"></audio>';
+  else if(/\.(mp4|webm)/i.test(p.url)||p.url.indexOf('data:video')===0)h+='<video controls autoplay src="'+p.url+'"></video>';
   else if(p.url.indexOf('data:image')===0)h+='<img src="'+p.url+'">';
-  else if(p.url.indexOf('youtube')>-1||p.url.indexOf('youtu.be')>-1){var id=(p.url.split('v=')[1]||p.url.split('/').pop()).split('&')[0];h+='<iframe height="230" src="https://www.youtube.com/embed/'+id+'" allowfullscreen></iframe>';}
+  else if(p.url.indexOf('youtube')>-1||p.url.indexOf('youtu.be')>-1){var id=(p.url.split('v=')[1]||p.url.split('/').pop()).split('&')[0];h+='<iframe height="260" src="https://www.youtube.com/embed/'+id+'" allowfullscreen></iframe>';}
   else h+='<p><a href="'+p.url+'" target="_blank" style="color:var(--gold)">▶ فتح الرابط / الاستماع</a></p>';
- } else h+='<p class="waiting">⏳ بانتظار إضافة الرابط</p>';
+ }
  return h;
 }
+function mediaBox(sec,i,p){
+ var key=sec+'-'+i;
+ if(!p.url&&!p.img)return '<p class="waiting">⏳ بانتظار إضافة الرابط</p>';
+ var open=openPlayers[key];
+ var bar='<div class="mediaBar">'
+ +(open?'<button class="closeBtn" onclick="closePlayer(\''+sec+'\','+i+')">✕ إغلاق</button>'
+       :'<button class="playBtn" onclick="openPlayer(\''+sec+'\','+i+')">▶ فتح المشغّل</button>')
+ +'<button onclick="reloadPlayer(\''+sec+'\','+i+')">🔁 إعادة</button>'
+ +'<button onclick="fullPlayer(\''+sec+'\','+i+')">⛶ تكبير</button>'
+ +(p.url?'<button onclick="window.open(\''+p.url.replace(/'/g,'')+'\',\'_blank\')">🔗 خارجي</button>':'')
+ +'</div>';
+ return '<div class="mediaBox" id="box-'+key+'">'+bar+'<div id="player-'+key+'">'+(open?playerHTML(p):'')+'</div></div>';
+}
+function openPlayer(sec,i){openPlayers[sec+'-'+i]=true;render(sec);}
+function closePlayer(sec,i){
+ var box=document.getElementById('player-'+sec+'-'+i);
+ if(box){box.querySelectorAll('audio,video').forEach(function(m){m.pause();});}
+ openPlayers[sec+'-'+i]=false;render(sec);
+}
+function reloadPlayer(sec,i){openPlayers[sec+'-'+i]=true;render(sec);}
+function fullPlayer(sec,i){
+ openPlayers[sec+'-'+i]=true;render(sec);
+ var box=document.getElementById('box-'+sec+'-'+i);
+ if(box&&box.requestFullscreen)box.requestFullscreen();
+}
+function closeAllPlayers(){openPlayers={};}
 function render(sec){
  var el=document.getElementById(sec+'List');if(!el)return;
- var items=data[sec].map(function(p,i){return{p:p,i:i};});
- if(sec==='anasheed')items.sort(function(a,b){return (a.p.date||'').localeCompare(b.p.date||'');});
+ var items=data[sec].map(function(p,i){return{p:p,i:i};}).filter(function(x){return isEditor()||!x.p.hiddenPost;});
+ items.sort(function(a,b){
+  if((b.p.pinned?1:0)!==(a.p.pinned?1:0))return (b.p.pinned?1:0)-(a.p.pinned?1:0);
+  if(sec==='anasheed')return (a.p.date||'').localeCompare(b.p.date||'');
+  return a.i-b.i;
+ });
  el.innerHTML=items.map(function(x){
   var p=x.p,i=x.i;
   var comments=(p.comments||[]).map(function(c){return '<div class="comment"><b>'+c.by+':</b> '+c.text+'</div>';}).join('');
-  return '<div class="card"><div class="date">'+p.date+' | '+p.author+'</div><h3>'+p.title+'</h3>'
-  +(p.duration?'<p>المدة: '+p.duration+'</p>':'')+mediaHTML(p)+'<p>'+(p.text||'')+'</p>'
+  var owner='';
+  if(canManage(p)){
+   owner='<div class="ownerBar">'
+   +'<button onclick="pinPost(\''+sec+'\','+i+')">'+(p.pinned?'📌 إلغاء التثبيت':'📌 تثبيت')+'</button>'
+   +'<button onclick="hidePost(\''+sec+'\','+i+')">'+(p.hiddenPost?'👁️ إظهار':'👁️ إخفاء')+'</button>'
+   +'<button onclick="editPost(\''+sec+'\','+i+')">✏️ تعديل</button>'
+   +'<button onclick="movePost(\''+sec+'\','+i+',-1)">⬆️ رفع</button>'
+   +'<button onclick="movePost(\''+sec+'\','+i+',1)">⬇️ خفض</button>'
+   +'<button onclick="delPost(\''+sec+'\','+i+')">🗑️ حذف</button></div>';
+  }
+  return '<div class="card"><div class="date">'+p.date+' | '+p.author+(p.pinned?' <span class="badge">📌 مثبّت</span>':'')+(p.hiddenPost?' <span class="badge">مخفي</span>':'')+'</div><h3>'+p.title+'</h3>'
+  +(p.duration?'<p>المدة: '+p.duration+'</p>':'')+mediaBox(sec,i,p)+'<p>'+(p.text||'')+'</p>'
   +'<div class="row"><button onclick="likePost(\''+sec+'\','+i+')">❤️ إعجاب ('+(p.likes||0)+')</button>'
   +'<button onclick="sharePost(\''+sec+'\','+i+')">مشاركة</button><button onclick="copyPost(\''+sec+'\','+i+')">نسخ الرابط</button></div>'
-  +(canManage(p)?'<div class="row"><button onclick="editLink(\''+sec+'\','+i+')">إضافة / تعديل الرابط</button><button onclick="delPost(\''+sec+'\','+i+')">حذف</button></div>':'')
+  +owner
   +'<div>'+comments+'</div><input id="cm-'+sec+'-'+i+'" placeholder="اكتب تعليقاً"><button class="btn" onclick="commentPost(\''+sec+'\','+i+')">تعليق</button></div>';
  }).join('')||'<p class="empty">لا يوجد محتوى هنا بعد</p>';
 }
@@ -360,12 +415,20 @@ function addPost(sec){
  if(!p.title){alert('اكتب العنوان');return;}
  data[sec].unshift(p);save();render(sec);alert('تم النشر بنجاح');
 }
-function editLink(sec,i){
- var u=prompt('الصق رابط سونو الكامل أو رابط الصوت أو الفيديو',data[sec][i].url||'');
- if(u===null)return;
- data[sec][i].url=u.trim();save();render(sec);alert('تم حفظ الرابط');
+function pinPost(sec,i){data[sec][i].pinned=!data[sec][i].pinned;save();render(sec);}
+function hidePost(sec,i){data[sec][i].hiddenPost=!data[sec][i].hiddenPost;save();render(sec);alert(data[sec][i].hiddenPost?'تم إخفاء المحتوى عن الزوار':'تم إظهار المحتوى');}
+function movePost(sec,i,dir){
+ var j=i+dir;if(j<0||j>=data[sec].length)return;
+ var t=data[sec][i];data[sec][i]=data[sec][j];data[sec][j]=t;save();render(sec);
 }
-function delPost(sec,i){if(confirm('حذف هذا المحتوى؟')){data[sec].splice(i,1);save();render(sec);}}
+function editPost(sec,i){
+ var p=data[sec][i];
+ var t=prompt('العنوان',p.title||'');if(t===null)return;
+ var x=prompt('النص أو الوصف',p.text||'');if(x===null)return;
+ var u=prompt('الرابط (سونو الكامل / صوت / فيديو)',p.url||'');if(u===null)return;
+ p.title=t;p.text=x;p.url=u.trim();save();render(sec);alert('تم حفظ التعديل');
+}
+function delPost(sec,i){if(confirm('حذف هذا المحتوى نهائياً؟')){data[sec].splice(i,1);save();render(sec);}}
 function likePost(sec,i){data[sec][i].likes=(data[sec][i].likes||0)+1;save();render(sec);}
 function commentPost(sec,i){
  var t=v('cm-'+sec+'-'+i);if(!t)return;
@@ -475,7 +538,7 @@ function renderMails(){
  var typeNames={articles:'مقال',home:'ملاحظة',videos:'فيديو',anasheed:'نشيد',spelling:'تسجيل هجاء',duas:'دعاء'};
  el.innerHTML='<h2>📥 بريد المحرر الوارد ('+mails.length+')</h2>'+(mails.map(function(m,i){
   return '<div class="card"><div class="date">'+m.date+' | من: '+m.from+' | '+typeNames[m.type]+(m.read?'':' <span class="badge">جديد</span>')+'</div>'
-  +'<h3>'+m.title+'</h3>'+(m.url?mediaHTML(m):'')+'<p>'+(m.text||'')+'</p>'
+  +'<h3>'+m.title+'</h3>'+(m.url?playerHTML(m):'')+'<p>'+(m.text||'')+'</p>'
   +'<div class="row"><button onclick="publishMail('+i+')">نشر في قسمه</button>'
   +'<button onclick="readMail('+i+')">تمت القراءة</button>'
   +'<button onclick="delMail('+i+')">حذف</button></div></div>';
