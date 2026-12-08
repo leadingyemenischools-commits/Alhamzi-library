@@ -426,7 +426,7 @@ async function saveLogo(){
   toast('تم حفظ الشعار');
 }
 
-window.addEventListener('load', ()=>{
+window.addEventListener('DOMContentLoaded', ()=>{
   const m=location.hash.match(/post=([\w-]+)/);
   if(m){ const iv=setInterval(()=>{ if(posts.length){ showPost(m[1]); clearInterval(iv); } },500); setTimeout(()=>clearInterval(iv),8000); }
 });
