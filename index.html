@@ -16,12 +16,13 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px}
 .headRow{display:flex;align-items:center;justify-content:center;gap:10px}
 #editorPhotoSmall{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
 #photoFallback{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px}
-#gearBtn{position:fixed;top:10px;left:10px;z-index:50;width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);background:var(--card);color:var(--gold);font-size:22px;display:none}
-#settingsPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;overflow:auto;padding:16px}
-#settingsPanel .box{background:var(--card);border-radius:18px;padding:18px;max-width:520px;margin:24px auto}
-#settingsPanel h3{color:var(--gold);margin:16px 0 8px;font-size:16px}
-.themeRow{display:flex;gap:8px;flex-wrap:wrap}
-.themeRow button{flex:1;min-width:90px;padding:11px;border-radius:10px;border:1px solid var(--line);color:#fff;font-size:13px}
+#menuBtn{position:fixed;top:10px;left:10px;z-index:50;width:36px;height:36px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;line-height:1;display:none;padding:0}
+#settingsPanel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:60;overflow:auto;padding:12px}
+#settingsPanel .box{background:var(--card);border-radius:16px;padding:14px;max-width:520px;margin:16px auto;font-size:14px}
+#settingsPanel h3{color:var(--gold);margin:14px 0 6px;font-size:15px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.swatch{border:2px solid rgba(255,255,255,.35);border-radius:10px;height:40px;color:#fff;font-size:10px;font-weight:bold;padding:2px}
+.swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 2px #fbbf24}
 #loginBar{background:var(--card);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #loginBar button{padding:9px 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px}
 #loginBar .ghost{background:var(--bg);color:var(--gold)}
@@ -36,15 +37,15 @@ section h2{margin:4px 0 12px;font-size:20px;color:var(--gold)}
 .card p{color:#e7f5ee;font-size:14px;line-height:1.9;white-space:pre-line}
 .card img{width:100%;border-radius:12px}
 audio,video,iframe{width:100%;margin:10px 0;border-radius:12px;border:0}
-input,textarea,select{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px}
+input,textarea,select{width:100%;padding:12px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
 textarea{min-height:120px}
-.btn{width:100%;padding:14px;margin:6px 0;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:bold}
+.btn{width:100%;padding:13px;margin:5px 0;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:bold}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.row button{flex:1;min-width:100px;padding:11px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
+.row button{flex:1;min-width:100px;padding:10px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
 .date{color:var(--gold);font-size:12px}
 .comment{background:var(--bg);border-radius:10px;padding:9px;margin:6px 0;font-size:13px}
 .hidden{display:none}
-.empty{text-align:center;color:var(--soft);padding:28px 10px;font-size:15px}
+.empty{text-align:center;color:var(--soft);padding:24px 10px;font-size:14px}
 .formTitle{color:var(--gold);font-size:16px;margin:0 0 6px}
 .hero{text-align:center;background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--line)}
 .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin:6px auto}
@@ -52,10 +53,29 @@ textarea{min-height:120px}
 .hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
 .waiting{color:var(--soft);font-size:13px}
 .badge{background:var(--accent);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px}
+.pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.pubCard .pname{font-weight:bold;font-size:15px;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card)}
+.sgroup{margin-top:8px}
+.sgroup .gtitle{font-size:13px;color:var(--gold);margin-bottom:4px}
+.sbtns{display:flex;gap:6px}
+.sbtns button{flex:1;padding:7px 2px;border-radius:8px;border:2px solid rgba(255,255,255,.3);font-size:12px;font-weight:bold;color:#fff}
+.sbtns button.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.bYellow{background:#eab308;color:#111}
+.bBlack{background:#111827}
+.bRed{background:#dc2626}
+.bOrange{background:#ea580c}
+.bBlood{background:#7f1d1d}
+.banRow{display:flex;gap:6px;align-items:center;margin-top:6px}
+.banRow input{margin:0;padding:9px;font-size:13px}
+.banRow span{font-size:12px;color:var(--soft);white-space:nowrap}
+.banApply{width:100%;margin-top:6px;padding:10px;border:none;border-radius:9px;background:#374151;color:#fbbf24;font-size:13px;font-weight:bold}
+.finalBan{width:100%;margin-top:8px;padding:12px;border:2px solid #fca5a5;border-radius:10px;background:linear-gradient(180deg,#b91c1c,#450a0a);color:#fff;font-size:15px;font-weight:bold}
+.unban{width:100%;margin-top:6px;padding:9px;border:none;border-radius:9px;background:#065f46;color:#a7f3d0;font-size:13px}
+.statusLine{font-size:12px;color:#fca5a5;margin-top:6px}
 </style>
 </head>
 <body>
-<button id="gearBtn" onclick="toggleSettings(true)">⚙️</button>
+<button id="menuBtn" onclick="toggleSettings(true)">☰</button>
 <header>
 <div class="headRow">
 <img id="editorPhotoSmall" alt="صورة المحرر">
@@ -78,26 +98,23 @@ textarea{min-height:120px}
 
 <div id="settingsPanel">
 <div class="box">
-<h3 style="margin-top:0">⚙️ إعدادات المحرر</h3>
+<h3 style="margin-top:0" id="panelTitle">☰ الإعدادات</h3>
+<div id="editorOnly">
 <h3>🎨 ألوان المكتبة</h3>
-<div class="themeRow">
-<button style="background:#065f46" onclick="setTheme('green')">أخضر زمردي</button>
-<button style="background:#1e3a5f" onclick="setTheme('blue')">أزرق ليلي</button>
-<button style="background:#5b1f2a" onclick="setTheme('maroon')">عنابي</button>
-<button style="background:#111827" onclick="setTheme('black')">أسود ذهبي</button>
-<button style="background:#7c4a12" onclick="setTheme('brown')">بني تراثي</button>
-</div>
+<div class="swatches" id="swatches"></div>
 <h3>✏️ الاسم والصورة</h3>
 <input id="setName" placeholder="اسم المكتبة">
 <button class="btn" onclick="saveName()">حفظ الاسم</button>
 <input id="setPhoto" placeholder="رابط صورة المحرر">
 <button class="btn" onclick="savePhoto()">حفظ الصورة</button>
-<h3>👥 الناشرون والعقوبات</h3>
+<h3>👥 إضافة ناشر</h3>
 <input id="pubName" placeholder="اسم الناشر">
 <input id="pubPass" placeholder="كلمة سر الناشر">
 <button class="btn" onclick="addPublisher()">إضافة الناشر</button>
+</div>
+<h3>⚖️ قائمة العقوبات</h3>
 <div id="pubList"></div>
-<button class="btn" style="background:#374151" onclick="toggleSettings(false)">إغلاق الإعدادات</button>
+<button class="btn" style="background:#374151" onclick="toggleSettings(false)">إغلاق</button>
 </div>
 </div>
 
@@ -228,27 +245,48 @@ if(!localStorage.getItem('archiveSeeded')){
 
 function save(){localStorage.setItem('library',JSON.stringify(data));localStorage.setItem('publishers',JSON.stringify(publishers));localStorage.setItem('mails',JSON.stringify(mails));}
 function isEditor(){return user&&user.role==='editor';}
-function canPost(){return user&&(user.role==='editor'||user.role==='publisher');}
+function myPub(){return user?publishers.find(function(x){return x.name===user.name;}):null;}
+function isBannedFromPosting(){
+ if(!user||user.role==='editor')return false;
+ var p=myPub();if(!p)return false;
+ if(p.finalBan)return true;
+ var today=new Date().toISOString().slice(0,10);
+ return p.banFrom&&p.banTo&&today>=p.banFrom&&today<=p.banTo;
+}
+function canPost(){return user&&(user.role==='editor'||(user.role==='publisher'&&!isBannedFromPosting()));}
 function canManage(p){return isEditor()||(user&&p.author===user.name);}
 function v(id){return document.getElementById(id).value.trim();}
 
 var THEMES={
- green:{bg:'#064e3b',card:'#065f46',accent:'#d97706',gold:'#fbbf24',soft:'#a7f3d0',line:'#10b981'},
- blue:{bg:'#0f2748',card:'#1e3a5f',accent:'#b45309',gold:'#fbbf24',soft:'#bfdbfe',line:'#3b82f6'},
- maroon:{bg:'#3b0f18',card:'#5b1f2a',accent:'#b45309',gold:'#fcd34d',soft:'#fecdd3',line:'#be123c'},
- black:{bg:'#030712',card:'#111827',accent:'#b45309',gold:'#fbbf24',soft:'#d1d5db',line:'#92400e'},
- brown:{bg:'#3f2a0e',card:'#5c3d14',accent:'#92400e',gold:'#fde68a',soft:'#fde68a',line:'#b45309'}
+ green:{label:'أخضر',bg:'#064e3b',card:'#065f46',accent:'#d97706',gold:'#fbbf24',soft:'#a7f3d0',line:'#10b981'},
+ blue:{label:'أزرق',bg:'#0f2748',card:'#1e3a5f',accent:'#b45309',gold:'#fbbf24',soft:'#bfdbfe',line:'#3b82f6'},
+ maroon:{label:'عنابي',bg:'#3b0f18',card:'#5b1f2a',accent:'#b45309',gold:'#fcd34d',soft:'#fecdd3',line:'#be123c'},
+ black:{label:'أسود',bg:'#030712',card:'#111827',accent:'#b45309',gold:'#fbbf24',soft:'#d1d5db',line:'#92400e'},
+ brown:{label:'بني',bg:'#3f2a0e',card:'#5c3d14',accent:'#92400e',gold:'#fde68a',soft:'#fde68a',line:'#b45309'},
+ purple:{label:'بنفسجي',bg:'#2e1065',card:'#4c1d95',accent:'#b45309',gold:'#fcd34d',soft:'#ddd6fe',line:'#8b5cf6'},
+ teal:{label:'فيروزي',bg:'#042f2e',card:'#115e59',accent:'#b45309',gold:'#fde68a',soft:'#99f6e4',line:'#14b8a6'},
+ olive:{label:'زيتوني',bg:'#27310a',card:'#3f4a12',accent:'#b45309',gold:'#fde68a',soft:'#d9f99d',line:'#84cc16'},
+ rose:{label:'وردي',bg:'#4c0519',card:'#881337',accent:'#b45309',gold:'#fde68a',soft:'#fecdd3',line:'#f43f5e'},
+ slate:{label:'رمادي',bg:'#1e293b',card:'#334155',accent:'#b45309',gold:'#fbbf24',soft:'#cbd5e1',line:'#64748b'}
 };
 function setTheme(name){
  var t=THEMES[name];if(!t)return;
  var r=document.documentElement.style;
  r.setProperty('--bg',t.bg);r.setProperty('--card',t.card);r.setProperty('--accent',t.accent);r.setProperty('--gold',t.gold);r.setProperty('--soft',t.soft);r.setProperty('--line',t.line);
- localStorage.setItem('theme',name);
+ localStorage.setItem('theme',name);renderSwatches();
+}
+function renderSwatches(){
+ var cur=localStorage.getItem('theme')||'green';
+ document.getElementById('swatches').innerHTML=Object.keys(THEMES).map(function(k){
+  return '<button class="swatch'+(k===cur?' sel':'')+'" style="background:'+THEMES[k].card+'" onclick="setTheme(\''+k+'\')">'+THEMES[k].label+'</button>';
+ }).join('');
 }
 function toggleSettings(open){
- if(!isEditor())return;
+ if(!user)return;
  document.getElementById('settingsPanel').style.display=open?'block':'none';
- document.getElementById('setName').value=localStorage.getItem('libName')||'مكتبة الحمزي الإلكترونية';
+ document.getElementById('editorOnly').style.display=isEditor()?'block':'none';
+ document.getElementById('panelTitle').textContent=isEditor()?'☰ إعدادات المحرر':'☰ قائمة العقوبات (للعرض فقط)';
+ if(isEditor()){document.getElementById('setName').value=localStorage.getItem('libName')||'مكتبة الحمزي الإلكترونية';renderSwatches();}
  renderPubs();
 }
 function applyName(){
@@ -272,7 +310,7 @@ function savePhoto(){
 }
 function buildNav(){
  document.getElementById('nav').innerHTML=sections.map(function(s){return '<button onclick="show(\''+s[0]+'\',this)">'+s[1]+'</button>';}).join('');
- document.getElementById('gearBtn').style.display=isEditor()?'block':'none';
+ document.getElementById('menuBtn').style.display=user?'block':'none';
 }
 function show(id,btn){
  document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
@@ -344,31 +382,76 @@ function login(){
  if(okName&&pass===EDITOR_PASS){user={name:'المحرر',role:'editor'};}
  else{var pub=publishers.find(function(x){return x.name===name&&x.pass===pass;});
   if(!pub){alert('بيانات الدخول غير صحيحة. الاسم المدخل: ['+name+']');return;}
-  if(pub.suspended){alert('حسابك موقوف مؤقتاً من المحرر');return;}
+  if(pub.finalBan){alert('تم حظرك نهائياً من المكتبة بقرار المحرر');return;}
   user={name:name,role:'publisher'};}
  localStorage.setItem('user',JSON.stringify(user));buildNav();renderAll();
  alert('تم الدخول بنجاح، مرحباً '+user.name);
+ if(isBannedFromPosting())alert('تنبيه: أنت محظور من النشر مؤقتاً، يمكنك الاطلاع على قائمة العقوبات من زر ☰');
 }
 function logout(){user=null;localStorage.removeItem('user');buildNav();renderAll();}
 function addPublisher(){
  var n=v('pubName'),p=v('pubPass');if(!n||!p){alert('اكتب الاسم وكلمة السر');return;}
- publishers.push({name:n,pass:p,suspended:false});save();renderPubs();alert('تمت إضافة الناشر');
+ publishers.push({name:n,pass:p,warn:0,notice:0,violation:0,banFrom:'',banTo:'',finalBan:false});save();renderPubs();alert('تمت إضافة الناشر');
 }
-function suspendPublisher(i){publishers[i].suspended=!publishers[i].suspended;save();renderPubs();}
-function banPublisher(i){if(confirm('حظر هذا الناشر نهائياً؟')){publishers.splice(i,1);save();renderPubs();}}
+function setSanction(i,field,level){
+ if(!isEditor())return;
+ publishers[i][field]=(publishers[i][field]===level)?0:level;
+ save();renderPubs();
+}
+function applyTempBan(i){
+ if(!isEditor())return;
+ var from=document.getElementById('banFrom-'+i).value;
+ var to=document.getElementById('banTo-'+i).value;
+ if(!from||!to){alert('حدد تاريخ البداية وتاريخ النهاية');return;}
+ if(from>to){alert('تاريخ النهاية قبل تاريخ البداية');return;}
+ publishers[i].banFrom=from;publishers[i].banTo=to;save();renderPubs();
+ alert('تم حظر الناشر من النشر من '+from+' إلى '+to);
+}
+function finalBan(i){
+ if(!isEditor())return;
+ if(!confirm('حظر نهائي للناشر '+publishers[i].name+'؟ لن يستطيع الدخول'))return;
+ publishers[i].finalBan=true;save();renderPubs();alert('تم تنفيذ الحظر النهائي');
+}
+function liftBan(i){
+ if(!isEditor())return;
+ publishers[i].banFrom='';publishers[i].banTo='';publishers[i].finalBan=false;save();renderPubs();alert('تم رفع الحظر');
+}
 function purgePublisher(i){
+ if(!isEditor())return;
  var name=publishers[i].name;
  if(!confirm('حذف كل منشورات '+name+'؟'))return;
  sections.forEach(function(s){if(data[s[0]])data[s[0]]=data[s[0]].filter(function(p){return p.author!==name;});});
  save();renderAll();alert('تم حذف منشورات الناشر');
 }
+function sanctionGroup(i,title,field,classes){
+ var lvl=publishers[i][field]||0;
+ var dis=isEditor()?'':' disabled';
+ var btns=[1,2,3].map(function(n){
+  return '<button class="'+classes[n-1]+(lvl===n?' on':'')+'"'+dis+' onclick="setSanction('+i+',\''+field+'\','+n+')">'+n+'</button>';
+ }).join('');
+ return '<div class="sgroup"><div class="gtitle">'+title+'</div><div class="sbtns">'+btns+'</div></div>';
+}
 function renderPubs(){
  var el=document.getElementById('pubList');if(!el)return;
  el.innerHTML=publishers.map(function(p,i){
-  return '<div class="card"><h3>'+p.name+(p.suspended?' <span class="badge">موقوف</span>':'')+'</h3>'
-  +'<div class="row"><button onclick="suspendPublisher('+i+')">'+(p.suspended?'رفع الإيقاف':'إيقاف مؤقت')+'</button>'
-  +'<button onclick="purgePublisher('+i+')">حذف منشوراته</button>'
-  +'<button onclick="banPublisher('+i+')">حظر نهائي</button></div></div>';
+  var status='';
+  if(p.finalBan)status='<div class="statusLine">🚫 محظور نهائياً</div>';
+  else if(p.banFrom&&p.banTo)status='<div class="statusLine">⛔ محظور من النشر من '+p.banFrom+' إلى '+p.banTo+'</div>';
+  var controls='';
+  if(isEditor()){
+   controls='<div class="sgroup"><div class="gtitle">حظر الناشر من النشر (حظر مؤقت)</div>'
+   +'<div class="banRow"><span>من تاريخ</span><input type="date" id="banFrom-'+i+'" value="'+(p.banFrom||'')+'"></div>'
+   +'<div class="banRow"><span>إلى تاريخ</span><input type="date" id="banTo-'+i+'" value="'+(p.banTo||'')+'"></div>'
+   +'<button class="banApply" onclick="applyTempBan('+i+')">تطبيق الحظر المؤقت</button></div>'
+   +'<button class="finalBan" onclick="finalBan('+i+')">🚫 الحظر النهائي</button>'
+   +((p.finalBan||p.banFrom)?'<button class="unban" onclick="liftBan('+i+')">رفع الحظر</button>':'')
+   +'<button class="unban" style="background:#374151;color:#fbbf24" onclick="purgePublisher('+i+')">حذف منشوراته</button>';
+  }
+  return '<div class="pubCard"><div class="pname">الناشر المخالف: '+p.name+'</div>'
+  +sanctionGroup(i,'التنبيهات','warn',['bYellow','bBlack','bRed'])
+  +sanctionGroup(i,'الإنذارات','notice',['bOrange','bYellow','bBlood'])
+  +sanctionGroup(i,'المخالفات','violation',['bYellow','bBlack','bRed'])
+  +status+controls+'</div>';
  }).join('')||'<p class="empty">لا يوجد ناشرون بعد</p>';
 }
 function sendMail(){
