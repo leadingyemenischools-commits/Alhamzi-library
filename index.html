@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مكتبة الشهيد عبد المجيد هاشم خالد الحمزي</title>
+<title>مكتبة الشهيد عبد المجيد خالد هاشم الحمزي</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:#064e3b;margin:0;color:#fff;padding-bottom:24px}
 header{background:#065f46;padding:14px;text-align:center;border-bottom:3px solid #d97706;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:19px;color:#fbbf24;line-height:1.5}
+header h1{margin:0;font-size:19px;color:#fbbf24;line-height:1.6;font-family:'Aref Ruqaa','Amiri',serif}
 header p{margin:4px 0 0;color:#a7f3d0;font-size:12px}
 .headRow{display:flex;align-items:center;justify-content:center;gap:10px}
 #editorPhotoSmall{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #d97706;display:none}
@@ -40,7 +41,7 @@ textarea{min-height:120px}
 .hero{text-align:center;background:linear-gradient(160deg,#065f46,#064e3b);border:1px solid #10b981}
 .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #d97706;margin:6px auto}
 .hero .bigFallback{width:120px;height:120px;border-radius:50%;background:#064e3b;border:3px solid #d97706;display:flex;align-items:center;justify-content:center;font-size:54px;margin:6px auto}
-.hero h2{color:#fbbf24;font-size:19px;line-height:1.7;margin:8px 0 4px}
+.hero h2{color:#fbbf24;font-size:20px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa','Amiri',serif}
 .waiting{color:#a7f3d0;font-size:13px}
 </style>
 </head>
@@ -50,7 +51,7 @@ textarea{min-height:120px}
 <img id="editorPhotoSmall" alt="صورة المحرر">
 <div id="photoFallback">📚</div>
 <div>
-<h1>مكتبة الشهيد عبد المجيد هاشم خالد الحمزي</h1>
+<h1>مكتبة الشهيد عبد المجيد خالد هاشم الحمزي</h1>
 <p>مكتبة المدرسة الرقمية | المحرر: الحمزي</p>
 </div>
 </div>
@@ -68,7 +69,7 @@ textarea{min-height:120px}
 <div class="card hero">
 <img id="editorPhotoBig" alt="صورة المحرر" style="display:none">
 <div class="bigFallback" id="photoFallbackBig">📚</div>
-<h2>مكتبة الشهيد عبد المجيد هاشم خالد الحمزي</h2>
+<h2>مكتبة الشهيد عبد المجيد خالد هاشم الحمزي</h2>
 <p>علمٌ يُنتفع به، وأثرٌ يبقى، وصوتٌ حي في القلوب</p>
 </div>
 <h2>الصفحة الرئيسية</h2>
@@ -159,6 +160,7 @@ textarea{min-height:120px}
 
 <script>
 var EDITOR_PASS='1234';
+var EDITOR_PHOTO='https://raw.githack.com/leadingyemenischools-commits/Alhamzi-library/main/IMG-20261206-WA0079%281%29.jpg';
 var user=JSON.parse(localStorage.getItem('user')||'null');
 var publishers=JSON.parse(localStorage.getItem('publishers')||'[]');
 var data=JSON.parse(localStorage.getItem('library')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
@@ -183,7 +185,7 @@ function isEditor(){return user&&user.role==='editor';}
 function canPost(){return user&&(user.role==='editor'||user.role==='publisher');}
 function canManage(p){return isEditor()||(user&&p.author===user.name);}
 function applyPhoto(){
- var url=localStorage.getItem('editorPhoto')||'';
+ var url=localStorage.getItem('editorPhoto')||EDITOR_PHOTO;
  var s=document.getElementById('editorPhotoSmall'),b=document.getElementById('editorPhotoBig');
  var fs=document.getElementById('photoFallback'),fb=document.getElementById('photoFallbackBig');
  if(url){s.src=url;s.style.display='block';fs.style.display='none';b.src=url;b.style.display='block';fb.style.display='none';}
