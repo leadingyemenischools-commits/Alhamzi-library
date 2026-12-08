@@ -62,6 +62,7 @@ textarea{min-height:120px}
 .mediaBar .closeBtn{background:#7f1d1d;color:#fff}
 .ownerBar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
 .ownerBar button{flex:1;min-width:62px;padding:8px 3px;border:none;border-radius:9px;background:#111827;color:#fbbf24;font-size:12px}
+.ownerBar .linkBtn{background:#065f46;color:#fde68a;border:1px solid #d97706}
 .pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0}
 .pubCard .pname{font-weight:bold;font-size:14px;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card)}
 .sgroup{margin-top:8px}
@@ -350,7 +351,7 @@ function playerHTML(p){
 }
 function mediaBox(sec,i,p){
  var key=sec+'-'+i;
- if(!p.url&&!p.img)return '<p class="waiting">⏳ بانتظار إضافة الرابط</p>';
+ if(!p.url&&!p.img)return '<p class="waiting">⏳ بانتظار إضافة الرابط، اضغط 🔗 إضافة رابط التشغيل</p>';
  var open=openPlayers[key];
  var bar='<div class="mediaBar">'
  +(open?'<button class="closeBtn" onclick="closePlayer(\''+sec+'\','+i+')">✕ إغلاق</button>'
@@ -388,6 +389,7 @@ function render(sec){
   var owner='';
   if(canManage(p)){
    owner='<div class="ownerBar">'
+   +'<button class="linkBtn" onclick="editLinkOnly(\''+sec+'\','+i+')">🔗 إضافة رابط التشغيل</button>'
    +'<button onclick="pinPost(\''+sec+'\','+i+')">'+(p.pinned?'📌 إلغاء التثبيت':'📌 تثبيت')+'</button>'
    +'<button onclick="hidePost(\''+sec+'\','+i+')">'+(p.hiddenPost?'👁️ إظهار':'👁️ إخفاء')+'</button>'
    +'<button onclick="editPost(\''+sec+'\','+i+')">✏️ تعديل</button>'
@@ -414,6 +416,11 @@ function addPost(sec){
  if(sec==='articles'){p.title=v('arTitle');p.text=v('arText');}
  if(!p.title){alert('اكتب العنوان');return;}
  data[sec].unshift(p);save();render(sec);alert('تم النشر بنجاح');
+}
+function editLinkOnly(sec,i){
+ var u=prompt('الصق رابط تشغيل المقطع الصوتي (رابط سونو الكامل أو mp3)',data[sec][i].url||'');
+ if(u===null)return;
+ data[sec][i].url=u.trim();save();render(sec);alert('تم حفظ رابط التشغيل، اضغط ▶ فتح المشغّل');
 }
 function pinPost(sec,i){data[sec][i].pinned=!data[sec][i].pinned;save();render(sec);}
 function hidePost(sec,i){data[sec][i].hiddenPost=!data[sec][i].hiddenPost;save();render(sec);alert(data[sec][i].hiddenPost?'تم إخفاء المحتوى عن الزوار':'تم إظهار المحتوى');}
