@@ -432,5 +432,11 @@ window.addEventListener('DOMContentLoaded', ()=>{
 });
 </script>
 <script src="https://cdn.tailwindcss.com"></script>
-</body>
+     <script>
+setTimeout(function(){
+document.querySelectorAll('[id*="load"],[class*="load"],[id*="spin"],[class*="spin"],[id*="splash"],[class*="splash"],[id*="overlay"],[class*="overlay"]').forEach(function(e){e.style.display='none';});
+document.body.style.opacity='1';
+document.body.style.visibility='visible';
+},2000);
+</script> </body>
 </html>
