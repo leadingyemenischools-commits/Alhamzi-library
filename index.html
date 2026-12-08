@@ -190,11 +190,20 @@ function commentPost(sec,i){
 function copyPost(sec,i){var p=data[sec][i];navigator.clipboard.writeText(p.title+' '+(p.url||location.href));alert('تم نسخ الرابط');}
 function sharePost(sec,i){var p=data[sec][i];if(navigator.share){navigator.share({title:p.title,url:p.url||location.href});}else{copyPost(sec,i);}}
 function login(){
- var name=prompt('اسم المستخدم (المحرر يكتب: المحرر)');
- var pass=prompt('كلمة السر');
- if(name==='المحرر'&&pass===EDITOR_PASS){user={name:'المحرر',role:'editor'};}
- else{var pub=publishers.find(function(x){return x.name===name&&x.pass===pass;});if(!pub){alert('بيانات الدخول غير صحيحة');return;}user={name:name,role:'publisher'};}
- localStorage.setItem('user',JSON.stringify(user));buildNav();renderAll();
+ var name=(prompt('اسم المستخدم')||'').trim();
+ var pass=(prompt('كلمة السر')||'').trim()
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});
+ var okName=(name==='المحرر'||name==='الحمزي'||name.toLowerCase()==='editor');
+ if(okName&&pass===EDITOR_PASS){user={name:'المحرر',role:'editor'};}
+ else{
+  var pub=publishers.find(function(x){return x.name===name&&x.pass===pass;});
+  if(!pub){alert('بيانات الدخول غير صحيحة. الاسم المدخل: ['+name+'] وعدد خانات كلمة السر: '+pass.length);return;}
+  user={name:name,role:'publisher'};
+ }
+ localStorage.setItem('user',JSON.stringify(user));
+ buildNav();renderAll();
+ alert('تم الدخول بنجاح، مرحباً '+user.name);
 }
 function logout(){user=null;localStorage.removeItem('user');buildNav();renderAll();}
 function addPublisher(){
