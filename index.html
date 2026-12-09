@@ -22,9 +22,9 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px}
 #panelHead{display:flex;align-items:center;justify-content:space-between}
 #panelHead h3{margin:0}
 #panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff;font-size:15px}
-.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.swatch{border:2px solid rgba(255,255,255,.35);border-radius:9px;height:34px;color:#fff;font-size:10px;font-weight:bold;padding:2px}
-.swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 2px #fbbf24}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.swatch{border:1px solid rgba(255,255,255,.35);border-radius:6px;height:20px;color:#fff;font-size:8px;font-weight:bold;padding:1px}
+.swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
 #loginBar{background:var(--card);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #loginBar button{padding:9px 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px}
 #loginBar .ghost{background:var(--bg);color:var(--gold)}
@@ -42,6 +42,7 @@ audio,video,iframe{width:100%;margin:8px 0;border-radius:12px;border:0;backgroun
 input,textarea,select{width:100%;padding:11px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
 textarea{min-height:120px}
 .btn{width:100%;padding:12px;margin:5px 0;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:bold}
+.btnDanger{background:#b71c1c}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .row button{flex:1;min-width:90px;padding:10px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
 .date{color:var(--gold);font-size:12px}
@@ -53,6 +54,7 @@ textarea{min-height:120px}
 .hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin:6px auto}
 .hero .bigFallback{width:120px;height:120px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:54px;margin:6px auto}
 .hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
+.hero .slogan{color:#ffffff;font-size:16px;line-height:1.9;margin:6px 0 2px}
 .waiting{color:var(--soft);font-size:13px}
 .badge{background:var(--accent);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px}
 .mediaBox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
@@ -82,6 +84,10 @@ textarea{min-height:120px}
 .finalBan{width:100%;margin-top:8px;padding:11px;border:2px solid #fca5a5;border-radius:10px;background:linear-gradient(180deg,#b91c1c,#450a0a);color:#fff;font-size:14px;font-weight:bold}
 .unban{width:100%;margin-top:6px;padding:8px;border:none;border-radius:9px;background:#065f46;color:#a7f3d0;font-size:12px}
 .statusLine{font-size:12px;color:#fca5a5;margin-top:6px}
+.violations{font-size:12px;line-height:1.9;color:#fff;padding-right:16px;margin:4px 0}
+.violations b{color:var(--gold)}
+.fileLabel{font-size:13px;color:var(--soft);display:block;margin-top:8px}
+.docBtn{display:block;text-align:center;background:var(--accent);color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin:8px 0}
 </style>
 </head>
 <body>
@@ -119,12 +125,29 @@ textarea{min-height:120px}
 <button class="btn" onclick="saveName()">حفظ الاسم</button>
 <input id="setPhoto" placeholder="رابط صورة المحرر">
 <button class="btn" onclick="savePhoto()">حفظ الصورة</button>
+<h3>🪟 التحكم بنوافذ المكتبة (المحرر فقط)</h3>
+<input id="newSectionName" placeholder="اسم النافذة الجديدة مثال: 📖 الكتب">
+<button class="btn" onclick="addSection()">إضافة نافذة</button>
+<select id="deleteSectionSelect"></select>
+<button class="btn btnDanger" onclick="deleteSection()">حذف النافذة المختارة</button>
 <h3>👥 إضافة ناشر</h3>
 <input id="pubName" placeholder="اسم الناشر">
 <input id="pubPass" placeholder="كلمة سر الناشر">
 <button class="btn" onclick="addPublisher()">إضافة الناشر</button>
 </div>
-<h3>⚖️ قائمة العقوبات</h3>
+<h3>⚖️ المخالفات والعقوبات</h3>
+<ul class="violations">
+<li><b>نشر محتوى مسيء أو خارج عن هدف المكتبة:</b> حذف المحتوى وتنبيه الناشر</li>
+<li><b>تكرار المخالفة بعد التنبيه:</b> إيقاف النشر والتعليق مؤقتاً لمدة أسبوع</li>
+<li><b>السب والشتم والإساءة الشديدة:</b> حذف فوري وحظر الحساب نهائياً</li>
+<li><b>نشر روابط ضارة أو إعلانات مزعجة:</b> حذف فوري وحظر نهائي</li>
+<li><b>انتحال شخصية الإدارة أو المالك:</b> حظر نهائي دون تنبيه</li>
+<li><b>نشر محتوى مخالف للشرع أو الأخلاق:</b> حذف فوري وإيقاف الحساب</li>
+<li><b>التعليقات المسيئة:</b> حذف التعليق، وعند التكرار حظر التعليق</li>
+<li><b>طلبات وهمية بأسماء وأرقام مزيفة:</b> تجاهل الطلب وحظر الرقم</li>
+<li><b>حق الإدارة:</b> للمالك حذف أي محتوى مخالف وتعديل هذه القائمة في أي وقت</li>
+</ul>
+<h3>🚫 سجل حظر الناشرين المخالفين</h3>
 <div id="pubList"></div>
 <button class="btn" style="background:#374151" onclick="toggleSettings(false)">إغلاق</button>
 </div>
@@ -135,14 +158,16 @@ textarea{min-height:120px}
 <div class="bigFallback" id="photoFallbackBig">📚</div>
 <h2 id="libTitleBig">مكتبة الحمزي الإلكترونية</h2>
 <p style="color:#fff;font-size:15px;margin:0">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
+<p class="slogan">علمٌ يُنتفع به، وأثرٌ يبقى، وصوتٌ حي في القلوب</p>
 <p style="color:#e7f5ee;font-size:13px;margin:2px 0 6px">إعداد: الحمزي 777</p>
-<p>علمٌ يُنتفع به، وأثرٌ يبقى، وصوتٌ حي في القلوب</p>
 </div>
 <h2>الصفحة الرئيسية</h2>
 <div class="card hidden" id="homeForm">
 <h3 class="formTitle">نشر صورة / عبارة / حكمة / قول</h3>
 <input id="hTitle" placeholder="العنوان">
 <input id="hImg" placeholder="رابط الصورة">
+<label class="fileLabel">أو ارفع صورة من هاتفك:</label>
+<input type="file" id="hFile" accept="image/*">
 <textarea id="hText" placeholder="نص العبارة أو الحكمة أو القول"></textarea>
 <button class="btn" onclick="addPost('home')">نشر</button>
 </div>
@@ -156,6 +181,8 @@ textarea{min-height:120px}
 <input id="sName" placeholder="اسم المقطع">
 <input id="sDur" placeholder="المدة 4:20">
 <input id="sUrl" placeholder="رابط الصوت المباشر (mp3 / wav / m4a)">
+<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
+<input type="file" id="sFile" accept="audio/*">
 <button class="btn" onclick="addPost('spelling')">حفظ المقطع</button>
 </div>
 <div id="spellingList"></div>
@@ -168,6 +195,8 @@ textarea{min-height:120px}
 <input id="aName" placeholder="اسم النشيد">
 <input id="aDur" placeholder="المدة">
 <input id="aUrl" placeholder="رابط الصوت أو رابط Suno الكامل">
+<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
+<input type="file" id="aFile" accept="audio/*">
 <button class="btn" onclick="addPost('anasheed')">حفظ النشيد</button>
 </div>
 <div id="anasheedList"></div>
@@ -179,6 +208,8 @@ textarea{min-height:120px}
 <h3 class="formTitle">إضافة فيديو علمي</h3>
 <input id="vTitle" placeholder="عنوان الفيديو">
 <input id="vUrl" placeholder="رابط الفيديو (mp4 / يوتيوب)">
+<label class="fileLabel">أو ارفع فيديو من هاتفك (mp4 / mov / webm):</label>
+<input type="file" id="vFile" accept="video/*">
 <textarea id="vDesc" placeholder="وصف الفيديو"></textarea>
 <button class="btn" onclick="addPost('videos')">نشر الفيديو</button>
 </div>
@@ -191,6 +222,8 @@ textarea{min-height:120px}
 <h3 class="formTitle">إضافة دعاء</h3>
 <input id="dName" placeholder="اسم الدعاء">
 <input id="dUrl" placeholder="رابط الصوت">
+<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
+<input type="file" id="dFile" accept="audio/*">
 <textarea id="dText" placeholder="نص الدعاء"></textarea>
 <button class="btn" onclick="addPost('duas')">حفظ الدعاء</button>
 </div>
@@ -203,10 +236,15 @@ textarea{min-height:120px}
 <h3 class="formTitle">كتابة مقال جديد</h3>
 <input id="arTitle" placeholder="عنوان المقال">
 <textarea id="arText" placeholder="نص المقال كاملاً" style="min-height:240px"></textarea>
+<input id="arDoc" placeholder="رابط مستند (PDF / Word) اختياري">
+<label class="fileLabel">أو ارفع مستنداً من هاتفك (PDF / Word / نص):</label>
+<input type="file" id="arFile" accept=".pdf,.doc,.docx,.txt,.rtf">
 <button class="btn" onclick="addPost('articles')">نشر المقال</button>
 </div>
 <div id="articlesList"></div>
 </section>
+
+<div id="customSections"></div>
 
 <section id="sec-mail">
 <h2>📬 بريد المكتبة</h2>
@@ -214,19 +252,12 @@ textarea{min-height:120px}
 <h3 class="formTitle">راسل المحرر</h3>
 <p>أرسل مقالاً أو ملاحظة أو فيديو أو تسجيلاً صوتياً أو نشيداً، وسيصل إلى المحرر وحده.</p>
 <input id="mName" placeholder="اسمك">
-<select id="mType">
-<option value="articles">مقال</option>
-<option value="home">ملاحظة / عبارة</option>
-<option value="videos">فيديو</option>
-<option value="anasheed">نشيد / صوتية</option>
-<option value="spelling">تسجيل هجاء</option>
-<option value="duas">دعاء</option>
-</select>
+<select id="mType"></select>
 <input id="mTitle" placeholder="عنوان الرسالة">
 <textarea id="mText" placeholder="نص الرسالة أو المقال أو الملاحظة"></textarea>
 <input id="mUrl" placeholder="رابط المرفق: فيديو / صوت / سونو / صورة">
-<label style="font-size:13px;color:var(--soft)">أو أرفق ملفاً صغيراً من هاتفك (صوت / فيديو / صورة):</label>
-<input type="file" id="mFile" accept="audio/*,video/*,image/*">
+<label class="fileLabel">أو أرفق ملفاً من هاتفك (فيديو / صوت / صورة / مستند):</label>
+<input type="file" id="mFile" accept="audio/*,video/*,image/*,.pdf,.doc,.docx,.txt">
 <button class="btn" onclick="sendMail()">إرسال إلى المحرر</button>
 </div>
 <div id="mailInbox"></div>
@@ -239,7 +270,9 @@ var user=JSON.parse(localStorage.getItem('user')||'null');
 var publishers=JSON.parse(localStorage.getItem('publishers')||'[]');
 var mails=JSON.parse(localStorage.getItem('mails')||'[]');
 var data=JSON.parse(localStorage.getItem('library')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
-var sections=[['home','🏠 الرئيسية'],['spelling','🎙️ الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات'],['mail','📬 بريد المكتبة']];
+var customSections=JSON.parse(localStorage.getItem('customSections')||'[]');
+var baseSections=[['home','🏠 الرئيسية'],['spelling','🎙️ الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات']];
+var sections=baseSections.concat(customSections).concat([['mail','📬 بريد المكتبة']]);
 var openPlayers={};
 
 var ARCHIVE=[
@@ -255,9 +288,10 @@ ARCHIVE.forEach(function(a){
   data.anasheed.push({title:a[0],duration:a[1],date:a[2],url:'',author:'المحرر',likes:0,comments:[],text:'من أعمال haitem777 على سونو'});
  }
 });
+customSections.forEach(function(s){if(!data[s[0]])data[s[0]]=[];});
 save();
 
-function save(){localStorage.setItem('library',JSON.stringify(data));localStorage.setItem('publishers',JSON.stringify(publishers));localStorage.setItem('mails',JSON.stringify(mails));}
+function save(){localStorage.setItem('library',JSON.stringify(data));localStorage.setItem('publishers',JSON.stringify(publishers));localStorage.setItem('mails',JSON.stringify(mails));localStorage.setItem('customSections',JSON.stringify(customSections));}
 function isEditor(){return user&&user.role==='editor';}
 function myPub(){return user?publishers.find(function(x){return x.name===user.name;}):null;}
 function isBannedFromPosting(){
@@ -270,6 +304,11 @@ function isBannedFromPosting(){
 function canPost(){return user&&(user.role==='editor'||(user.role==='publisher'&&!isBannedFromPosting()));}
 function canManage(p){return isEditor()||(user&&p.author===user.name);}
 function v(id){return document.getElementById(id).value.trim();}
+function readFile(file,cb){
+ if(!file)return cb('');
+ if(file.size>4000000){alert('الملف كبير على الحفظ داخل المكتبة. للفيديوهات والمستندات الكبيرة ارفعها على يوتيوب أو Google Drive وضع رابطها بدلاً من رفعها مباشرة.');return;}
+ var r=new FileReader();r.onload=function(){cb(r.result);};r.readAsDataURL(file);
+}
 
 var THEMES={
  green:{label:'أخضر',bg:'#064e3b',card:'#065f46',accent:'#d97706',gold:'#fbbf24',soft:'#a7f3d0',line:'#10b981'},
@@ -299,11 +338,12 @@ function toggleSettings(force){
  var p=document.getElementById('settingsPanel');
  var show=(force===undefined)?(p.style.display!=='block'):force;
  p.style.display=show?'block':'none';
- document.getElementById('panelTitle').textContent=isEditor()?'☰ إعدادات المحرر':'⚖️ قائمة العقوبات';
+ document.getElementById('panelTitle').textContent=isEditor()?'☰ إعدادات المحرر':'⚖️ المخالفات والعقوبات';
  document.getElementById('editorOnly').style.display=isEditor()?'block':'none';
- if(show)renderPubList();
+ if(show){renderPubList();renderSectionControls();}
 }
 function saveName(){
+ if(!isEditor())return alert('للمحرر فقط');
  var n=v('setName');if(!n)return;
  localStorage.setItem('libName',n);applyName();alert('تم حفظ الاسم');
 }
@@ -314,6 +354,7 @@ function applyName(){
  document.title=n;
 }
 function savePhoto(){
+ if(!isEditor())return alert('للمحرر فقط');
  var u=v('setPhoto');if(!u)return;
  localStorage.setItem('editorPhoto',u);applyPhoto();alert('تم حفظ الصورة');
 }
@@ -352,10 +393,53 @@ function renderPubList(){
  }).join('');
 }
 function findPub(n){return publishers.find(function(x){return x.name===n;});}
-function setSanction(n,s){var p=findPub(n);if(p){p.sanction=s;save();renderPubList();}}
-function applyBan(n){var p=findPub(n);if(!p)return;p.banFrom=document.getElementById('bf-'+n).value;p.banTo=document.getElementById('bt-'+n).value;p.finalBan=false;save();renderPubList();alert('تم تطبيق الحظر المؤقت');}
-function finalBan(n){var p=findPub(n);if(p&&confirm('حظر '+n+' نهائياً؟')){p.finalBan=true;save();renderPubList();}}
-function unban(n){var p=findPub(n);if(p){p.sanction='';p.banFrom='';p.banTo='';p.finalBan=false;save();renderPubList();}}
+function setSanction(n,s){if(!isEditor())return;var p=findPub(n);if(p){p.sanction=s;save();renderPubList();}}
+function applyBan(n){if(!isEditor())return;var p=findPub(n);if(!p)return;p.banFrom=document.getElementById('bf-'+n).value;p.banTo=document.getElementById('bt-'+n).value;p.finalBan=false;save();renderPubList();alert('تم تطبيق الحظر المؤقت');}
+function finalBan(n){if(!isEditor())return;var p=findPub(n);if(p&&confirm('حظر '+n+' نهائياً؟')){p.finalBan=true;save();renderPubList();}}
+function unban(n){if(!isEditor())return;var p=findPub(n);if(p){p.sanction='';p.banFrom='';p.banTo='';p.finalBan=false;save();renderPubList();}}
+
+function buildCustomSections(){
+ document.getElementById('customSections').innerHTML=customSections.map(function(s){
+  return '<section id="sec-'+s[0]+'"><h2>'+s[1]+'</h2>'
+   +'<div class="card hidden" id="'+s[0]+'Form"><h3 class="formTitle">النشر داخل هذه النافذة</h3>'
+   +'<input id="'+s[0]+'Title" placeholder="العنوان">'
+   +'<input id="'+s[0]+'Dur" placeholder="المدة (اختياري)">'
+   +'<input id="'+s[0]+'Url" placeholder="رابط صوت / فيديو / سونو / يوتيوب (اختياري)">'
+   +'<label class="fileLabel">أو ارفع من هاتفك (فيديو / صوت / صورة / مستند):</label>'
+   +'<input type="file" id="'+s[0]+'File" accept="video/*,audio/*,image/*,.pdf,.doc,.docx,.txt">'
+   +'<input id="'+s[0]+'Img" placeholder="رابط صورة (اختياري)">'
+   +'<textarea id="'+s[0]+'Text" placeholder="النص"></textarea>'
+   +'<button class="btn" onclick="addPost(\''+s[0]+'\')">نشر داخل النافذة</button></div>'
+   +'<div id="'+s[0]+'List"></div></section>';
+ }).join('');
+}
+function renderSectionControls(){
+ var deletable=baseSections.concat(customSections);
+ document.getElementById('deleteSectionSelect').innerHTML=deletable.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>';}).join('');
+ document.getElementById('mType').innerHTML=deletable.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>';}).join('');
+}
+function addSection(){
+ if(!isEditor())return alert('إضافة النوافذ من صلاحيات المحرر فقط');
+ var name=v('newSectionName');if(!name)return alert('اكتب اسم النافذة');
+ var key='sec'+Date.now();
+ customSections.push([key,name]);data[key]=[];
+ sections=baseSections.concat(customSections).concat([['mail','📬 بريد المكتبة']]);
+ save();buildCustomSections();renderNav();renderSectionControls();refresh();showSection(key);
+ alert('تمت إضافة النافذة، ويمكنك النشر داخلها الآن');
+}
+function deleteSection(){
+ if(!isEditor())return alert('حذف النوافذ من صلاحيات المحرر فقط');
+ var key=document.getElementById('deleteSectionSelect').value;
+ if(!key)return;
+ if(!confirm('حذف هذه النافذة وكل منشوراتها؟'))return;
+ customSections=customSections.filter(function(s){return s[0]!==key;});
+ baseSections=baseSections.filter(function(s){return s[0]!==key;});
+ delete data[key];
+ var el=document.getElementById('sec-'+key);if(el)el.remove();
+ sections=baseSections.concat(customSections).concat([['mail','📬 بريد المكتبة']]);
+ save();renderNav();renderSectionControls();refresh();showSection('home');
+ alert('تم حذف النافذة');
+}
 
 function login(){
  var name=prompt('اكتب اسمك (المحرر أو اسم الناشر):');if(!name)return;
@@ -377,13 +461,15 @@ function renderNav(){
 }
 function showSection(id){
  sections.forEach(function(s){
-  document.getElementById('sec-'+s[0]).classList.toggle('active',s[0]===id);
-  document.getElementById('nav-'+s[0]).classList.toggle('active',s[0]===id);
+  var sec=document.getElementById('sec-'+s[0]);if(sec)sec.classList.toggle('active',s[0]===id);
+  var btn=document.getElementById('nav-'+s[0]);if(btn)btn.classList.toggle('active',s[0]===id);
  });
  window.scrollTo(0,0);
 }
 function mediaKind(url){
  if(!url)return'';
+ if(url.indexOf('data:video')===0)return'video';
+ if(url.indexOf('data:image')===0)return'image';
  if(url.indexOf('suno.com')>-1)return'suno';
  if(url.indexOf('youtube.com')>-1||url.indexOf('youtu.be')>-1)return'youtube';
  if(/\.(mp4|webm|mov)(\?|$)/i.test(url))return'video';
@@ -393,7 +479,9 @@ function sunoId(url){var m=url.match(/suno\.com\/(?:song|embed)\/([a-zA-Z0-9-]+)
 function ytId(url){var m=url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{6,})/);return m?m[1]:'';}
 function playerHtml(sec,i,p){
  var key=sec+'-'+i;
+ if(p.docUrl)return '<a class="docBtn" href="'+p.docUrl+'" download="'+(p.docName||'مستند')+'" target="_blank">📄 فتح / تحميل المستند'+(p.docName?' ('+p.docName+')':'')+'</a>';
  if(!p.url)return '<p class="waiting">⏳ بانتظار إضافة رابط التشغيل</p>';
+ if(mediaKind(p.url)==='image')return '<img src="'+p.url+'">';
  if(!openPlayers[key])return '<div class="mediaBox"><div class="mediaBar"><button class="playBtn" onclick="openPlayer(\''+key+'\')">▶ تشغيل</button></div></div>';
  var k=mediaKind(p.url),inner='';
  if(k==='suno')inner='<iframe height="240" src="https://suno.com/embed/'+sunoId(p.url)+'" allow="autoplay"></iframe>';
@@ -418,7 +506,7 @@ function sharePost(sec,i){
  else copyText(txt);
 }
 function sortedList(sec){
- return data[sec].map(function(p,i){return{p:p,i:i};})
+ return (data[sec]||[]).map(function(p,i){return{p:p,i:i};})
   .filter(function(x){return isEditor()||!x.p.hidden;})
   .sort(function(a,b){return ((b.p.pinned?1:0)-(a.p.pinned?1:0))||((a.p.order||a.i)-(b.p.order||b.i));});
 }
@@ -447,13 +535,13 @@ function cardHtml(sec,x){
   +'<input id="cm-'+sec+'-'+i+'" placeholder="اكتب تعليقاً">'
   +'<button class="btn" onclick="addComment(\''+sec+'\','+i+')">تعليق</button></div>';
 }
-function renderList(sec,elId){
+function renderList(sec){
+ var el=document.getElementById(sec+'List');if(!el)return;
  var list=sortedList(sec);
- document.getElementById(elId).innerHTML=list.length?list.map(function(x){return cardHtml(sec,x);}).join(''):'<div class="empty">لا يوجد محتوى بعد</div>';
+ el.innerHTML=list.length?list.map(function(x){return cardHtml(sec,x);}).join(''):'<div class="empty">لا يوجد محتوى بعد</div>';
 }
 function renderAll(){
- renderList('home','homeList');renderList('spelling','spellingList');renderList('anasheed','anasheedList');
- renderList('videos','videosList');renderList('duas','duasList');renderList('articles','articlesList');
+ baseSections.concat(customSections).forEach(function(s){renderList(s[0]);});
  renderMail();
 }
 function likePost(sec,i){data[sec][i].likes=(data[sec][i].likes||0)+1;save();renderAll();}
@@ -465,10 +553,11 @@ function addComment(sec,i){
  data[sec][i].comments=data[sec][i].comments||[];
  data[sec][i].comments.push({name:name,text:t});save();renderAll();
 }
-function addLink(sec,i){var u=prompt('الصق رابط التشغيل:',data[sec][i].url||'');if(u===null)return;data[sec][i].url=u.trim();save();renderAll();}
-function togglePin(sec,i){data[sec][i].pinned=!data[sec][i].pinned;save();renderAll();}
-function toggleHide(sec,i){data[sec][i].hidden=!data[sec][i].hidden;save();renderAll();}
+function addLink(sec,i){if(!canManage(data[sec][i]))return;var u=prompt('الصق رابط التشغيل:',data[sec][i].url||'');if(u===null)return;data[sec][i].url=u.trim();save();renderAll();}
+function togglePin(sec,i){if(!canManage(data[sec][i]))return;data[sec][i].pinned=!data[sec][i].pinned;save();renderAll();}
+function toggleHide(sec,i){if(!canManage(data[sec][i]))return;data[sec][i].hidden=!data[sec][i].hidden;save();renderAll();}
 function editPost(sec,i){
+ if(!canManage(data[sec][i]))return;
  var p=data[sec][i];
  var t=prompt('العنوان:',p.title);if(t===null)return;
  var tx=prompt('النص:',p.text||'');if(tx===null)return;
@@ -477,23 +566,40 @@ function editPost(sec,i){
  p.title=t;p.text=tx;p.duration=d;p.url=u;save();renderAll();
 }
 function movePost(sec,i,dir){
+ if(!canManage(data[sec][i]))return;
  var arr=data[sec];var j=i+dir;if(j<0||j>=arr.length)return;
  var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;save();renderAll();
 }
-function deletePost(sec,i){if(confirm('حذف هذا المنشور؟')){data[sec].splice(i,1);save();renderAll();}}
+function deletePost(sec,i){if(!canManage(data[sec][i]))return;if(confirm('حذف هذا المنشور؟')){data[sec].splice(i,1);save();renderAll();}}
 
 function today(){return new Date().toISOString().slice(0,10);}
 function addPost(sec){
  if(!canPost())return alert('النشر للمحرر والناشرين فقط');
- var p={author:user.name,date:today(),likes:0,comments:[],pinned:false,hidden:false,order:Date.now(),url:'',text:'',duration:'',img:''};
- if(sec==='home'){p.title=v('hTitle');p.img=v('hImg');p.text=v('hText');}
- else if(sec==='spelling'){p.title=v('sName');p.duration=v('sDur');p.url=v('sUrl');}
- else if(sec==='anasheed'){p.title=v('aName');p.duration=v('aDur');p.url=v('aUrl');}
- else if(sec==='videos'){p.title=v('vTitle');p.url=v('vUrl');p.text=v('vDesc');}
- else if(sec==='duas'){p.title=v('dName');p.url=v('dUrl');p.text=v('dText');}
- else if(sec==='articles'){p.title=v('arTitle');p.text=v('arText');}
+ var p={author:user.name,date:today(),likes:0,comments:[],pinned:false,hidden:false,order:Date.now(),url:'',text:'',duration:'',img:'',docUrl:'',docName:''};
+ var fileId='';
+ if(sec==='home'){p.title=v('hTitle');p.img=v('hImg');p.text=v('hText');fileId='hFile';}
+ else if(sec==='spelling'){p.title=v('sName');p.duration=v('sDur');p.url=v('sUrl');fileId='sFile';}
+ else if(sec==='anasheed'){p.title=v('aName');p.duration=v('aDur');p.url=v('aUrl');fileId='aFile';}
+ else if(sec==='videos'){p.title=v('vTitle');p.url=v('vUrl');p.text=v('vDesc');fileId='vFile';}
+ else if(sec==='duas'){p.title=v('dName');p.url=v('dUrl');p.text=v('dText');fileId='dFile';}
+ else if(sec==='articles'){p.title=v('arTitle');p.text=v('arText');p.docUrl=v('arDoc');fileId='arFile';}
+ else{p.title=v(sec+'Title');p.duration=v(sec+'Dur');p.url=v(sec+'Url');p.img=v(sec+'Img');p.text=v(sec+'Text');fileId=sec+'File';}
  if(!p.title)return alert('اكتب العنوان أولاً');
- data[sec].unshift(p);save();renderAll();alert('تم النشر');
+ var fileEl=document.getElementById(fileId);
+ var file=fileEl?fileEl.files[0]:null;
+ function finish(){
+  if(!data[sec])data[sec]=[];
+  data[sec].unshift(p);save();renderAll();alert('تم النشر داخل النافذة');
+ }
+ if(file){
+  var isDoc=/\.(pdf|doc|docx|txt|rtf)$/i.test(file.name)||file.type==='application/pdf';
+  readFile(file,function(u){
+   if(sec==='home')p.img=u;
+   else if(isDoc){p.docUrl=u;p.docName=file.name;}
+   else p.url=u;
+   finish();
+  });
+ }else finish();
 }
 function sendMail(){
  var name=v('mName'),type=document.getElementById('mType').value,title=v('mTitle'),text=v('mText'),url=v('mUrl');
@@ -503,10 +609,8 @@ function sendMail(){
   mails.unshift({name:name,type:type,title:title,text:text,url:u,date:today()});
   save();renderMail();alert('تم إرسال رسالتك إلى المحرر');
  }
- if(file){
-  if(file.size>1500000)return alert('الملف كبير، أرسل رابطه بدلاً من إرفاقه');
-  var r=new FileReader();r.onload=function(){push(r.result);};r.readAsDataURL(file);
- }else push(url);
+ if(file)readFile(file,push);
+ else push(url);
 }
 function renderMail(){
  var el=document.getElementById('mailInbox');
@@ -520,23 +624,26 @@ function renderMail(){
  }).join(''):'<div class="empty">لا توجد رسائل</div>');
 }
 function publishMail(i){
+ if(!isEditor())return;
  var m=mails[i];if(!m)return;
- data[m.type].unshift({title:m.title,text:m.text,url:m.url,img:'',duration:'',author:m.name,date:today(),likes:0,comments:[],pinned:false,hidden:false,order:Date.now()});
+ if(!data[m.type])data[m.type]=[];
+ data[m.type].unshift({title:m.title,text:m.text,url:m.url,img:'',duration:'',docUrl:'',docName:'',author:m.name,date:today(),likes:0,comments:[],pinned:false,hidden:false,order:Date.now()});
  mails.splice(i,1);save();renderAll();alert('تم نشر الرسالة في نافذتها');
 }
-function deleteMail(i){if(confirm('حذف هذه الرسالة؟')){mails.splice(i,1);save();renderMail();}}
+function deleteMail(i){if(!isEditor())return;if(confirm('حذف هذه الرسالة؟')){mails.splice(i,1);save();renderMail();}}
 
 function refresh(){
  document.getElementById('who').textContent=user?('مرحباً '+user.name+(user.role==='editor'?' (المحرر)':' (ناشر)')):'أنت تتصفح كمتابع';
  document.getElementById('menuBtn').style.display=user?'block':'none';
  var show=canPost();
- ['homeForm','spellingForm','anasheedForm','videosForm','duasForm','articlesForm'].forEach(function(id){
-  document.getElementById(id).classList.toggle('hidden',!show);
+ baseSections.concat(customSections).forEach(function(s){
+  var f=document.getElementById(s[0]+'Form');if(f)f.classList.toggle('hidden',!show);
  });
  renderAll();
 }
+buildCustomSections();
 setTheme(localStorage.getItem('theme')||'green');
-applyName();applyPhoto();renderNav();showSection('home');refresh();
+applyName();applyPhoto();renderNav();renderSectionControls();showSection('home');refresh();
 </script>
 </body>
 </html>
