@@ -114,7 +114,7 @@ textarea{min-height:120px}
 </div>
 </header>
 <div id="loginBar">
-<span id="who">أنت تتصفح كمتابع</span>
+<span id="who"></span>
 <span>
 <button id="installBtn" onclick="installApp()">📲 تثبيت التطبيق</button>
 <button onclick="login()">دخول المحرر / ناشر</button>
@@ -276,7 +276,7 @@ textarea{min-height:120px}
 </section>
 
 <script>
-var EDITOR_PHOTO='https://raw.githack.com/leadingyemenischools-commits/Alhamzi-library/main/IMG-20261209-WA0055%282%29.jpg';
+var EDITOR_PHOTO='https://raw.githack.com/leadingyemenischools-commits/Alhamzi-library/main/IMG-20261206-WA0079%281%29.jpg';
 var user=JSON.parse(localStorage.getItem('user')||'null');
 var publishers=JSON.parse(localStorage.getItem('publishers')||'[]');
 var mails=JSON.parse(localStorage.getItem('mails')||'[]');
@@ -391,7 +391,9 @@ function savePhoto(){
  localStorage.setItem('editorPhoto',u);applyPhoto();alert('تم حفظ الصورة');
 }
 function applyPhoto(){
- var u=localStorage.getItem('editorPhoto')||EDITOR_PHOTO;
+ var saved=localStorage.getItem('editorPhoto');
+ if(saved&&saved.indexOf('IMG-20261209-WA0055')>-1){localStorage.removeItem('editorPhoto');saved='';}
+ var u=saved||EDITOR_PHOTO;
  var s=document.getElementById('editorPhotoSmall'),b=document.getElementById('editorPhotoBig');
  s.src=u;b.src=u;
  s.onload=function(){s.style.display='block';document.getElementById('photoFallback').style.display='none';};
@@ -509,7 +511,7 @@ async function login(){
  }
  localStorage.setItem('user',JSON.stringify(user));refresh();alert('مرحباً '+user.name);
 }
-function logout(){user=null;localStorage.removeItem('user');refresh();alert('تم الخروج، أنت تتصفح كمتابع');}
+function logout(){user=null;localStorage.removeItem('user');refresh();alert('تم الخروج');}
 
 function renderNav(){
  document.getElementById('nav').innerHTML=sections.map(function(s){
@@ -697,7 +699,7 @@ function publishMail(i){
 function deleteMail(i){if(!isEditor())return;if(confirm('حذف هذه الرسالة؟')){mails.splice(i,1);save();renderMail();}}
 
 function refresh(){
- document.getElementById('who').textContent=user?('مرحباً '+user.name+(user.role==='editor'?' (المحرر)':' (ناشر)')):'أنت تتصفح كمتابع';
+ document.getElementById('who').textContent=user?('مرحباً '+user.name+(user.role==='editor'?' (المحرر)':' (ناشر)')):'';
  document.getElementById('menuBtn').style.display=user?'block':'none';
  var show=canPost();
  baseSections.concat(customSections).forEach(function(s){
