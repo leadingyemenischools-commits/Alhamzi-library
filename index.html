@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="مكتبة الحمزي">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/jpeg" href="IMG-20261209-WA0055%282%29.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="IMG-20261209-WA0055%282%29.jpg">
 <link rel="apple-touch-icon" href="IMG-20261209-WA0055%282%29.jpg">
 <title>مكتبة الحمزي الإلكترونية</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -135,6 +136,7 @@ textarea{min-height:120px}
 <button class="btn" onclick="saveName()">حفظ الاسم</button>
 <input id="setPhoto" placeholder="رابط صورة المحرر">
 <button class="btn" onclick="savePhoto()">حفظ الصورة</button>
+<button class="btn" onclick="changeEditorPassword()">🔐 تغيير كلمة سر المحرر</button>
 <h3>🪟 التحكم بنوافذ المكتبة (المحرر فقط)</h3>
 <input id="newSectionName" placeholder="اسم النافذة الجديدة مثال: 📖 الكتب">
 <button class="btn" onclick="addSection()">إضافة نافذة</button>
@@ -274,8 +276,7 @@ textarea{min-height:120px}
 </section>
 
 <script>
-var EDITOR_PASS='1234';
-var EDITOR_PHOTO='https://raw.githack.com/leadingyemenischools-commits/Alhamzi-library/main/IMG-20261206-WA0079%281%29.jpg';
+var EDITOR_PHOTO='https://raw.githack.com/leadingyemenischools-commits/Alhamzi-library/main/IMG-20261209-WA0055%282%29.jpg';
 var user=JSON.parse(localStorage.getItem('user')||'null');
 var publishers=JSON.parse(localStorage.getItem('publishers')||'[]');
 var mails=JSON.parse(localStorage.getItem('mails')||'[]');
@@ -295,6 +296,16 @@ function installApp(){
 }
 window.addEventListener('appinstalled',function(){document.getElementById('installBtn').style.display='none';});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+
+async function hashPass(p){
+ var s=p+'::AlhamziLibrary';
+ if(window.crypto&&crypto.subtle){
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
+ }
+ var h=0;for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}
+ return 'fallback'+h;
+}
 
 var ARCHIVE=[
 ['حي في قلوبنا (1)','3:45','2026-12-01'],['حي في قلوبنا(2)','3:45','2026-12-01'],['حي في قلوبنا(3)','3:57','2026-12-01'],['حي في قلوبنا(4)','3:45','2026-12-01'],['حي عند ربه ما مات(1)','3:24','2026-12-01'],['حي عند ربه ما مات(2)','3:33','2026-12-01'],['رجال العهد(1)','2:47','2026-12-01'],['رجال العهد(2)','2:34','2026-12-01'],['رجال العهد(3)','2:21','2026-12-01'],['رجال العهد(4)','2:04','2026-12-01'],['حي في قلبيا - عبد المجيد الحمزي(1)','3:21','2026-12-01'],['حي في قلبيا - عبد المجيد الحمزي(2)','3:09','2026-12-01'],['يا أم الشهيد نامي قريرة - عبد المجيد الحمزي(1)','5:32','2026-12-01'],['يا أم الشهيد نامي قريرة - عبد المجيد الحمزي(2)','6:24','2026-12-01'],['يا يمّه ابنج حي - عبد المجيد الحمزي(2)','3:45','2026-12-01'],
@@ -323,7 +334,7 @@ function isBannedFromPosting(){
  return p.banFrom&&p.banTo&&today>=p.banFrom&&today<=p.banTo;
 }
 function canPost(){return user&&(user.role==='editor'||(user.role==='publisher'&&!isBannedFromPosting()));}
-function canManage(p){return isEditor()||(user&&p.author===user.name);}
+function canManage(p){return isEditor()||(user&&user.role==='publisher'&&!isBannedFromPosting()&&p.author===user.name);}
 function v(id){return document.getElementById(id).value.trim();}
 function readFile(file,cb){
  if(!file)return cb('');
@@ -386,21 +397,32 @@ function applyPhoto(){
  s.onload=function(){s.style.display='block';document.getElementById('photoFallback').style.display='none';};
  b.onload=function(){b.style.display='block';document.getElementById('photoFallbackBig').style.display='none';};
 }
-function addPublisher(){
+async function changeEditorPassword(){
+ if(!isEditor())return alert('للمحرر فقط');
+ var cur=prompt('اكتب كلمة سر المحرر الحالية:');if(cur===null)return;
+ var stored=localStorage.getItem('editorHash');
+ if(!stored||await hashPass(cur)!==stored)return alert('كلمة السر الحالية غير صحيحة');
+ var n1=prompt('اكتب كلمة سر المحرر الجديدة:');if(!n1)return;
+ var n2=prompt('أعد كتابة كلمة سر المحرر الجديدة:');if(n1!==n2)return alert('كلمتا السر غير متطابقتين');
+ localStorage.setItem('editorHash',await hashPass(n1));alert('تم تغيير كلمة سر المحرر');
+}
+async function addPublisher(){
  if(!isEditor())return alert('للمحرر فقط');
  var n=v('pubName'),p=v('pubPass');
  if(!n||!p)return alert('اكتب اسم الناشر وكلمة السر');
  if(publishers.some(function(x){return x.name===n;}))return alert('هذا الناشر موجود');
- publishers.push({name:n,pass:p,sanction:'',banFrom:'',banTo:'',finalBan:false});
+ publishers.push({name:n,passHash:await hashPass(p),sanction:'',banFrom:'',banTo:'',finalBan:false});
  save();renderPubList();alert('تمت إضافة الناشر');
 }
 function renderPubList(){
  var el=document.getElementById('pubList');
+ if(!isEditor()){el.innerHTML='<p class="waiting">سجل الناشرين والعقوبات للمحرر فقط</p>';return;}
  if(!publishers.length){el.innerHTML='<p class="waiting">لا يوجد ناشرون مسجلون بعد</p>';return;}
  el.innerHTML=publishers.map(function(p){
   var st=p.finalBan?'محظور نهائياً':(p.banFrom&&p.banTo?('حظر من '+p.banFrom+' إلى '+p.banTo):'بدون حظر');
-  var ed=isEditor()?
-   '<div class="sgroup"><div class="gtitle">العقوبة:</div><div class="sbtns">'
+  return '<div class="pubCard"><div class="pname">'+p.name+'</div>'
+   +'<div class="statusLine">الحالة: '+st+(p.sanction?' | العقوبة: '+p.sanction:'')+'</div>'
+   +'<div class="sgroup"><div class="gtitle">العقوبة:</div><div class="sbtns">'
    +'<button class="bYellow'+(p.sanction==='تنبيه'?' on':'')+'" onclick="setSanction(\''+p.name+'\',\'تنبيه\')">تنبيه</button>'
    +'<button class="bBlack'+(p.sanction==='حذف'?' on':'')+'" onclick="setSanction(\''+p.name+'\',\'حذف\')">حذف</button>'
    +'<button class="bRed'+(p.sanction==='إيقاف'?' on':'')+'" onclick="setSanction(\''+p.name+'\',\'إيقاف\')">إيقاف</button>'
@@ -408,9 +430,7 @@ function renderPubList(){
    +'<div class="banRow"><span>من</span><input type="date" id="bf-'+p.name+'" value="'+(p.banFrom||'')+'"><span>إلى</span><input type="date" id="bt-'+p.name+'" value="'+(p.banTo||'')+'"></div>'
    +'<button class="banApply" onclick="applyBan(\''+p.name+'\')">تطبيق الحظر المؤقت</button>'
    +'<button class="finalBan" onclick="finalBan(\''+p.name+'\')">🚫 حظر نهائي</button>'
-   +'<button class="unban" onclick="unban(\''+p.name+'\')">رفع العقوبة والحظر</button>':'';
-  return '<div class="pubCard"><div class="pname">'+p.name+'</div>'
-   +'<div class="statusLine">الحالة: '+st+(p.sanction?' | العقوبة: '+p.sanction:'')+'</div>'+ed+'</div>';
+   +'<button class="unban" onclick="unban(\''+p.name+'\')">رفع العقوبة والحظر</button></div>';
  }).join('');
 }
 function findPub(n){return publishers.find(function(x){return x.name===n;});}
@@ -462,13 +482,29 @@ function deleteSection(){
  alert('تم حذف النافذة');
 }
 
-function login(){
+async function login(){
  var name=prompt('اكتب اسمك (المحرر أو اسم الناشر):');if(!name)return;
- var pass=prompt('كلمة السر:');if(pass===null)return;
- if(name==='المحرر'&&pass===EDITOR_PASS){user={name:'المحرر',role:'editor'};}
- else{
-  var p=publishers.find(function(x){return x.name===name&&x.pass===pass;});
-  if(!p)return alert('الاسم أو كلمة السر غير صحيحة');
+ name=name.trim();
+ if(name==='المحرر'){
+  var stored=localStorage.getItem('editorHash');
+  if(!stored){
+   var p1=prompt('أول دخول للمحرر: أنشئ كلمة سر قوية للمحرر:');if(!p1)return;
+   var p2=prompt('أعد كتابة كلمة سر المحرر للتأكيد:');if(p1!==p2)return alert('كلمتا السر غير متطابقتين');
+   localStorage.setItem('editorHash',await hashPass(p1));
+   user={name:'المحرر',role:'editor'};
+  }else{
+   var pass=prompt('كلمة سر المحرر:');if(pass===null)return;
+   if(await hashPass(pass)!==stored)return alert('كلمة سر المحرر غير صحيحة');
+   user={name:'المحرر',role:'editor'};
+  }
+ }else{
+  var p=publishers.find(function(x){return x.name===name;});
+  if(!p)return alert('هذا الناشر غير مسجل');
+  var pp=prompt('كلمة سر الناشر:');if(pp===null)return;
+  var ok=false;
+  if(p.passHash){ok=(await hashPass(pp)===p.passHash);}
+  else if(p.pass){ok=(pp===p.pass);if(ok){p.passHash=await hashPass(pp);delete p.pass;save();}}
+  if(!ok)return alert('كلمة سر الناشر غير صحيحة');
   user={name:name,role:'publisher'};
  }
  localStorage.setItem('user',JSON.stringify(user));refresh();alert('مرحباً '+user.name);
@@ -533,15 +569,22 @@ function sortedList(sec){
 }
 function cardHtml(sec,x){
  var p=x.p,i=x.i;
- var owner=canManage(p)?
-  '<div class="ownerBar">'
+ var owner='';
+ if(isEditor()){
+  owner='<div class="ownerBar">'
   +'<button class="linkBtn" onclick="addLink(\''+sec+'\','+i+')">🔗 رابط التشغيل</button>'
   +'<button onclick="togglePin(\''+sec+'\','+i+')">📌 '+(p.pinned?'إلغاء التثبيت':'تثبيت')+'</button>'
   +'<button onclick="toggleHide(\''+sec+'\','+i+')">👁️ '+(p.hidden?'إظهار':'إخفاء')+'</button>'
   +'<button onclick="editPost(\''+sec+'\','+i+')">✏️ تعديل</button>'
   +'<button onclick="movePost(\''+sec+'\','+i+',-1)">⬆️</button>'
   +'<button onclick="movePost(\''+sec+'\','+i+',1)">⬇️</button>'
-  +'<button onclick="deletePost(\''+sec+'\','+i+')">🗑️ حذف</button></div>':'';
+  +'<button onclick="deletePost(\''+sec+'\','+i+')">🗑️ حذف</button></div>';
+ }else if(canManage(p)){
+  owner='<div class="ownerBar">'
+  +'<button onclick="editPost(\''+sec+'\','+i+')">✏️ تعديل منشوري</button>'
+  +'<button onclick="deletePost(\''+sec+'\','+i+')">🗑️ حذف منشوري</button>'
+  +'<button onclick="sharePost(\''+sec+'\','+i+')">مشاركة منشوري</button></div>';
+ }
  return '<div class="card"><h3>'+p.title
   +(p.pinned?' <span class="badge">مثبت 📌</span>':'')
   +(p.hidden?' <span class="badge">مخفي 👁️</span>':'')+'</h3>'
@@ -574,11 +617,11 @@ function addComment(sec,i){
  data[sec][i].comments=data[sec][i].comments||[];
  data[sec][i].comments.push({name:name,text:t});save();renderAll();
 }
-function addLink(sec,i){if(!canManage(data[sec][i]))return;var u=prompt('الصق رابط التشغيل:',data[sec][i].url||'');if(u===null)return;data[sec][i].url=u.trim();save();renderAll();}
-function togglePin(sec,i){if(!canManage(data[sec][i]))return;data[sec][i].pinned=!data[sec][i].pinned;save();renderAll();}
-function toggleHide(sec,i){if(!canManage(data[sec][i]))return;data[sec][i].hidden=!data[sec][i].hidden;save();renderAll();}
+function addLink(sec,i){if(!isEditor())return alert('رابط التشغيل من صلاحيات المحرر فقط');var u=prompt('الصق رابط التشغيل:',data[sec][i].url||'');if(u===null)return;data[sec][i].url=u.trim();save();renderAll();}
+function togglePin(sec,i){if(!isEditor())return alert('التثبيت من صلاحيات المحرر فقط');data[sec][i].pinned=!data[sec][i].pinned;save();renderAll();}
+function toggleHide(sec,i){if(!isEditor())return alert('الإخفاء من صلاحيات المحرر فقط');data[sec][i].hidden=!data[sec][i].hidden;save();renderAll();}
 function editPost(sec,i){
- if(!canManage(data[sec][i]))return;
+ if(!canManage(data[sec][i]))return alert('لا تستطيع تعديل هذا المنشور');
  var p=data[sec][i];
  var t=prompt('العنوان:',p.title);if(t===null)return;
  var tx=prompt('النص:',p.text||'');if(tx===null)return;
@@ -587,11 +630,11 @@ function editPost(sec,i){
  p.title=t;p.text=tx;p.duration=d;p.url=u;save();renderAll();
 }
 function movePost(sec,i,dir){
- if(!canManage(data[sec][i]))return;
+ if(!isEditor())return alert('ترتيب المنشورات من صلاحيات المحرر فقط');
  var arr=data[sec];var j=i+dir;if(j<0||j>=arr.length)return;
  var tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;save();renderAll();
 }
-function deletePost(sec,i){if(!canManage(data[sec][i]))return;if(confirm('حذف هذا المنشور؟')){data[sec].splice(i,1);save();renderAll();}}
+function deletePost(sec,i){if(!canManage(data[sec][i]))return alert('لا تستطيع حذف هذا المنشور');if(confirm('حذف هذا المنشور؟')){data[sec].splice(i,1);save();renderAll();}}
 
 function today(){return new Date().toISOString().slice(0,10);}
 function addPost(sec){
