@@ -1,7 +1,8 @@
-const CACHE = 'alhamzi-library-v6';
+const CACHE = 'alhamzi-library-v7';
 const ASSETS = [
   './',
   './index.html',
+  './library.js',
   './posts.json',
   './manifest.json',
   './IMG-20261209-WA0055%282%29.jpg',
@@ -28,7 +29,11 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  const freshFirst = url.pathname.endsWith('/index.html') || url.pathname.endsWith('/posts.json') || url.pathname.endsWith('/');
+  const freshFirst =
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/library.js') ||
+    url.pathname.endsWith('/posts.json') ||
+    url.pathname.endsWith('/');
 
   if (freshFirst) {
     event.respondWith(
