@@ -1,8 +1,8 @@
-const CACHE = 'alhamzi-library-v7';
+const CACHE = 'alhamzi-library-v8';
 const ASSETS = [
   './',
   './index.html',
-  './library.js',
+  './library.js/library.js',
   './posts.json',
   './manifest.json',
   './IMG-20261209-WA0055%282%29.jpg',
