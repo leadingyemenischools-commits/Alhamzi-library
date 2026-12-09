@@ -1,7 +1,8 @@
-const CACHE = 'alhamzi-library-v5';
+const CACHE = 'alhamzi-library-v6';
 const ASSETS = [
   './',
   './index.html',
+  './posts.json',
   './manifest.json',
   './IMG-20261209-WA0055%282%29.jpg',
   './IMG-20261206-WA0079%281%29.jpg'
@@ -25,6 +26,23 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  const freshFirst = url.pathname.endsWith('/index.html') || url.pathname.endsWith('/posts.json') || url.pathname.endsWith('/');
+
+  if (freshFirst) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then(cached => {
       const network = fetch(event.request).then(response => {
