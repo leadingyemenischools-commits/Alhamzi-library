@@ -1,9 +1,10 @@
-const CACHE = 'alhamzi-library-v3';
+const CACHE = 'alhamzi-library-v5';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './IMG-20261209-WA0055%282%29.jpg'
+  './IMG-20261209-WA0055%282%29.jpg',
+  './IMG-20261206-WA0079%281%29.jpg'
 ];
 
 self.addEventListener('install', event => {
