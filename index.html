@@ -98,6 +98,8 @@ textarea{min-height:120px}
 .violations b{color:var(--gold)}
 .fileLabel{font-size:13px;color:var(--soft);display:block;margin-top:8px}
 .docBtn{display:block;text-align:center;background:var(--accent);color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin:8px 0}
+.welcome-title{font-family:'Amiri','Aref Ruqaa',serif!important;font-size:clamp(26px,7vw,44px)!important;font-weight:700!important;line-height:1.5!important;text-align:center!important;background:linear-gradient(180deg,#fff3b0 0%,#d4af37 45%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 2px 10px rgba(212,175,55,.25)}
+.shared-post-highlight{outline:3px solid #d4af37!important;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -187,7 +189,7 @@ textarea{min-height:120px}
 </section>
 
 <section id="sec-spelling">
-<h2>قاعدة الهجاء اليمانية</h2>
+<h2>قراءة القرآن بقاعدة الهجاء اليمانية</h2>
 <div class="card hidden" id="spellingForm">
 <h3 class="formTitle">إضافة مقطع صوتي</h3>
 <input id="sName" placeholder="اسم المقطع">
@@ -282,7 +284,7 @@ var publishers=JSON.parse(localStorage.getItem('publishers')||'[]');
 var mails=JSON.parse(localStorage.getItem('mails')||'[]');
 var data=JSON.parse(localStorage.getItem('library')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
 var customSections=JSON.parse(localStorage.getItem('customSections')||'[]');
-var baseSections=[['home','🏠 الرئيسية'],['spelling','🎙️ الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات']];
+var baseSections=[['home','🏠 الرئيسية'],['spelling','🎙️ قراءة القرآن بقاعدة الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات']];
 var sections=baseSections.concat(customSections).concat([['mail','📬 بريد المكتبة']]);
 var openPlayers={};
 var deferredInstall=null;
@@ -538,7 +540,7 @@ function sunoId(url){var m=url.match(/suno\.com\/(?:song|embed)\/([a-zA-Z0-9-]+)
 function ytId(url){var m=url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{6,})/);return m?m[1]:'';}
 function playerHtml(sec,i,p){
  var key=sec+'-'+i;
- if(p.docUrl)return '<a class="docBtn" href="'+p.docUrl+'" download="'+(p.docName||'مستند')+'" target="_blank">📄 فتح / تحميل المستند'+(p.docName?' ('+p.docName+')':'')+'</a>';
+ if(p.docUrl)return '<a class="docBtn" href="'+(p.downloadUrl||p.docUrl)+'" download="'+(p.docName||'مستند')+'" target="_blank">📄 فتح / تحميل المستند'+(p.docName?' ('+p.docName+')':'')+'</a>';
  if(!p.url)return '<p class="waiting">⏳ بانتظار إضافة رابط التشغيل</p>';
  if(mediaKind(p.url)==='image')return '<img src="'+p.url+'">';
  if(!openPlayers[key])return '<div class="mediaBox"><div class="mediaBar"><button class="playBtn" onclick="openPlayer(\''+key+'\')">▶ تشغيل</button></div></div>';
@@ -549,7 +551,7 @@ function playerHtml(sec,i,p){
  else inner='<audio id="pl-'+key+'" controls src="'+p.url+'"></audio>';
  var ctl=(k==='audio'||k==='video')?'<button onclick="ctlPlayer(\''+key+'\',\'play\')">▶</button><button onclick="ctlPlayer(\''+key+'\',\'pause\')">⏸</button><button onclick="ctlPlayer(\''+key+'\',\'stop\')">⏹</button>':'';
  return '<div class="mediaBox">'+inner+'<div class="mediaBar">'+ctl
-  +'<button onclick="dlMedia(\''+p.url+'\')">⬇ تحميل</button>'
+  +'<button onclick="dlMedia(\''+(p.downloadUrl||p.url)+'\')">⬇ تحميل</button>'
   +'<button onclick="sharePost(\''+sec+'\','+i+')">مشاركة</button>'
   +'<button onclick="copyText(\''+p.url+'\')">نسخ الرابط</button>'
   +'<button class="closeBtn" onclick="closePlayer(\''+key+'\')">إغلاق ✕</button></div></div>';
@@ -560,8 +562,10 @@ function ctlPlayer(key,act){var el=document.getElementById('pl-'+key);if(!el)ret
 function dlMedia(url){var a=document.createElement('a');a.href=url;a.download='';a.target='_blank';a.click();}
 function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t);alert('تم النسخ');}
 function sharePost(sec,i){
- var p=data[sec][i];var txt=p.title+(p.url?'\n'+p.url:'');
- if(navigator.share)navigator.share({title:p.title,text:txt,url:location.href});
+ var p=data[sec][i];
+ var pageUrl=location.origin+location.pathname+(p.id?'?post='+encodeURIComponent(p.id):'');
+ var txt=p.title+'\n'+pageUrl+(p.url?'\n'+p.url:'');
+ if(navigator.share)navigator.share({title:p.title,text:txt,url:pageUrl});
  else copyText(txt);
 }
 function sortedList(sec){
@@ -587,7 +591,7 @@ function cardHtml(sec,x){
   +'<button onclick="deletePost(\''+sec+'\','+i+')">🗑️ حذف منشوري</button>'
   +'<button onclick="sharePost(\''+sec+'\','+i+')">مشاركة منشوري</button></div>';
  }
- return '<div class="card"><h3>'+p.title
+ return '<div class="card"'+(p.id?' id="post-'+p.id+'"':'')+'><h3 class="'+(p.titleClass||'')+'">'+p.title
   +(p.pinned?' <span class="badge">مثبت 📌</span>':'')
   +(p.hidden?' <span class="badge">مخفي 👁️</span>':'')+'</h3>'
   +'<div class="date">'+(p.date||'')+(p.duration?' | المدة: '+p.duration:'')+' | '+(p.author||'')+'</div>'
@@ -707,9 +711,88 @@ function refresh(){
  });
  renderAll();
 }
+
+/* ===== posts.json: التعديل الأخير فقط ===== */
+function postKey(p){return p.id?('id:'+p.id):('title:'+(p.title||''));}
+function applyPostsSectionTitles(list){
+ (list||[]).forEach(function(s){
+  if(s.id!=='spelling')return;
+  var btn=document.getElementById('nav-spelling');
+  if(btn)btn.textContent=btn.textContent.replace(/قراءة القرآن بقاعدة الهجاء اليمانية|الهجاء اليمانية/g,s.title);
+  var sec=document.getElementById('sec-spelling');
+  if(sec){var h=sec.querySelector('h2');if(h)h.textContent=s.title;}
+ });
+}
+function applyWelcomeClass(){
+ document.querySelectorAll('.card h3').forEach(function(el){
+  if((el.textContent||'').indexOf('مرحبًا بكم في مكتبة الشهيد')>-1)el.classList.add('welcome-title');
+ });
+}
+function openSharedPost(){
+ var q=new URLSearchParams(location.search);
+ var id=q.get('post')||(location.hash.indexOf('#post-')===0?location.hash.slice(6):'');
+ if(!id)return;
+ Object.keys(data).forEach(function(sec){
+  var p=(data[sec]||[]).find(function(x){return x.id===id;});
+  if(!p)return;
+  showSection(sec);
+  setTimeout(function(){
+   var el=document.getElementById('post-'+id);
+   if(el){el.classList.add('shared-post-highlight');el.scrollIntoView({behavior:'smooth',block:'center'});}
+  },500);
+ });
+}
+async function loadPostsJson(){
+ try{
+  var r=await fetch('posts.json?v='+Date.now(),{cache:'no-store'});
+  if(!r.ok)return;
+  var j=await r.json();
+  applyPostsSectionTitles(j.sections||[]);
+  var by={};
+  (j.posts||[]).forEach(function(p){(by[p.section]=by[p.section]||[]).push(p);});
+  Object.keys(by).forEach(function(sec){
+   if(!Array.isArray(data[sec]))data[sec]=[];
+   var map=new Map(),titles=new Map();
+   data[sec].forEach(function(p){map.set(postKey(p),p);titles.set(p.title||'',p);});
+   by[sec].forEach(function(p){
+    var ex=map.get('id:'+p.id)||titles.get(p.title||'')||{};
+    var merged=Object.assign({},ex,{
+     id:p.id,
+     title:p.title||'',
+     titleClass:p.titleClass||'',
+     text:p.text||'',
+     url:p.url||'',
+     img:p.image||ex.img||'',
+     docUrl:p.docUrl||ex.docUrl||'',
+     docName:ex.docName||'',
+     downloadUrl:p.downloadUrl||p.url||p.docUrl||p.image||'',
+     duration:p.duration||'',
+     author:p.author||'المحرر',
+     date:p.date||'',
+     pinned:!!p.pinned,
+     hidden:!!p.hidden,
+     order:(typeof p.order==='number'?p.order:(ex.order||0)),
+     allowDownload:p.allowDownload!==false,
+     type:p.type||'',
+     likes:ex.likes||0,
+     comments:ex.comments||[]
+    });
+    map.set('id:'+p.id,merged);
+   });
+   data[sec]=Array.from(map.values());
+  });
+  renderAll();
+  applyWelcomeClass();
+  setTimeout(applyWelcomeClass,500);
+  openSharedPost();
+ }catch(e){console.warn('posts.json',e);}
+}
+/* ===== نهاية posts.json ===== */
+
 buildCustomSections();
 setTheme(localStorage.getItem('theme')||'green');
 applyName();applyPhoto();renderNav();renderSectionControls();showSection('home');refresh();
+loadPostsJson();
 </script>
 </body>
 </html>
