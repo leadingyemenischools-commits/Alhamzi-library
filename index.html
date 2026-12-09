@@ -148,6 +148,39 @@ textarea{min-height:120px}
 <input id="pubName" placeholder="اسم الناشر">
 <input id="pubPass" placeholder="كلمة سر الناشر">
 <button class="btn" onclick="addPublisher()">إضافة الناشر</button>
+<h3>🧾 إضافة منشور إلى posts.json</h3>
+<p class="waiting">املأ بيانات المنشور ورابطه الخارجي، ثم احفظ مباشرة في GitHub أو انسخ الكود.</p>
+<select id="pjSection"></select>
+<select id="pjType">
+  <option value="text">نص / عبارة</option>
+  <option value="image">صورة</option>
+  <option value="audio">صوت</option>
+  <option value="suno">Suno</option>
+  <option value="video">فيديو</option>
+  <option value="article">مقال / مستند</option>
+</select>
+<input id="pjTitle" placeholder="عنوان المنشور">
+<textarea id="pjText" placeholder="نص المنشور أو المقال أو الوصف"></textarea>
+<input id="pjUrl" placeholder="رابط التشغيل: صوت / فيديو / Suno / يوتيوب">
+<input id="pjDownload" placeholder="رابط التحميل المباشر (اختياري)">
+<input id="pjImage" placeholder="رابط الصورة (اختياري)">
+<input id="pjDoc" placeholder="رابط مستند PDF / Word (اختياري)">
+<input id="pjDuration" placeholder="المدة مثال 04:35 (اختياري)">
+<label class="fileLabel">التاريخ:</label>
+<input type="date" id="pjDate">
+<label class="fileLabel">الترتيب داخل النافذة:</label>
+<input type="number" id="pjOrder" value="1">
+<label class="fileLabel"><input type="checkbox" id="pjPinned" style="width:auto"> تثبيت المنشور</label>
+<label class="fileLabel"><input type="checkbox" id="pjHidden" style="width:auto"> إخفاء المنشور مؤقتًا</label>
+<label class="fileLabel"><input type="checkbox" id="pjAllowDownload" checked style="width:auto"> السماح بالتحميل</label>
+<button class="btn" onclick="savePostToGitHub()">حفظ مباشر في posts.json</button>
+<button class="btn" style="background:#374151" onclick="copyPostJson()">نسخ كود المنشور</button>
+<button class="btn" style="background:#374151" onclick="openPostsJson()">فتح posts.json في GitHub</button>
+<h3>🔑 رمز GitHub للحفظ المباشر</h3>
+<input id="ghToken" type="password" placeholder="الصق رمز GitHub الدقيق هنا">
+<button class="btn" onclick="saveGhToken()">حفظ الرمز في هذا الهاتف</button>
+<button class="btn btnDanger" onclick="clearGhToken()">حذف الرمز</button>
+<p class="waiting">أنشئ Fine-grained token من GitHub لمستودع Alhamzi-library فقط، بصلاحية Contents: Read and write. لا ترسل الرمز لأي شخص.</p>
 </div>
 <h3>⚖️ المخالفات والعقوبات</h3>
 <ul class="violations">
@@ -711,6 +744,91 @@ function refresh(){
  });
  renderAll();
 }
+
+/* ===== إضافة منشور إلى posts.json من الإعدادات ===== */
+var GH_OWNER='leadingyemenischools-commits';
+var GH_REPO='Alhamzi-library';
+var GH_BRANCH='main';
+function renderPostJsonControls(){
+ var sel=document.getElementById('pjSection');if(!sel)return;
+ var opts=baseSections.concat(customSections);
+ sel.innerHTML=opts.map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>';}).join('');
+ var d=document.getElementById('pjDate');if(d&&!d.value)d.value=today();
+ var t=document.getElementById('ghToken');if(t)t.value=localStorage.getItem('ghToken')||'';
+}
+var _oldToggleSettings=toggleSettings;
+toggleSettings=function(force){_oldToggleSettings(force);renderPostJsonControls();};
+function buildPostFromSettings(){
+ if(!isEditor()){alert('إضافة المنشورات إلى posts.json للمحرر فقط');return null;}
+ var sec=document.getElementById('pjSection').value;
+ var title=v('pjTitle');
+ if(!title){alert('اكتب عنوان المنشور أولاً');return null;}
+ var id=sec+'-'+Date.now();
+ var url=v('pjUrl'),download=v('pjDownload'),img=v('pjImage'),doc=v('pjDoc');
+ return {
+  id:id,
+  section:sec,
+  type:document.getElementById('pjType').value,
+  title:title,
+  titleClass:'',
+  text:v('pjText'),
+  url:url,
+  downloadUrl:download||url||doc||img,
+  image:img,
+  docUrl:doc,
+  duration:v('pjDuration'),
+  author:'المحرر',
+  date:document.getElementById('pjDate').value||today(),
+  pinned:document.getElementById('pjPinned').checked,
+  hidden:document.getElementById('pjHidden').checked,
+  order:parseInt(document.getElementById('pjOrder').value||'1',10)||1,
+  allowDownload:document.getElementById('pjAllowDownload').checked
+ };
+}
+function copyPostJson(){
+ var p=buildPostFromSettings();if(!p)return;
+ var code=JSON.stringify(p,null,2);
+ if(navigator.clipboard)navigator.clipboard.writeText(code);
+ alert('تم نسخ كود المنشور. الصقه داخل posts في posts.json');
+}
+function openPostsJson(){
+ window.open('https://github.com/'+GH_OWNER+'/'+GH_REPO+'/edit/'+GH_BRANCH+'/posts.json','_blank');
+}
+function saveGhToken(){
+ if(!isEditor())return alert('للمحرر فقط');
+ var t=v('ghToken');if(!t)return alert('الصق الرمز أولاً');
+ localStorage.setItem('ghToken',t);alert('تم حفظ الرمز في هذا الهاتف فقط');
+}
+function clearGhToken(){localStorage.removeItem('ghToken');document.getElementById('ghToken').value='';alert('تم حذف الرمز من هذا الهاتف');}
+function b64ToUtf8(b64){return decodeURIComponent(escape(atob(b64.replace(/\n/g,''))));}
+function utf8ToB64(str){return btoa(unescape(encodeURIComponent(str)));}
+async function savePostToGitHub(){
+ var p=buildPostFromSettings();if(!p)return;
+ var token=localStorage.getItem('ghToken')||v('ghToken');
+ if(!token)return alert('الصق رمز GitHub أولاً ثم اضغط حفظ الرمز، أو استخدم زر نسخ كود المنشور');
+ localStorage.setItem('ghToken',token);
+ var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/posts.json?ref='+GH_BRANCH;
+ var headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+ try{
+  var getRes=await fetch(api,{headers:headers});
+  if(!getRes.ok)throw new Error('تعذر قراءة posts.json: '+getRes.status);
+  var file=await getRes.json();
+  var json=JSON.parse(b64ToUtf8(file.content));
+  if(!Array.isArray(json.posts))json.posts=[];
+  var idx=json.posts.findIndex(function(x){return x.id===p.id;});
+  if(idx>-1)json.posts[idx]=p;else json.posts.push(p);
+  json.updatedAt=today();
+  var putRes=await fetch('https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/posts.json',{
+   method:'PUT',
+   headers:Object.assign({'Content-Type':'application/json'},headers),
+   body:JSON.stringify({message:'Add post '+p.id,content:utf8ToB64(JSON.stringify(json,null,2)+'\n'),sha:file.sha,branch:GH_BRANCH})
+  });
+  if(!putRes.ok)throw new Error('تعذر حفظ posts.json: '+putRes.status);
+  alert('تم حفظ المنشور في posts.json. قد يحتاج GitHub Pages دقيقة ليظهر للجميع.');
+  setTimeout(loadPostsJson,3000);
+ }catch(e){alert(e.message||'حدث خطأ أثناء الحفظ');}
+}
+/* ===== نهاية إضافة posts.json من الإعدادات ===== */
 
 /* ===== posts.json: التعديل الأخير فقط ===== */
 function postKey(p){return p.id?('id:'+p.id):('title:'+(p.title||''));}
