@@ -25,12 +25,21 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px}
 .headRow{display:flex;align-items:center;justify-content:center;gap:10px}
 #editorPhotoSmall{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
 #photoFallback{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px}
+.logoImg{width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;padding:4px}
 #menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:36px;height:36px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;line-height:1;display:none;padding:0}
 #settingsPanel{display:none;position:fixed;top:54px;left:10px;z-index:65;width:min(340px,92vw);max-height:82vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px;font-size:13px}
 #settingsPanel h3{color:var(--gold);margin:12px 0 6px;font-size:14px}
 #panelHead{display:flex;align-items:center;justify-content:space-between}
 #panelHead h3{margin:0}
 #panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff;font-size:15px}
+.settingsBox{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
+.settingsBox label{display:block;margin:8px 0 3px;color:var(--soft)}
+.settingsBox button{width:100%;padding:10px;margin:5px 0;border:none;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold}
+.setRow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;line-height:2}
+.setRow label{display:inline-block;margin:0 4px}
+.setRow input[type="checkbox"]{width:auto}
+.reqRow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0;line-height:1.8}
+.reqRow button{width:auto;padding:7px 10px}
 .swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .swatch{border:1px solid rgba(255,255,255,.35);border-radius:6px;height:20px;color:#fff;font-size:8px;font-weight:bold;padding:1px}
 .swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
@@ -101,16 +110,19 @@ textarea{min-height:120px}
 .welcome-title{font-family:'Amiri','Aref Ruqaa',serif!important;font-size:clamp(24px,6.2vw,38px)!important;font-weight:700!important;line-height:1.45!important;text-align:center!important;white-space:pre-line!important;background:linear-gradient(180deg,#fff3b0 0%,#d4af37 45%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 2px 10px rgba(212,175,55,.25)}
 .welcome-title .badge{display:block;width:max-content;margin:8px auto 0;font-size:11px}
 .shared-post-highlight{outline:3px solid #d4af37!important;outline-offset:4px}
+.advTools{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;line-height:2}
+.advTools button{padding:8px 10px;border:none;border-radius:9px;background:var(--bg);color:var(--gold);font-size:12px;margin:2px}
 </style>
 </head>
 <body>
 <button id="menuBtn" onclick="toggleSettings()">☰</button>
 <header>
 <div class="headRow">
-<img id="editorPhotoSmall" alt="صورة المحرر">
+<img class="logoImg libraryLogo" alt="شعار المكتبة" style="display:none">
+<img id="editorPhotoSmall" class="editorAvatar editorPhoto" alt="صورة المحرر">
 <div id="photoFallback">📚</div>
 <div>
-<h1 id="libTitle">مكتبة الحمزي الإلكترونية</h1>
+<h1 id="libTitle" class="logoText libraryName siteTitle">مكتبة الحمزي الإلكترونية</h1>
 <p class="sub">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
 <p class="prep">إعداد: الحمزي 777</p>
 </div>
@@ -202,9 +214,10 @@ textarea{min-height:120px}
 
 <section id="sec-home">
 <div class="card hero">
-<img id="editorPhotoBig" alt="صورة المحرر" style="display:none">
+<img class="logoImg libraryLogo" alt="شعار المكتبة" style="display:none;width:120px;height:120px;object-fit:contain;border-radius:20px">
+<img id="editorPhotoBig" class="editorAvatar editorPhoto" alt="صورة المحرر" style="display:none">
 <div class="bigFallback" id="photoFallbackBig">📚</div>
-<h2 id="libTitleBig">مكتبة الحمزي الإلكترونية</h2>
+<h2 id="libTitleBig" class="logoText libraryName siteTitle">مكتبة الحمزي الإلكترونية</h2>
 <p style="color:#fff;font-size:15px;margin:0">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
 <p class="slogan">علمٌ يُنتفع به، وأثرٌ يبقى، وصوتٌ حي في القلوب</p>
 <p style="color:#e7f5ee;font-size:13px;margin:2px 0 6px">إعداد: الحمزي 777</p>
@@ -253,7 +266,7 @@ textarea{min-height:120px}
 <section id="sec-videos">
 <h2>الفيديوهات العلمية</h2>
 <div class="card hidden" id="videosForm">
-<h3 class="formTitle">إضافة فيديو علمي</h3>
+<h3 class="formTitle">إضافة فييدو علمي</h3>
 <input id="vTitle" placeholder="عنوان الفيديو">
 <input id="vUrl" placeholder="رابط الفيديو (mp4 / يوتيوب)">
 <label class="fileLabel">أو ارفع فيديو من هاتفك (mp4 / mov / webm):</label>
@@ -312,5 +325,8 @@ textarea{min-height:120px}
 </section>
 
 <script src="library.js/library.js"></script>
+<script src="editor-settings.js"></script>
+<script src="library-pro.js"></script>
+<script src="library-advanced.js"></script>
 </body>
 </html>
