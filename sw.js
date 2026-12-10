@@ -1,9 +1,13 @@
-const CACHE = 'alhamzi-library-v8';
+const CACHE = 'alhamzi-library-v13';
 const ASSETS = [
   './',
   './index.html',
   './library.js/library.js',
+  './editor-settings.js',
+  './library-pro.js',
+  './library-advanced.js',
   './posts.json',
+  './settings.json',
   './manifest.json',
   './IMG-20261209-WA0055%282%29.jpg',
   './IMG-20261206-WA0079%281%29.jpg'
@@ -32,7 +36,11 @@ self.addEventListener('fetch', event => {
   const freshFirst =
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/library.js') ||
+    url.pathname.endsWith('/editor-settings.js') ||
+    url.pathname.endsWith('/library-pro.js') ||
+    url.pathname.endsWith('/library-advanced.js') ||
     url.pathname.endsWith('/posts.json') ||
+    url.pathname.endsWith('/settings.json') ||
     url.pathname.endsWith('/');
 
   if (freshFirst) {
