@@ -1,17 +1,56 @@
 (function(){
-var KEY='libraryAdvancedV1';
+var KEY='libraryAdvancedV2';
 var ADV=JSON.parse(localStorage.getItem(KEY)||'{}');
 ADV.tags=ADV.tags||{};
 ADV.readingMode=!!ADV.readingMode;
 ADV.loginFails=ADV.loginFails||0;
 ADV.lockUntil=ADV.lockUntil||0;
 ADV.spamWords=ADV.spamWords||['رابط مشبوه','ربح سريع','اشترك الآن'];
+ADV.libraryFont=ADV.libraryFont||'Aref Ruqaa';
+ADV.headingsFont=ADV.headingsFont||'Aref Ruqaa';
+ADV.libraryFontSize=ADV.libraryFontSize||31;
+ADV.headingsFontSize=ADV.headingsFontSize||22;
+ADV.libraryFontWeight=ADV.libraryFontWeight||700;
+ADV.headingsFontWeight=ADV.headingsFontWeight||700;
 function save(){localStorage.setItem(KEY,JSON.stringify(ADV));}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function cards(){return Array.prototype.slice.call(document.querySelectorAll('.card'));}
 function keyOf(card){var h=card.querySelector('h3,h2,.cardTitle');return card.id||(h?h.textContent.trim():'');}
 function titleOf(card){var h=card.querySelector('h3,h2,.cardTitle');return h?h.textContent.trim():keyOf(card);}
 function textOf(card){return card.textContent||'';}
+var fonts=['Aref Ruqaa','Amiri','Cairo','Tajawal','Scheherazade New','Reem Kufi','Lateef','Noto Naskh Arabic','Harmattan','Almarai','El Messiri','Changa','Lemonada','Mirza','Gulzar'];
+function loadFonts(){
+ if(document.getElementById('advFontsLink'))return;
+ var link=document.createElement('link');link.id='advFontsLink';link.rel='stylesheet';
+ link.href='https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Scheherazade+New:wght@400;700&family=Reem+Kufi:wght@400;700&family=Lateef:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Harmattan:wght@400;700&family=Almarai:wght@400;700;800&family=El+Messiri:wght@400;700&family=Changa:wght@400;700;800&family=Lemonada:wght@400;700&family=Mirza:wght@400;700&family=Gulzar:wght@400;700&display=swap';
+ document.head.appendChild(link);
+}
+function setFont(el,font,size,weight){
+ el.style.setProperty('font-family',"'"+font+"',serif",'important');
+ if(size)el.style.setProperty('font-size',size+'px','important');
+ if(weight)el.style.setProperty('font-weight',weight,'important');
+ el.style.setProperty('line-height','1.8','important');
+}
+function applyFonts(){
+ loadFonts();
+ document.querySelectorAll('.logoText,.libraryName,.siteTitle,#libTitle,#libTitleBig,header h1,.hero h2').forEach(function(el){
+  setFont(el,ADV.libraryFont,ADV.libraryFontSize,ADV.libraryFontWeight);
+ });
+ document.querySelectorAll('section h2,.card h3,.cardTitle,.formTitle,.welcome-title,#panelTitle,#settingsPanel h3,#settingsPanel h4,.hero .slogan').forEach(function(el){
+  if(el.id==='libTitleBig')return;
+  setFont(el,ADV.headingsFont,ADV.headingsFontSize,ADV.headingsFontWeight);
+ });
+}
+function loadRemoteFonts(){
+ fetch('settings.json?ts='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(s){
+  var changed=false;
+  if(s.libraryFont){ADV.libraryFont=s.libraryFont;changed=true;}
+  if(s.headingsFont){ADV.headingsFont=s.headingsFont;changed=true;}
+  if(s.libraryFontSize){ADV.libraryFontSize=s.libraryFontSize;changed=true;}
+  if(s.headingsFontSize){ADV.headingsFontSize=s.headingsFontSize;changed=true;}
+  if(changed){save();applyFonts();fillFontUI();}
+ }).catch(function(){});
+}
 function applyReadingMode(){
  document.body.style.fontSize=ADV.readingMode?'19px':'';
  document.body.style.lineHeight=ADV.readingMode?'2':'';
@@ -53,6 +92,7 @@ function enhanceCards(){
   box.querySelector('[data-adv="publisher"]').onclick=function(){publisherPage(card);};
   box.querySelectorAll('[data-rel]').forEach(function(b){b.onclick=function(){var target=cards().filter(function(c){return keyOf(c)===b.getAttribute('data-rel');})[0];if(target)target.scrollIntoView({behavior:'smooth',block:'center'});};});
  });
+ applyFonts();
 }
 function publisherPage(card){
  var author=(card.querySelector('.author,.publisher,[data-author]')||{}).textContent||'ناشر المكتبة';
@@ -86,10 +126,32 @@ function installPrompt(){
  b.onclick=function(){if(deferred){deferred.prompt();deferred=null;b.style.display='none';}};
  document.body.appendChild(b);
 }
+function fontOptions(selected){return fonts.map(function(f){return '<option value="'+f+'"'+(f===selected?' selected':'')+'>'+f+'</option>';}).join('');}
+function fillFontUI(){
+ var lf=document.getElementById('advLibraryFont');if(lf)lf.value=ADV.libraryFont;
+ var hf=document.getElementById('advHeadingsFont');if(hf)hf.value=ADV.headingsFont;
+ var ls=document.getElementById('advLibrarySize');if(ls)ls.value=ADV.libraryFontSize;
+ var hs=document.getElementById('advHeadingsSize');if(hs)hs.value=ADV.headingsFontSize;
+ var lw=document.getElementById('advLibraryWeight');if(lw)lw.value=ADV.libraryFontWeight;
+ var hw=document.getElementById('advHeadingsWeight');if(hw)hw.value=ADV.headingsFontWeight;
+ var lp=document.getElementById('advLibraryPreview');if(lp)setFont(lp,ADV.libraryFont,ADV.libraryFontSize,ADV.libraryFontWeight);
+ var hp=document.getElementById('advHeadingsPreview');if(hp)setFont(hp,ADV.headingsFont,ADV.headingsFontSize,ADV.headingsFontWeight);
+}
 function buildUI(){
  var panel=document.getElementById('settingsPanel');if(!panel||document.getElementById('advBox'))return;
  var box=document.createElement('div');box.id='advBox';box.className='settingsBox';
  box.innerHTML='<h3>إعدادات متقدمة إضافية</h3>'
+ +'<h4>خط اسم المكتبة والعناوين</h4>'
+ +'<label>خط اسم المكتبة</label><select id="advLibraryFont">'+fontOptions(ADV.libraryFont)+'</select>'
+ +'<label>حجم خط اسم المكتبة</label><input type="number" id="advLibrarySize" min="18" max="60" value="'+ADV.libraryFontSize+'">'
+ +'<label>سماكة خط اسم المكتبة</label><select id="advLibraryWeight"><option value="400">عادي</option><option value="700">عريض</option><option value="900">عريض جدًا</option></select>'
+ +'<div id="advLibraryPreview" style="text-align:center;padding:8px">مكتبة الحمزي الإلكترونية</div>'
+ +'<label>خط العناوين البارزة والعريضة</label><select id="advHeadingsFont">'+fontOptions(ADV.headingsFont)+'</select>'
+ +'<label>حجم خط العناوين</label><input type="number" id="advHeadingsSize" min="14" max="42" value="'+ADV.headingsFontSize+'">'
+ +'<label>سماكة خط العناوين</label><select id="advHeadingsWeight"><option value="400">عادي</option><option value="700">عريض</option><option value="900">عريض جدًا</option></select>'
+ +'<div id="advHeadingsPreview" style="text-align:center;padding:8px">عنوان منشور بارز</div>'
+ +'<button id="advSaveFonts">حفظ خطوط المكتبة</button>'
+ +'<button id="advRuqaaFonts">استخدام خط الرقعة للاسم والعناوين</button>'
  +'<label><input type="checkbox" id="advReading"'+(ADV.readingMode?' checked':'')+'> وضع القراءة المريح</label>'
  +'<h4>الوسوم</h4><select id="advPostSelect"></select><input id="advTagsInput" placeholder="وسوم مفصولة بفواصل: أناشيد, وطنية"><button id="advSaveTags">حفظ الوسوم</button>'
  +'<h4>الأرشيف</h4><input id="advMonth" placeholder="مثال: 2026-12 أو ديسمبر"><button id="advArchive">تصفية الأرشيف</button><button id="advArchiveReset">عرض الكل</button>'
@@ -98,15 +160,40 @@ function buildUI(){
  panel.appendChild(box);
  var sel=document.getElementById('advPostSelect');
  function fillPosts(){sel.innerHTML=cards().map(function(c){return '<option value="'+esc(keyOf(c))+'">'+esc(titleOf(c))+'</option>';}).join('');}
- fillPosts();
+ fillPosts();fillFontUI();
+ ['advLibraryFont','advHeadingsFont','advLibrarySize','advHeadingsSize','advLibraryWeight','advHeadingsWeight'].forEach(function(id){
+  document.getElementById(id).onchange=function(){
+   ADV.libraryFont=document.getElementById('advLibraryFont').value;
+   ADV.headingsFont=document.getElementById('advHeadingsFont').value;
+   ADV.libraryFontSize=+document.getElementById('advLibrarySize').value||31;
+   ADV.headingsFontSize=+document.getElementById('advHeadingsSize').value||22;
+   ADV.libraryFontWeight=+document.getElementById('advLibraryWeight').value||700;
+   ADV.headingsFontWeight=+document.getElementById('advHeadingsWeight').value||700;
+   fillFontUI();applyFonts();
+  };
+ });
+ document.getElementById('advSaveFonts').onclick=function(){save();applyFonts();alert('تم حفظ خط اسم المكتبة وخط العناوين');};
+ document.getElementById('advRuqaaFonts').onclick=function(){ADV.libraryFont='Aref Ruqaa';ADV.headingsFont='Aref Ruqaa';ADV.libraryFontWeight=700;ADV.headingsFontWeight=700;save();fillFontUI();applyFonts();alert('تم تطبيق خط الرقعة على اسم المكتبة والعناوين');};
  document.getElementById('advReading').onchange=function(){ADV.readingMode=this.checked;save();applyReadingMode();};
  document.getElementById('advSaveTags').onclick=function(){var key=sel.value;ADV.tags[key]=document.getElementById('advTagsInput').value.split(',').map(function(x){return x.trim();}).filter(Boolean);save();cards().forEach(function(c){delete c.dataset.advDone;var old=c.querySelector('.advTools');if(old)old.remove();});enhanceCards();alert('تم حفظ الوسوم');};
  document.getElementById('advArchive').onclick=archiveFilter;
  document.getElementById('advArchiveReset').onclick=function(){document.getElementById('advMonth').value='';archiveFilter();};
  document.getElementById('advSaveSpam').onclick=function(){ADV.spamWords=document.getElementById('advSpam').value.split('\n').map(function(x){return x.trim();}).filter(Boolean);save();alert('تم حفظ فلتر الكلمات');};
- document.getElementById('advRefresh').onclick=function(){fillPosts();enhanceCards();lazyImages();};
+ document.getElementById('advRefresh').onclick=function(){fillPosts();enhanceCards();lazyImages();applyFonts();};
  document.getElementById('advStopSpeak').onclick=function(){if('speechSynthesis' in window)speechSynthesis.cancel();};
 }
-document.addEventListener('DOMContentLoaded',function(){seo();lazyImages();applyReadingMode();buildUI();watchLogin();installPrompt();setTimeout(function(){enhanceCards();lazyImages();},900);});
-window.LibraryAdvanced={spamCheck:spamCheck,speak:speak};
+function observeChanges(){
+ var timer=null;
+ var obs=new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(function(){enhanceCards();applyFonts();lazyImages();},300);});
+ obs.observe(document.body,{childList:true,subtree:true});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ loadFonts();seo();lazyImages();applyReadingMode();buildUI();watchLogin();installPrompt();loadRemoteFonts();
+ applyFonts();
+ setTimeout(function(){enhanceCards();applyFonts();lazyImages();},500);
+ setTimeout(function(){enhanceCards();applyFonts();},1500);
+ setTimeout(function(){enhanceCards();applyFonts();},3000);
+ observeChanges();
+});
+window.LibraryAdvanced={spamCheck:spamCheck,speak:speak,applyFonts:applyFonts};
 })();
