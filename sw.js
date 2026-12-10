@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v13';
+const CACHE = 'alhamzi-library-v14';
 const ASSETS = [
   './',
   './index.html',
@@ -29,11 +29,18 @@ self.addEventListener('activate', event => {
   );
 });
 
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
   const freshFirst =
+    event.request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/library.js') ||
     url.pathname.endsWith('/editor-settings.js') ||
@@ -41,6 +48,7 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/library-advanced.js') ||
     url.pathname.endsWith('/posts.json') ||
     url.pathname.endsWith('/settings.json') ||
+    url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('/');
 
   if (freshFirst) {
@@ -51,7 +59,14 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
           return response;
         })
-        .catch(() => caches.match(event.request))
+        .catch(async () => {
+          const cached = await caches.match(event.request);
+          if (cached) return cached;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return Response.error();
+        })
     );
     return;
   }
