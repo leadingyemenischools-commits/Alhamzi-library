@@ -23,8 +23,8 @@ header h1{margin:0;font-size:30px;line-height:1.8;font-family:'Aref Ruqaa',serif
 header .sub{margin:2px 0 0;color:#fff;font-size:15px;background:transparent}
 header .prep{margin:0;color:#e7f5ee;font-size:13px;background:transparent}
 .headRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px}
-#libLogoSmall{position:absolute;top:2px;right:6px;width:54px;height:54px;object-fit:contain;background:transparent!important;border:none;border-radius:0;padding:0;display:none;z-index:6;filter:drop-shadow(0 0 6px rgba(251,191,36,.85)) drop-shadow(0 2px 4px rgba(0,0,0,.5));animation:logoGlow 2.4s infinite}
-@keyframes logoGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#libLogoSmall{position:absolute;top:4px;right:6px;width:64px;height:64px;object-fit:contain;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:0;display:none;z-index:6}
+#libLogoBig{display:none;width:150px;height:150px;object-fit:contain;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important;padding:0;margin:6px auto 2px}
 #editorPhotoSmall{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none;margin-top:10px}
 #photoFallback{width:52px;height:52px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:24px;margin-top:10px}
 #menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:38px;height:38px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px}
@@ -73,6 +73,7 @@ section h2{margin:4px 0 12px;font-size:20px;color:var(--gold);background:transpa
 .card h3{margin:0 0 6px;font-size:16px;line-height:1.6;background:transparent}
 .card p{color:#e7f5ee;font-size:14px;line-height:1.9;white-space:pre-line;background:transparent}
 .card img{width:100%;border-radius:12px}
+.card img#libLogoBig{width:150px;border-radius:0}
 audio,video,iframe{width:100%;margin:8px 0;border-radius:12px;border:0;background:#000}
 input,textarea,select{width:100%;padding:11px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg)!important;color:#fff!important;font-size:14px}
 input[type=checkbox]{width:auto}
@@ -95,9 +96,8 @@ textarea{min-height:110px}
 .empty{text-align:center;color:var(--soft);padding:24px 10px;font-size:14px;background:transparent}
 .formTitle{color:var(--gold);font-size:16px;margin:0 0 6px;background:transparent}
 .hero{text-align:center;background:var(--bg);border:1px solid var(--line);position:relative}
-#libLogoBig{position:absolute;top:4px;right:8px;width:76px;height:76px;object-fit:contain;background:transparent!important;border:none;border-radius:0;padding:0;box-shadow:none;display:none;margin:0;z-index:6;filter:drop-shadow(0 0 8px rgba(251,191,36,.9)) drop-shadow(0 3px 5px rgba(0,0,0,.5));animation:logoGlow 2.4s infinite}
-#editorPhotoBig{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:none;margin:30px auto 6px}
-#photoFallbackBig{width:120px;height:120px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:54px;margin:30px auto 6px}
+#editorPhotoBig{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:none;margin:10px auto 6px}
+#photoFallbackBig{width:120px;height:120px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:54px;margin:10px auto 6px}
 .hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--gold);background:transparent}
 .hero .slogan{color:#fff;font-size:16px;line-height:1.9;background:transparent}
 .testBtn{display:block;width:100%;margin:8px 0;padding:16px;border:2px solid var(--gold);border-radius:16px;background:linear-gradient(135deg,var(--accent),#b45309);color:#fff;font-size:18px;font-weight:bold;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:testPulse 2s infinite}
@@ -1011,7 +1011,7 @@ async function loadRemotePosts(){
   var res=await fetch('posts.json?ts='+Date.now());
   if(!res.ok)return;
   var data=await res.json();
-  var list=Array.isArray(data)?data:[STRIPPED]
+  var list=Array.isArray(data)?data:(data.posts||[]);
   list.forEach(function(p){
    if(!posts[p.section])posts[p.section]=[];
    var exists=posts[p.section].some(function(x){return x.title===p.title&&x.url===p.url;});
