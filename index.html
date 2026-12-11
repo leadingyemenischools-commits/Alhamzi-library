@@ -4,150 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#064e3b">
-<meta name="description" content="مكتبة الحمزي الإلكترونية: أناشيد وصوتيات وفيديوهات علمية وأدعية ومقالات وصور ومستندات. علم ينتفع به، وأثر يبقى، وصوت حي في القلوب.">
+<meta name="description" content="مكتبة الحمزي الإلكترونية: أناشيد وصوتيات وفيديوهات علمية وأدعية ومقالات. علم ينتفع به، وأثر يبقى، وصوت حي في القلوب.">
 <meta property="og:title" content="مكتبة الحمزي الإلكترونية">
 <meta property="og:description" content="علم ينتفع به، وأثر يبقى، وصوت حي في القلوب">
 <meta property="og:type" content="website">
-<meta property="og:image" content="IMG-20261209-WA0055%282%29.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="مكتبة الحمزي">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/jpeg" href="IMG-20261209-WA0055%282%29.jpg">
-<link rel="shortcut icon" type="image/jpeg" href="IMG-20261209-WA0055%282%29.jpg">
-<link rel="apple-touch-icon" href="IMG-20261209-WA0055%282%29.jpg">
 <title>مكتبة الحمزي الإلكترونية</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#064e3b;--card:#065f46;--accent:#d97706;--gold:#fbbf24;--soft:#a7f3d0;--line:#10b981;--text:#fff}
 *{box-sizing:border-box}
-body{font-family:sans-serif;background:var(--bg);margin:0;color:var(--text);padding-bottom:24px}
+body{font-family:sans-serif;background:var(--bg);margin:0;color:var(--text);padding-bottom:70px}
 header{background:var(--card);padding:14px;text-align:center;border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:31px;line-height:1.8;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
-header .sub{margin:2px 0 0;color:#fff;font-size:15px;line-height:1.7}
+header h1{margin:0;font-size:30px;line-height:1.8;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
+header .sub{margin:2px 0 0;color:#fff;font-size:15px}
 header .prep{margin:0;color:#e7f5ee;font-size:13px}
-.headRow{display:flex;align-items:center;justify-content:center;gap:10px}
-#editorPhotoSmall{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
-#photoFallback{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px}
-.logoImg{width:64px;height:64px;object-fit:contain;border-radius:14px;background:#fff;padding:4px}
-#menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:36px;height:36px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;line-height:1;display:none;padding:0}
-#settingsPanel{display:none;position:fixed;top:54px;left:10px;z-index:65;width:min(340px,92vw);max-height:82vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px;font-size:13px}
-#settingsPanel h3{color:var(--gold);margin:12px 0 6px;font-size:14px}
-#settingsPanel h4{color:var(--gold);margin:14px 0 6px;font-size:13px}
+#menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:38px;height:38px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;display:none}
+#settingsPanel{display:none;position:fixed;top:54px;left:10px;z-index:65;width:min(350px,94vw);max-height:84vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px;font-size:13px}
+#settingsPanel h3{color:var(--gold);margin:14px 0 6px;font-size:14px}
+#settingsPanel h4{color:var(--gold);margin:12px 0 6px;font-size:13px}
 #panelHead{display:flex;align-items:center;justify-content:space-between}
-#panelHead h3{margin:0}
-#panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff;font-size:15px}
-.settingsBox{border-top:1px dashed var(--line);margin-top:12px;padding-top:8px}
-.settingsBox label{display:block;margin:8px 0 3px;color:var(--soft)}
-.settingsBox button{width:100%;padding:10px;margin:5px 0;border:none;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold}
+#panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff}
 .setRow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;line-height:2}
-.setRow label{display:inline-block;margin:0 4px}
-.setRow input[type="checkbox"]{width:auto}
-.reqRow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0;line-height:1.8}
-.reqRow button{width:auto;padding:7px 10px}
-.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.swatch{border:1px solid rgba(255,255,255,.35);border-radius:6px;height:20px;color:#fff;font-size:8px;font-weight:bold;padding:1px}
-.swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
+.setRow label{display:block}
 #loginBar{background:var(--card);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #loginBar button{padding:9px 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px}
 #loginBar .ghost{background:var(--bg);color:var(--gold)}
-#installBtn{display:none;background:#b45309}
 #nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:var(--card);position:sticky;top:118px;z-index:9}
 #nav button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:12px;font-weight:bold;line-height:1.5}
 #nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
 section{display:none;padding:14px}
 section.active{display:block}
 section h2{margin:4px 0 12px;font-size:20px;color:var(--gold)}
-.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .card h3{margin:0 0 6px;font-size:16px;line-height:1.6}
 .card p{color:#e7f5ee;font-size:14px;line-height:1.9;white-space:pre-line}
 .card img{width:100%;border-radius:12px}
 audio,video,iframe{width:100%;margin:8px 0;border-radius:12px;border:0;background:#000}
 input,textarea,select{width:100%;padding:11px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
-textarea{min-height:120px}
+textarea{min-height:110px}
 .btn{width:100%;padding:12px;margin:5px 0;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:bold}
 .btnDanger{background:#b71c1c}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .row button{flex:1;min-width:90px;padding:10px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
-.date{color:var(--gold);font-size:12px}
-.comment{background:var(--bg);border-radius:10px;padding:9px;margin:6px 0;font-size:13px}
 .hidden{display:none}
 .empty{text-align:center;color:var(--soft);padding:24px 10px;font-size:14px}
 .formTitle{color:var(--gold);font-size:16px;margin:0 0 6px}
 .hero{text-align:center;background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--line)}
-.hero img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);margin:6px auto}
-.hero .bigFallback{width:120px;height:120px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:54px;margin:6px auto}
 .hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
-.hero .slogan{color:#ffffff;font-size:16px;line-height:1.9;margin:6px 0 2px}
-.waiting{color:var(--soft);font-size:13px}
-.badge{background:var(--accent);color:#fff;border-radius:8px;padding:2px 8px;font-size:11px}
-.mediaBox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0}
-.mediaBar{display:flex;gap:6px;flex-wrap:wrap}
-.mediaBar button{flex:1;min-width:64px;padding:9px 4px;border:none;border-radius:9px;background:var(--card);color:var(--gold);font-size:13px;font-weight:bold}
-.mediaBar .playBtn{background:var(--accent);color:#fff}
-.mediaBar .closeBtn{background:#7f1d1d;color:#fff}
-.ownerBar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
-.ownerBar button{flex:1;min-width:62px;padding:8px 3px;border:none;border-radius:9px;background:#111827;color:#fbbf24;font-size:12px}
-.ownerBar .linkBtn{background:#065f46;color:#fde68a;border:1px solid #d97706}
-.pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0}
-.pubCard .pname{font-weight:bold;font-size:14px;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px;background:var(--card)}
-.sgroup{margin-top:8px}
-.sgroup .gtitle{font-size:12px;color:var(--gold);margin-bottom:4px}
-.sbtns{display:flex;gap:6px}
-.sbtns button{flex:1;padding:7px 2px;border-radius:8px;border:2px solid rgba(255,255,255,.3);font-size:12px;font-weight:bold;color:#fff}
-.sbtns button.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
-.bYellow{background:#eab308;color:#111}
-.bBlack{background:#111827}
-.bRed{background:#dc2626}
-.bOrange{background:#ea580c}
-.bBlood{background:#7f1d1d}
-.banRow{display:flex;gap:6px;align-items:center;margin-top:6px}
-.banRow input{margin:0;padding:8px;font-size:12px}
-.banRow span{font-size:11px;color:var(--soft);white-space:nowrap}
-.banApply{width:100%;margin-top:6px;padding:9px;border:none;border-radius:9px;background:#374151;color:#fbbf24;font-size:12px;font-weight:bold}
-.finalBan{width:100%;margin-top:8px;padding:11px;border:2px solid #fca5a5;border-radius:10px;background:linear-gradient(180deg,#b91c1c,#450a0a);color:#fff;font-size:14px;font-weight:bold}
-.unban{width:100%;margin-top:6px;padding:8px;border:none;border-radius:9px;background:#065f46;color:#a7f3d0;font-size:12px}
-.statusLine{font-size:12px;color:#fca5a5;margin-top:6px}
-.violations{font-size:12px;line-height:1.9;color:#fff;padding-right:16px;margin:4px 0}
-.violations b{color:var(--gold)}
-.fileLabel{font-size:13px;color:var(--soft);display:block;margin-top:8px}
+.hero .slogan{color:#fff;font-size:16px;line-height:1.9}
 .docBtn{display:block;text-align:center;background:var(--accent);color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin:8px 0}
-.welcome-title{font-family:'Amiri','Aref Ruqaa',serif!important;font-size:clamp(24px,6.2vw,38px)!important;font-weight:700!important;line-height:1.45!important;text-align:center!important;white-space:pre-line!important;background:linear-gradient(180deg,#fff3b0 0%,#d4af37 45%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:0 2px 10px rgba(212,175,55,.25)}
-.welcome-title .badge{display:block;width:max-content;margin:8px auto 0;font-size:11px}
-.shared-post-highlight{outline:3px solid #d4af37!important;outline-offset:4px}
-.advTools{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;line-height:2}
-.advTools button{padding:8px 10px;border:none;border-radius:9px;background:var(--bg);color:var(--gold);font-size:12px;margin:2px}
-.favBtn{padding:8px 12px;border:none;border-radius:9px;background:#111827;color:#fbbf24;font-size:12px;margin-top:8px}
-#proTopBar{position:relative;z-index:5}
-@media print{
-  body{background:#fff!important;color:#000!important}
-  header,#loginBar,#nav,#menuBtn,#settingsPanel,#joinPublisherBtn,#advInstall,#proTopBar,.advTools,.favBtn,.ownerBar,.row{display:none!important}
-  section{display:block!important;padding:0}
-  .card{background:#fff!important;color:#000!important;box-shadow:none!important;border:1px solid #ddd;break-inside:avoid}
-  .card p{color:#000!important}
-}
+#restOpenBtn{position:fixed;bottom:18px;right:14px;z-index:80;padding:11px 16px;border-radius:999px;border:2px solid var(--gold);background:var(--accent);color:#fff;font-weight:bold;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#restWindow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:120;align-items:center;justify-content:center;padding:14px}
+#restBox{background:var(--card);color:#fff;width:min(520px,100%);max-height:90vh;overflow:auto;border:2px solid var(--accent);border-radius:18px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#restBox h2{text-align:center;color:var(--gold);font-family:'Aref Ruqaa',serif;margin:4px 0}
+#restNow{text-align:center;font-weight:bold;font-size:19px;margin:10px 0}
+#restStatus{text-align:center;color:var(--soft);margin:4px 0}
+.restControls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.restControls button{padding:11px 18px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-weight:bold;font-size:15px}
+.restControls .ghostBtn{background:var(--bg);color:var(--gold)}
+.restTrack{display:block;width:100%;text-align:right;margin:5px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:#fff;font-size:14px}
+.restTrack.active{background:var(--accent);border-color:var(--gold);font-weight:bold}
+.restAdminItem{border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;background:var(--bg);line-height:1.9}
+.restAdminItem button{width:auto;padding:6px 10px;margin:2px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:12px}
 </style>
 </head>
 <body>
 <button id="menuBtn" onclick="toggleSettings()">☰</button>
 <header>
-<div class="headRow">
-<img class="logoImg libraryLogo" alt="شعار المكتبة" style="display:none">
-<img id="editorPhotoSmall" class="editorAvatar editorPhoto" alt="صورة المحرر">
-<div id="photoFallback">📚</div>
-<div>
-<h1 id="libTitle" class="logoText libraryName siteTitle">مكتبة الحمزي الإلكترونية</h1>
+<h1>مكتبة الحمزي الإلكترونية</h1>
 <p class="sub">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
 <p class="prep">إعداد: الحمزي 777</p>
-</div>
-</div>
 </header>
 <div id="loginBar">
-<span id="who"></span>
+<span id="who">زائر</span>
 <span>
-<button id="installBtn" onclick="installApp()">📲 تثبيت التطبيق</button>
 <button onclick="login()">دخول المحرر / ناشر</button>
 <button class="ghost" onclick="logout()">خروج</button>
 </span>
@@ -155,97 +86,40 @@ textarea{min-height:120px}
 <div id="nav"></div>
 
 <div id="settingsPanel">
-<div id="panelHead">
-<h3 id="panelTitle">☰ الإعدادات</h3>
-<button id="panelClose" onclick="toggleSettings(false)">✕</button>
+<div id="panelHead"><h3>☰ الإعدادات</h3><button id="panelClose" onclick="toggleSettings(false)">✕</button></div>
+<h3>🎧 ضبط نافذة الاستراحة</h3>
+<div class="setRow">
+<label><input type="checkbox" id="restEnabled"> تفعيل نافذة الاستراحة</label>
+<label><input type="checkbox" id="restShowEntry"> إظهارها عند دخول الزائر</label>
+<label><input type="checkbox" id="restAutoplay"> تشغيل تلقائي عند الدخول</label>
+<label><input type="checkbox" id="restRepeat"> تشغيل الأناشيد تباعًا وتكرار القائمة</label>
 </div>
-<div id="editorOnly">
-<h3>🎨 ألوان المكتبة</h3>
-<div class="swatches" id="swatches"></div>
-<h3>✏️ الاسم والصورة</h3>
-<input id="setName" placeholder="اسم المكتبة">
-<button class="btn" onclick="saveName()">حفظ الاسم</button>
-<input id="setPhoto" placeholder="رابط صورة المحرر">
-<button class="btn" onclick="savePhoto()">حفظ الصورة</button>
-<button class="btn" onclick="changeEditorPassword()">🔐 تغيير كلمة سر المحرر</button>
-<h3>🪟 التحكم بنوافذ المكتبة (المحرر فقط)</h3>
-<input id="newSectionName" placeholder="اسم النافذة الجديدة مثال: 📖 الكتب">
-<button class="btn" onclick="addSection()">إضافة نافذة</button>
-<select id="deleteSectionSelect"></select>
-<button class="btn btnDanger" onclick="deleteSection()">حذف النافذة المختارة</button>
-<h3>👥 إضافة ناشر</h3>
-<input id="pubName" placeholder="اسم الناشر">
-<input id="pubPass" placeholder="كلمة سر الناشر">
-<button class="btn" onclick="addPublisher()">إضافة الناشر</button>
-<h3>🧾 إضافة منشور إلى posts.json</h3>
-<p class="waiting">املأ بيانات المنشور ورابطه الخارجي، ثم احفظ مباشرة في GitHub أو انسخ الكود.</p>
-<select id="pjSection"></select>
-<select id="pjType">
-  <option value="text">نص / عبارة</option>
-  <option value="image">صورة</option>
-  <option value="audio">صوت</option>
-  <option value="suno">Suno</option>
-  <option value="video">فيديو</option>
-  <option value="article">مقال / مستند</option>
-</select>
-<input id="pjTitle" placeholder="عنوان المنشور">
-<textarea id="pjText" placeholder="نص المنشور أو المقال أو الوصف"></textarea>
-<input id="pjUrl" placeholder="رابط التشغيل: صوت / فيديو / Suno / يوتيوب">
-<input id="pjDownload" placeholder="رابط التحميل المباشر (اختياري)">
-<input id="pjImage" placeholder="رابط الصورة (اختياري)">
-<input id="pjDoc" placeholder="رابط مستند PDF / Word (اختياري)">
-<input id="pjDuration" placeholder="المدة مثال 04:35 (اختياري)">
-<label class="fileLabel">التاريخ:</label>
-<input type="date" id="pjDate">
-<label class="fileLabel">الترتيب داخل النافذة:</label>
-<input type="number" id="pjOrder" value="1">
-<label class="fileLabel"><input type="checkbox" id="pjPinned" style="width:auto"> تثبيت المنشور</label>
-<label class="fileLabel"><input type="checkbox" id="pjHidden" style="width:auto"> إخفاء المنشور مؤقتًا</label>
-<label class="fileLabel"><input type="checkbox" id="pjAllowDownload" checked style="width:auto"> السماح بالتحميل</label>
-<button class="btn" onclick="savePostToGitHub()">حفظ مباشر في posts.json</button>
-<button class="btn" style="background:#374151" onclick="copyPostJson()">نسخ كود المنشور</button>
-<button class="btn" style="background:#374151" onclick="openPostsJson()">فتح posts.json في GitHub</button>
-<h3>🔑 رمز GitHub للحفظ المباشر</h3>
-<input id="ghToken" type="password" placeholder="الصق رمز GitHub الدقيق هنا">
-<button class="btn" onclick="saveGhToken()">حفظ الرمز في هذا الهاتف</button>
-<button class="btn btnDanger" onclick="clearGhToken()">حذف الرمز</button>
-<p class="waiting">أنشئ Fine-grained token من GitHub لمستودع Alhamzi-library فقط، بصلاحية Contents: Read and write. لا ترسل الرمز لأي شخص.</p>
-</div>
-<h3>⚖️ المخالفات والعقوبات</h3>
-<ul class="violations">
-<li><b>نشر محتوى مسيء أو خارج عن هدف المكتبة:</b> حذف المحتوى وتنبيه الناشر</li>
-<li><b>تكرار المخالفة بعد التنبيه:</b> إيقاف النشر والتعليق مؤقتاً لمدة أسبوع</li>
-<li><b>السب والشتم والإساءة الشديدة:</b> حذف فوري وحظر الحساب نهائياً</li>
-<li><b>نشر روابط ضارة أو إعلانات مزعجة:</b> حذف فوري وحظر نهائي</li>
-<li><b>انتحال شخصية الإدارة أو المالك:</b> حظر نهائي دون تنبيه</li>
-<li><b>نشر محتوى مخالف للشرع أو الأخلاق:</b> حذف فوري وإيقاف الحساب</li>
-<li><b>التعليقات المسيئة:</b> حذف التعليق، وعند التكرار حظر التعليق</li>
-<li><b>طلبات وهمية بأسماء وأرقام مزيفة:</b> تجاهل الطلب وحظر الرقم</li>
-<li><b>حق الإدارة:</b> للمالك حذف أي محتوى مخالف وتعديل هذه القائمة في أي وقت</li>
-</ul>
-<h3>🚫 سجل حظر الناشرين المخالفين</h3>
-<div id="pubList"></div>
+<h4>➕ إضافة نشيد إلى الاستراحة</h4>
+<input id="restNewTitle" placeholder="اسم النشيد">
+<input id="restNewUrl" placeholder="رابط النشيد أو اسم الملف: operetta.mp3">
+<button class="btn" onclick="restAddTrack()">إضافة النشيد</button>
+<h4>🎵 الأناشيد الحالية</h4>
+<div id="restAdminList"></div>
+<button class="btn" onclick="restSaveSettings()">💾 حفظ ضبط الاستراحة</button>
+<button class="btn" style="background:#374151" onclick="restResetDefaults()">استعادة الأناشيد الافتراضية</button>
+<h3>🔐 كلمة سر المحرر</h3>
+<button class="btn" onclick="changeEditorPassword()">تغيير كلمة سر المحرر</button>
 <button class="btn" style="background:#374151" onclick="toggleSettings(false)">إغلاق</button>
 </div>
 
-<section id="sec-home">
+<section id="sec-home" class="active">
 <div class="card hero">
-<img class="logoImg libraryLogo" alt="شعار المكتبة" style="display:none;width:120px;height:120px;object-fit:contain;border-radius:20px">
-<img id="editorPhotoBig" class="editorAvatar editorPhoto" alt="صورة المحرر" style="display:none">
-<div class="bigFallback" id="photoFallbackBig">📚</div>
-<h2 id="libTitleBig" class="logoText libraryName siteTitle">مكتبة الحمزي الإلكترونية</h2>
-<p style="color:#fff;font-size:15px;margin:0">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
+<h2>مكتبة الحمزي الإلكترونية</h2>
+<p style="color:#fff;margin:0">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
 <p class="slogan">علمٌ يُنتفع به، وأثرٌ يبقى، وصوتٌ حي في القلوب</p>
-<p style="color:#e7f5ee;font-size:13px;margin:2px 0 6px">إعداد: الحمزي 777</p>
+<p style="color:#e7f5ee;font-size:13px">إعداد: الحمزي 777</p>
 </div>
 <h2>الصفحة الرئيسية</h2>
 <div class="card hidden" id="homeForm">
-<h3 class="formTitle">نشر صورة / عبارة / حكمة / قول</h3>
+<h3 class="formTitle">نشر صورة / عبارة / حكمة</h3>
 <input id="hTitle" placeholder="العنوان">
 <input id="hImg" placeholder="رابط الصورة">
-<label class="fileLabel">أو ارفع صورة من هاتفك:</label>
-<input type="file" id="hFile" accept="image/*">
-<textarea id="hText" placeholder="نص العبارة أو الحكمة أو القول"></textarea>
+<textarea id="hText" placeholder="نص العبارة أو الحكمة"></textarea>
 <button class="btn" onclick="addPost('home')">نشر</button>
 </div>
 <div id="homeList"></div>
@@ -256,10 +130,7 @@ textarea{min-height:120px}
 <div class="card hidden" id="spellingForm">
 <h3 class="formTitle">إضافة مقطع صوتي</h3>
 <input id="sName" placeholder="اسم المقطع">
-<input id="sDur" placeholder="المدة 4:20">
 <input id="sUrl" placeholder="رابط الصوت المباشر (mp3 / wav / m4a)">
-<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
-<input type="file" id="sFile" accept="audio/*">
 <button class="btn" onclick="addPost('spelling')">حفظ المقطع</button>
 </div>
 <div id="spellingList"></div>
@@ -270,10 +141,7 @@ textarea{min-height:120px}
 <div class="card hidden" id="anasheedForm">
 <h3 class="formTitle">إضافة نشيد</h3>
 <input id="aName" placeholder="اسم النشيد">
-<input id="aDur" placeholder="المدة">
 <input id="aUrl" placeholder="رابط الصوت أو رابط Suno الكامل">
-<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
-<input type="file" id="aFile" accept="audio/*">
 <button class="btn" onclick="addPost('anasheed')">حفظ النشيد</button>
 </div>
 <div id="anasheedList"></div>
@@ -285,8 +153,6 @@ textarea{min-height:120px}
 <h3 class="formTitle">إضافة فيديو علمي</h3>
 <input id="vTitle" placeholder="عنوان الفيديو">
 <input id="vUrl" placeholder="رابط الفيديو (mp4 / يوتيوب)">
-<label class="fileLabel">أو ارفع فيديو من هاتفك (mp4 / mov / webm):</label>
-<input type="file" id="vFile" accept="video/*">
 <textarea id="vDesc" placeholder="وصف الفيديو"></textarea>
 <button class="btn" onclick="addPost('videos')">نشر الفيديو</button>
 </div>
@@ -299,8 +165,6 @@ textarea{min-height:120px}
 <h3 class="formTitle">إضافة دعاء</h3>
 <input id="dName" placeholder="اسم الدعاء">
 <input id="dUrl" placeholder="رابط الصوت">
-<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
-<input type="file" id="dFile" accept="audio/*">
 <textarea id="dText" placeholder="نص الدعاء"></textarea>
 <button class="btn" onclick="addPost('duas')">حفظ الدعاء</button>
 </div>
@@ -312,46 +176,220 @@ textarea{min-height:120px}
 <div class="card hidden" id="articlesForm">
 <h3 class="formTitle">كتابة مقال جديد</h3>
 <input id="arTitle" placeholder="عنوان المقال">
-<textarea id="arText" placeholder="نص المقال كاملاً" style="min-height:240px"></textarea>
+<textarea id="arText" placeholder="نص المقال كاملاً" style="min-height:220px"></textarea>
 <input id="arDoc" placeholder="رابط مستند (PDF / Word) اختياري">
-<label class="fileLabel">أو ارفع مستنداً من هاتفك (PDF / Word / نص):</label>
-<input type="file" id="arFile" accept=".pdf,.doc,.docx,.txt,.rtf">
 <button class="btn" onclick="addPost('articles')">نشر المقال</button>
 </div>
 <div id="articlesList"></div>
 </section>
 
-<div id="customSections"></div>
-
 <section id="sec-mail">
 <h2>📬 بريد المكتبة</h2>
 <div class="card">
 <h3 class="formTitle">راسل المحرر</h3>
-<p>أرسل مقالاً أو ملاحظة أو فيديو أو تسجيلاً صوتياً أو نشيداً، وسيصل إلى المحرر وحده.</p>
+<p>أرسل مقالاً أو ملاحظة أو نشيدًا أو فيديو، وسيصل إلى المحرر.</p>
 <input id="mName" placeholder="اسمك">
-<select id="mType"></select>
-<input id="mTitle" placeholder="عنوان الرسالة">
-<textarea id="mText" placeholder="نص الرسالة أو المقال أو الملاحظة"></textarea>
-<input id="mUrl" placeholder="رابط المرفق: فيديو / صوت / سونو / صورة">
-<label class="fileLabel">أو أرفق ملفاً من هاتفك (فيديو / صوت / صورة / مستند):</label>
-<input type="file" id="mFile" accept="audio/*,video/*,image/*,.pdf,.doc,.docx,.txt">
+<select id="mType">
+<option>مقال</option><option>ملاحظة</option><option>نشيد</option><option>فيديو</option><option>تسجيل صوتي</option>
+</select>
+<input id="mLink" placeholder="رابط المحتوى (اختياري)">
+<textarea id="mText" placeholder="نص الرسالة"></textarea>
 <button class="btn" onclick="sendMail()">إرسال إلى المحرر</button>
 </div>
-<div id="mailInbox"></div>
+<div id="mailList"></div>
 </section>
 
-<script src="library.js/library.js"></script>
-<script src="editor-settings.js"></script>
-<script src="library-pro.js"></script>
-<script src="library-advanced.js"></script>
+<button id="restOpenBtn" onclick="openRestWindow()">🎧 استراحة المكتبة</button>
+<div id="restWindow">
+<div id="restBox">
+<h2>🎧 استراحة المكتبة</h2>
+<p style="text-align:center;color:#e7f5ee;margin:2px 0">أناشيد خاصة بمكتبة الشهيد عبد المجيد خالد هاشم الحمزي</p>
+<div id="restNow"></div>
+<div id="restStatus"></div>
+<div class="restControls">
+<button class="ghostBtn" onclick="restPrev()">⏮ السابق</button>
+<button id="restPlayBtn" onclick="restToggle()">▶ تشغيل</button>
+<button class="ghostBtn" onclick="restNext()">التالي ⏭</button>
+</div>
+<label>🔊 مستوى الصوت</label>
+<input type="range" id="restVolume" min="0" max="100" value="85" oninput="restSetVolume(this.value)">
+<div id="restList"></div>
+<div class="restControls">
+<button class="ghostBtn" onclick="restStop()">⏹ إيقاف الصوت</button>
+<button onclick="closeRestWindow()">إغلاق النافذة</button>
+</div>
+</div>
+</div>
+
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js')
-      .then(function () { console.log('تم تفعيل ملف الخدمة'); })
-      .catch(function (error) { console.log('تعذر تفعيل ملف الخدمة', error); });
-  });
+var SECTIONS=[['home','🏠 الرئيسية'],['spelling','📖 الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات'],['mail','📬 بريد المكتبة']];
+var isEditor=localStorage.getItem('libEditor')==='1';
+var posts=JSON.parse(localStorage.getItem('libPosts')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
+function savePosts(){localStorage.setItem('libPosts',JSON.stringify(posts));}
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function buildNav(){
+ document.getElementById('nav').innerHTML=SECTIONS.map(function(s){
+  return '<button data-sec="'+s[0]+'" onclick="showSection(\''+s[0]+'\')">'+s[1]+'</button>';
+ }).join('');
 }
+function showSection(id){
+ document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
+ document.getElementById('sec-'+id).classList.add('active');
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-sec')===id);});
+ window.scrollTo(0,0);
+}
+function toggleSettings(show){
+ var p=document.getElementById('settingsPanel');
+ p.style.display=(show===false||p.style.display==='block')?'none':'block';
+}
+function login(){
+ var pass=prompt('أدخل كلمة سر المحرر');
+ var saved=localStorage.getItem('libEditorPass')||'777';
+ if(pass===saved){isEditor=true;localStorage.setItem('libEditor','1');applyEditor();alert('مرحبًا بك أيها المحرر');}
+ else if(pass!==null)alert('كلمة السر غير صحيحة');
+}
+function logout(){isEditor=false;localStorage.removeItem('libEditor');applyEditor();}
+function changeEditorPassword(){
+ var p=prompt('كلمة السر الجديدة');if(!p)return;
+ localStorage.setItem('libEditorPass',p);alert('تم تغيير كلمة السر');
+}
+function applyEditor(){
+ document.getElementById('who').textContent=isEditor?'المحرر':'زائر';
+ document.getElementById('menuBtn').style.display=isEditor?'block':'none';
+ ['homeForm','spellingForm','anasheedForm','videosForm','duasForm','articlesForm'].forEach(function(id){
+  var el=document.getElementById(id);if(el)el.classList.toggle('hidden',!isEditor);
+ });
+ renderAll();renderMail();
+}
+function val(id){return document.getElementById(id).value.trim();}
+function addPost(sec){
+ var p={id:Date.now()};
+ if(sec==='home'){p.title=val('hTitle');p.img=val('hImg');p.text=val('hText');}
+ if(sec==='spelling'){p.title=val('sName');p.url=val('sUrl');}
+ if(sec==='anasheed'){p.title=val('aName');p.url=val('aUrl');}
+ if(sec==='videos'){p.title=val('vTitle');p.url=val('vUrl');p.text=val('vDesc');}
+ if(sec==='duas'){p.title=val('dName');p.url=val('dUrl');p.text=val('dText');}
+ if(sec==='articles'){p.title=val('arTitle');p.text=val('arText');p.doc=val('arDoc');}
+ if(!p.title){alert('اكتب العنوان');return;}
+ posts[sec].unshift(p);savePosts();renderAll();alert('تم النشر');
+}
+function deletePost(sec,id){if(!confirm('حذف هذا المنشور؟'))return;posts[sec]=posts[sec].filter(function(p){return p.id!==id;});savePosts();renderAll();}
+function mediaHtml(p){
+ var h='';
+ if(p.img)h+='<img src="'+esc(p.img)+'">';
+ if(p.url){
+  if(p.url.indexOf('youtube.com')>-1||p.url.indexOf('youtu.be')>-1){
+   var vid=p.url.split('v=')[1]||p.url.split('/').pop();vid=vid.split('&')[0];
+   h+='<iframe height="220" src="https://www.youtube.com/embed/'+esc(vid)+'" allowfullscreen></iframe>';
+  }else if(/\.(mp4|webm|mov)(\?|$)/i.test(p.url)){h+='<video controls src="'+esc(p.url)+'"></video>';}
+  else if(p.url.indexOf('suno.com')>-1){h+='<a class="docBtn" target="_blank" href="'+esc(p.url)+'">تشغيل من Suno</a>';}
+  else{h+='<audio controls src="'+esc(p.url)+'"></audio>';}
+ }
+ if(p.doc)h+='<a class="docBtn" target="_blank" href="'+esc(p.doc)+'">فتح المستند</a>';
+ return h;
+}
+function renderAll(){
+ ['home','spelling','anasheed','videos','duas','articles'].forEach(function(sec){
+  var box=document.getElementById(sec+'List');if(!box)return;
+  if(!posts[sec].length){box.innerHTML='<div class="empty">لا يوجد محتوى بعد</div>';return;}
+  box.innerHTML=posts[sec].map(function(p){
+   return '<div class="card"><h3>'+esc(p.title)+'</h3>'+mediaHtml(p)+(p.text?'<p>'+esc(p.text)+'</p>':'')
+   +(isEditor?'<div class="row"><button onclick="deletePost(\''+sec+'\','+p.id+')">حذف</button></div>':'')+'</div>';
+  }).join('');
+ });
+}
+function sendMail(){
+ var name=val('mName'),text=val('mText');
+ if(!name||!text){alert('اكتب الاسم ونص الرسالة');return;}
+ var mails=JSON.parse(localStorage.getItem('libMail')||'[]');
+ mails.unshift({name:name,type:val('mType'),link:val('mLink'),text:text,date:new Date().toLocaleString('ar')});
+ localStorage.setItem('libMail',JSON.stringify(mails));
+ alert('تم إرسال رسالتك إلى المحرر');renderMail();
+}
+function renderMail(){
+ var box=document.getElementById('mailList');if(!box)return;
+ if(!isEditor){box.innerHTML='';return;}
+ var mails=JSON.parse(localStorage.getItem('libMail')||'[]');
+ box.innerHTML='<h2>رسائل واردة</h2>'+(mails.map(function(m){
+  return '<div class="card"><h3>'+esc(m.name)+' - '+esc(m.type)+'</h3><p>'+esc(m.text)+'</p>'+(m.link?'<a class="docBtn" target="_blank" href="'+esc(m.link)+'">فتح الرابط</a>':'')+'<p>'+esc(m.date)+'</p></div>';
+ }).join('')||'<div class="empty">لا رسائل</div>');
+}
+var REST_KEY='libraryRestV1';
+var restDefaults={enabled:true,showOnEntry:true,autoplay:true,defaultIndex:0,volume:0.85,repeatAll:true,tracks:[
+{title:'أوبريت مكتبة الشهيد',url:'operetta.mp3'},
+{title:'عهد لا يموت',url:'operetta2.mp3'},
+{title:'نشيد المكتبة 3',url:'nasheed3.mp3'},
+{title:'نشيد المكتبة 4',url:'nasheed4.mp3'},
+{title:'نشيد المكتبة 5',url:'nasheed5.mp3'},
+{title:'نشيد المكتبة 6',url:'nasheed6.mp3'}]};
+var restS=JSON.parse(localStorage.getItem(REST_KEY)||'null')||JSON.parse(JSON.stringify(restDefaults));
+if(!restS.tracks||!restS.tracks.length)restS.tracks=restDefaults.tracks;
+var restCurrent=Math.min(restS.defaultIndex||0,restS.tracks.length-1);
+var restAudio=new Audio();restAudio.preload='auto';restAudio.volume=restS.volume;
+function restSave(){localStorage.setItem(REST_KEY,JSON.stringify(restS));}
+function openRestWindow(){document.getElementById('restWindow').style.display='flex';restRender();}
+function closeRestWindow(){document.getElementById('restWindow').style.display='none';}
+function restRender(){
+ document.getElementById('restNow').textContent=restS.tracks[restCurrent]?restS.tracks[restCurrent].title:'لا توجد أناشيد';
+ document.getElementById('restPlayBtn').textContent=restAudio.paused?'▶ تشغيل':'⏸ إيقاف';
+ document.getElementById('restStatus').textContent=restAudio.paused?'متوقف':'يشتغل الآن 🎵';
+ document.getElementById('restList').innerHTML=restS.tracks.map(function(t,i){
+  return '<button class="restTrack'+(i===restCurrent?' active':'')+'" onclick="restPlayTrack('+i+')">'+(i+1)+'. '+esc(t.title)+'</button>';
+ }).join('');
+}
+function restPlayTrack(i){restCurrent=(i+restS.tracks.length)%restS.tracks.length;restAudio.src=restS.tracks[restCurrent].url;restPlay();}
+function restPlay(){restAudio.play().then(restRender).catch(function(){document.getElementById('restStatus').textContent='اضغط تشغيل لبدء الاستماع';});}
+function restToggle(){if(restAudio.paused)restPlay();else{restAudio.pause();restRender();}}
+function restNext(){restPlayTrack(restCurrent+1);}
+function restPrev(){restPlayTrack(restCurrent-1);}
+function restStop(){restAudio.pause();restAudio.currentTime=0;restRender();}
+function restSetVolume(v){restS.volume=v/100;restAudio.volume=restS.volume;restSave();}
+restAudio.onended=function(){if(restS.repeatAll)restNext();else restRender();};
+restAudio.onplay=restRender;restAudio.onpause=restRender;
+function restAdminRender(){
+ var list=document.getElementById('restAdminList');if(!list)return;
+ list.innerHTML=restS.tracks.map(function(t,i){
+  return '<div class="restAdminItem"><b>'+(i+1)+'. '+esc(t.title)+'</b><br><small>'+esc(t.url)+'</small><br>'
+  +'<button onclick="restEditTrack('+i+')">تعديل</button><button onclick="restDeleteTrack('+i+')">حذف</button><button onclick="restSetDefault('+i+')">جعله الافتراضي</button></div>';
+ }).join('')||'لا توجد أناشيد';
+}
+function restAddTrack(){
+ var title=val('restNewTitle'),url=val('restNewUrl');
+ if(!title||!url){alert('اكتب اسم النشيد ورابطه');return;}
+ restS.tracks.push({title:title,url:url});restSave();restAdminRender();restRender();
+ document.getElementById('restNewTitle').value='';document.getElementById('restNewUrl').value='';
+ alert('تمت إضافة النشيد');
+}
+function restDeleteTrack(i){if(!confirm('حذف هذا النشيد؟'))return;restS.tracks.splice(i,1);restSave();restAdminRender();restCurrent=0;restRender();}
+function restEditTrack(i){
+ var title=prompt('اسم النشيد',restS.tracks[i].title);if(title===null)return;
+ var url=prompt('رابط النشيد',restS.tracks[i].url);if(url===null)return;
+ restS.tracks[i]={title:title.trim(),url:url.trim()};restSave();restAdminRender();restRender();
+}
+function restSetDefault(i){restS.defaultIndex=i;restSave();alert('تم تعيينه نشيدًا افتراضيًا');}
+function restSaveSettings(){
+ restS.enabled=document.getElementById('restEnabled').checked;
+ restS.showOnEntry=document.getElementById('restShowEntry').checked;
+ restS.autoplay=document.getElementById('restAutoplay').checked;
+ restS.repeatAll=document.getElementById('restRepeat').checked;
+ restSave();alert('تم حفظ ضبط نافذة الاستراحة');
+}
+function restResetDefaults(){if(!confirm('استعادة القائمة الافتراضية؟'))return;restS=JSON.parse(JSON.stringify(restDefaults));restSave();restInitSettings();restAdminRender();restRender();alert('تمت الاستعادة');}
+function restInitSettings(){
+ document.getElementById('restEnabled').checked=restS.enabled;
+ document.getElementById('restShowEntry').checked=restS.showOnEntry;
+ document.getElementById('restAutoplay').checked=restS.autoplay;
+ document.getElementById('restRepeat').checked=restS.repeatAll;
+ document.getElementById('restVolume').value=Math.round(restS.volume*100);
+}
+buildNav();showSection('home');applyEditor();restInitSettings();restAdminRender();restRender();
+if(restS.enabled&&restS.showOnEntry)setTimeout(openRestWindow,700);
+if(restS.enabled&&restS.autoplay){
+ restAudio.src=restS.tracks[restCurrent].url;
+ setTimeout(restPlay,900);
+ document.addEventListener('click',function once(){if(restAudio.paused)restPlay();document.removeEventListener('click',once);});
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
 </body>
 </html>
