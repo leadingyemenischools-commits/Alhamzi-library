@@ -1,16 +1,24 @@
-const CACHE = 'alhamzi-library-v15';
+const CACHE = 'alhamzi-library-v20';
 const ASSETS = [
   './',
   './index.html',
-  './library.js/library.js',
+  './library.js',
   './editor-settings.js',
   './library-pro.js',
   './library-advanced.js',
+  './library-media.js',
+  './library-rest.js',
   './posts.json',
   './settings.json',
   './manifest.json',
   './IMG-20261209-WA0055%282%29.jpg',
-  './IMG-20261206-WA0079%281%29.jpg'
+  './IMG-20261206-WA0079%281%29.jpg',
+  './operetta.mp3',
+  './operetta2.mp3',
+  './nasheed3.mp3',
+  './nasheed4.mp3',
+  './nasheed5.mp3',
+  './nasheed6.mp3'
 ];
 
 self.addEventListener('install', event => {
@@ -40,6 +48,11 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(event.request.url);
 
+  if (event.request.headers.has('range')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
   const isFontRequest =
     url.hostname === 'fonts.googleapis.com' ||
     url.hostname === 'fonts.gstatic.com';
@@ -65,6 +78,8 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/editor-settings.js') ||
     url.pathname.endsWith('/library-pro.js') ||
     url.pathname.endsWith('/library-advanced.js') ||
+    url.pathname.endsWith('/library-media.js') ||
+    url.pathname.endsWith('/library-rest.js') ||
     url.pathname.endsWith('/posts.json') ||
     url.pathname.endsWith('/settings.json') ||
     url.pathname.endsWith('/manifest.json') ||
