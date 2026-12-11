@@ -8,10 +8,10 @@
 <meta property="og:title" content="مكتبة الحمزي الإلكترونية">
 <meta property="og:description" content="علم ينتفع به، وأثر يبقى، وصوت حي في القلوب">
 <meta property="og:type" content="website">
-<meta property="og:image" content="logo.png">
+<meta property="og:image" content="IMG-20261211-WA0023.jpg">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/jpeg" href="IMG-20261211-WA0023.jpg">
+<link rel="apple-touch-icon" href="IMG-20261211-WA0023.jpg">
 <title>مكتبة الحمزي الإلكترونية</title>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ header h1{margin:0;font-size:30px;line-height:1.8;font-family:'Aref Ruqaa',serif
 header .sub{margin:2px 0 0;color:#fff;font-size:15px;background:transparent}
 header .prep{margin:0;color:#e7f5ee;font-size:13px;background:transparent}
 .headRow{display:flex;align-items:center;justify-content:center;gap:8px}
-#libLogoSmall{position:absolute;top:6px;right:8px;width:64px;height:64px;object-fit:contain;background:var(--bg);border:none;border-radius:0;padding:0;box-shadow:none;display:none;z-index:5}
+#libLogoSmall{position:absolute;top:6px;right:8px;width:48px;height:48px;object-fit:contain;background:var(--bg);border:none;border-radius:0;padding:0;box-shadow:none;display:none;z-index:5}
 #editorPhotoSmall{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
 #photoFallback{width:52px;height:52px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:24px}
 #menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:38px;height:38px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px}
@@ -34,9 +34,10 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px;background:transparent}
 #panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff}
 .setRow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;line-height:2}
 .setRow label{display:block;background:transparent}
-.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.swatch{border:1px solid rgba(255,255,255,.35);border-radius:6px;height:22px;color:#fff;font-size:9px;font-weight:bold}
-.swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px}
+.swatch{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.45);color:#fff;font-size:15px;font-weight:bold;box-shadow:0 2px 7px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}
+.swatch.sel{border-color:#fff;box-shadow:0 0 0 3px var(--gold),0 3px 9px rgba(0,0,0,.45);transform:scale(1.08)}
+#themeName{color:var(--gold);font-size:13px;font-weight:bold;margin:6px 2px 0;background:transparent}
 .pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0;line-height:1.9}
 .pubCard .pname{font-weight:bold;font-size:14px;background:transparent}
 .pubCard button{width:auto;padding:6px 10px;margin:2px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:12px}
@@ -93,7 +94,7 @@ textarea{min-height:110px}
 .empty{text-align:center;color:var(--soft);padding:24px 10px;font-size:14px;background:transparent}
 .formTitle{color:var(--gold);font-size:16px;margin:0 0 6px;background:transparent}
 .hero{text-align:center;background:var(--bg);border:1px solid var(--line);position:relative}
-#libLogoBig{position:absolute;top:8px;right:8px;width:92px;height:92px;object-fit:contain;background:var(--bg);border:none;border-radius:0;padding:0;box-shadow:none;display:none;margin:0;z-index:5}
+#libLogoBig{position:absolute;top:8px;right:8px;width:70px;height:70px;object-fit:contain;background:var(--bg);border:none;border-radius:0;padding:0;box-shadow:none;display:none;margin:0;z-index:5}
 #editorPhotoBig{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:none;margin:26px auto 6px}
 #photoFallbackBig{width:120px;height:120px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:54px;margin:26px auto 6px}
 .hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--gold);background:transparent}
@@ -147,6 +148,7 @@ textarea{min-height:110px}
 <div id="editorOnly">
 <h3>🎨 ألوان المكتبة</h3>
 <div class="swatches" id="swatches"></div>
+<div id="themeName"></div>
 <h3>✏️ الاسم والشعار والصورة</h3>
 <input id="setName" placeholder="اسم المكتبة">
 <button class="btn" onclick="saveName()">حفظ الاسم</button>
@@ -476,7 +478,7 @@ var GH_OWNER='leadingyemenischools',GH_REPO='Alhamzi-library',GH_BRANCH='main';
 var BASE_SECTIONS=[['home','🏠 الرئيسية'],['spelling','📖 الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات'],['rest','🎧 الاستراحة'],['events','📅 الأحداث'],['ads','📢 الإعلانات'],['join','📝 طلب عضوية'],['mail','📬 بريد المكتبة']];
 var customSections=JSON.parse(localStorage.getItem('libCustomSections')||'[]');
 var DEFAULT_PHOTO='IMG-20261206-WA0079%281%29.jpg';
-var DEFAULT_LOGO='logo.png';
+var DEFAULT_LOGO='IMG-20261211-WA0023.jpg';
 var currentUser=localStorage.getItem('libUser')||'';
 var isEditor=currentUser==='editor';
 var posts=JSON.parse(localStorage.getItem('libPosts')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
@@ -484,11 +486,30 @@ var publishers=JSON.parse(localStorage.getItem('libPublishers')||'[]');
 var libEvents=JSON.parse(localStorage.getItem('libEvents')||'[]');
 var libAds=JSON.parse(localStorage.getItem('libAds')||'[]');
 var THEMES=[
-{name:'أخضر',bg:'#064e3b',card:'#065f46',accent:'#d97706',gold:'#fbbf24',soft:'#a7f3d0',line:'#10b981'},
+{name:'أخضر زمردي',bg:'#064e3b',card:'#065f46',accent:'#d97706',gold:'#fbbf24',soft:'#a7f3d0',line:'#10b981'},
 {name:'كحلي',bg:'#0f172a',card:'#1e293b',accent:'#2563eb',gold:'#fbbf24',soft:'#bfdbfe',line:'#3b82f6'},
 {name:'عنابي',bg:'#450a0a',card:'#7f1d1d',accent:'#b45309',gold:'#fde68a',soft:'#fecaca',line:'#dc2626'},
 {name:'بنفسجي',bg:'#2e1065',card:'#4c1d95',accent:'#9333ea',gold:'#fbbf24',soft:'#ddd6fe',line:'#a855f7'},
-{name:'بني',bg:'#292524',card:'#44403c',accent:'#d97706',gold:'#fde68a',soft:'#e7e5e4',line:'#a8a29e'}];
+{name:'بني',bg:'#292524',card:'#44403c',accent:'#d97706',gold:'#fde68a',soft:'#e7e5e4',line:'#a8a29e'},
+{name:'تركوازي',bg:'#042f2e',card:'#134e4a',accent:'#0d9488',gold:'#fde68a',soft:'#99f6e4',line:'#14b8a6'},
+{name:'وردي',bg:'#500724',card:'#831843',accent:'#db2777',gold:'#fde68a',soft:'#fbcfe8',line:'#ec4899'},
+{name:'برتقالي',bg:'#431407',card:'#7c2d12',accent:'#ea580c',gold:'#fde68a',soft:'#fed7aa',line:'#f97316'},
+{name:'رمادي',bg:'#111827',card:'#374151',accent:'#6b7280',gold:'#fbbf24',soft:'#e5e7eb',line:'#9ca3af'},
+{name:'أسود ذهبي',bg:'#09090b',card:'#27272a',accent:'#b45309',gold:'#fbbf24',soft:'#e7e5e4',line:'#a16207'},
+{name:'سماوي',bg:'#082f49',card:'#0c4a6e',accent:'#0284c7',gold:'#fde68a',soft:'#bae6fd',line:'#38bdf8'},
+{name:'زيتوني',bg:'#1a2e05',card:'#365314',accent:'#65a30d',gold:'#fde68a',soft:'#d9f99d',line:'#84cc16'},
+{name:'مرجاني',bg:'#4c0519',card:'#881337',accent:'#e11d48',gold:'#fde68a',soft:'#fecdd3',line:'#fb7185'},
+{name:'أرجواني',bg:'#3b0764',card:'#581c87',accent:'#a21caf',gold:'#fde68a',soft:'#f5d0fe',line:'#d946ef'},
+{name:'بيج داكن',bg:'#292524',card:'#57534e',accent:'#a16207',gold:'#fde68a',soft:'#e7e5e4',line:'#d6d3d1'},
+{name:'أزرق ملكي',bg:'#172554',card:'#1e3a8a',accent:'#3b82f6',gold:'#fbbf24',soft:'#bfdbfe',line:'#60a5fa'},
+{name:'نعناعي',bg:'#052e16',card:'#14532d',accent:'#16a34a',gold:'#fde68a',soft:'#bbf7d0',line:'#22c55e'},
+{name:'أحمر',bg:'#450a0a',card:'#991b1b',accent:'#dc2626',gold:'#fde68a',soft:'#fecaca',line:'#ef4444'},
+{name:'أصفر داكن',bg:'#422006',card:'#713f12',accent:'#ca8a04',gold:'#fef08a',soft:'#fef9c3',line:'#eab308'},
+{name:'فضي',bg:'#18181b',card:'#3f3f46',accent:'#71717a',gold:'#fde68a',soft:'#e4e4e7',line:'#a1a1aa'},
+{name:'أخضر غابات',bg:'#022c22',card:'#064e3b',accent:'#059669',gold:'#fbbf24',soft:'#a7f3d0',line:'#34d399'},
+{name:'نيلي',bg:'#1e1b4b',card:'#312e81',accent:'#6366f1',gold:'#fde68a',soft:'#c7d2fe',line:'#818cf8'},
+{name:'خوخي',bg:'#431407',card:'#9a3412',accent:'#fb923c',gold:'#fef3c7',soft:'#ffedd5',line:'#fdba74'},
+{name:'فيروزي',bg:'#083344',card:'#155e75',accent:'#0891b2',gold:'#fde68a',soft:'#a5f3fc',line:'#22d3ee'}];
 function savePosts(){localStorage.setItem('libPosts',JSON.stringify(posts));}
 function savePublishers(){localStorage.setItem('libPublishers',JSON.stringify(publishers));}
 function saveEvents(){localStorage.setItem('libEvents',JSON.stringify(libEvents));}
@@ -603,10 +624,12 @@ function applyEditor(){
  renderAll();renderMail();renderPublishers();renderJoinRequests();renderWindowActivity();renderEvents();renderAds();
 }
 function buildSwatches(){
- var current=localStorage.getItem('libTheme')||'أخضر';
+ var current=localStorage.getItem('libTheme')||'أخضر زمردي';
  document.getElementById('swatches').innerHTML=THEMES.map(function(t){
-  return '<button class="swatch'+(t.name===current?' sel':'')+'" style="background:'+t.card+'" onclick="applyTheme(\''+t.name+'\')">'+t.name+'</button>';
+  var selected=t.name===current;
+  return '<button class="swatch'+(selected?' sel':'')+'" title="'+esc(t.name)+'" aria-label="'+esc(t.name)+'" style="background:linear-gradient(135deg,'+t.bg+' 0%,'+t.bg+' 48%,'+t.accent+' 52%,'+t.gold+' 100%)" onclick="applyTheme(\''+t.name+'\')">'+(selected?'✓':'')+'</button>';
  }).join('');
+ document.getElementById('themeName').textContent='اللون الحالي: '+current;
 }
 function applyTheme(name){
  var t=THEMES.find(function(x){return x.name===name;})||THEMES[0];
@@ -987,7 +1010,7 @@ async function loadRemotePosts(){
   var res=await fetch('posts.json?ts='+Date.now());
   if(!res.ok)return;
   var data=await res.json();
-  var list=Array.isArray(data)?data:[STRIPPED]
+  var list=Array.isArray(data)?data:(data.posts||[]);
   list.forEach(function(p){
    if(!posts[p.section])posts[p.section]=[];
    var exists=posts[p.section].some(function(x){return x.title===p.title&&x.url===p.url;});
@@ -1073,7 +1096,7 @@ function restInitSettings(){
  document.getElementById('restRepeat').checked=restS.repeatAll;
  document.getElementById('restVolume').value=Math.round(restS.volume*100);
 }
-applyTheme(localStorage.getItem('libTheme')||'أخضر');
+applyTheme(localStorage.getItem('libTheme')||'أخضر زمردي');
 buildCustomSections();buildNav();showSection('home');
 applyName();applyPhoto();applyLogo();applyEditor();
 document.getElementById('ghToken').value=localStorage.getItem('libGhToken')||'';
