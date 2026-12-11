@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#064e3b">
-<meta name="description" content="مكتبة الحمزي الإلكترونية: أناشيد وصوتيات وفيديوهات علمية وأدعية ومقالات. علم ينتفع به، وأثر يبقى، وصوت حي في القلوب.">
+<meta name="description" content="مكتبة الحمزي الإلكترونية: أناشيد وصوتيات وفيديوهات علمية وأدعية ومقالات وصور ومستندات. علم ينتفع به، وأثر يبقى، وصوت حي في القلوب.">
 <meta property="og:title" content="مكتبة الحمزي الإلكترونية">
 <meta property="og:description" content="علم ينتفع به، وأثر يبقى، وصوت حي في القلوب">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:var(--bg);margin:0;color:var(--text);padding-bottom:70px}
 header{background:var(--card);padding:14px;text-align:center;border-bottom:3px solid var(--accent);position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:30px;line-height:1.8;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
+header h1{margin:0;font-size:30px;line-height:1.8;font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--gold)}
 header .sub{margin:2px 0 0;color:#fff;font-size:15px}
 header .prep{margin:0;color:#e7f5ee;font-size:13px}
 .headRow{display:flex;align-items:center;justify-content:center;gap:8px}
@@ -27,16 +27,28 @@ header .prep{margin:0;color:#e7f5ee;font-size:13px}
 #editorPhotoSmall{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);display:none}
 #photoFallback{width:52px;height:52px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:24px}
 #menuBtn{position:fixed;top:10px;left:10px;z-index:70;width:38px;height:38px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--gold);font-size:19px;display:none}
-#settingsPanel{display:none;position:fixed;top:54px;left:10px;z-index:65;width:min(350px,94vw);max-height:84vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px;font-size:13px}
+#settingsPanel{display:none;position:fixed;top:54px;left:10px;z-index:65;width:min(360px,94vw);max-height:84vh;overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:12px;font-size:13px}
 #settingsPanel h3{color:var(--gold);margin:14px 0 6px;font-size:14px}
 #settingsPanel h4{color:var(--gold);margin:12px 0 6px;font-size:13px}
 #panelHead{display:flex;align-items:center;justify-content:space-between}
 #panelClose{width:30px;height:30px;border:none;border-radius:8px;background:#7f1d1d;color:#fff}
 .setRow{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;line-height:2}
 .setRow label{display:block}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.swatch{border:1px solid rgba(255,255,255,.35);border-radius:6px;height:22px;color:#fff;font-size:9px;font-weight:bold}
+.swatch.sel{border-color:#fbbf24;box-shadow:0 0 0 1px #fbbf24}
+.pubCard{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0;line-height:1.9}
+.pubCard .pname{font-weight:bold;font-size:14px}
+.pubCard button{width:auto;padding:6px 10px;margin:2px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:12px}
+.pubCard .danger{background:#b71c1c}
+.pubCard .ok{background:#065f46}
+.violations{font-size:12px;line-height:1.9;color:#fff;padding-right:16px;margin:4px 0}
+.violations b{color:var(--gold)}
+.waiting{color:var(--soft);font-size:12px;line-height:1.8}
 #loginBar{background:var(--card);padding:10px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #loginBar button{padding:9px 14px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-size:14px}
 #loginBar .ghost{background:var(--bg);color:var(--gold)}
+#installBtn{display:none;background:#b45309}
 #nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:var(--card);position:sticky;top:118px;z-index:9}
 #nav button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:12px;font-weight:bold;line-height:1.5}
 #nav button.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -51,17 +63,23 @@ audio,video,iframe{width:100%;margin:8px 0;border-radius:12px;border:0;backgroun
 input,textarea,select{width:100%;padding:11px;margin:5px 0;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px}
 textarea{min-height:110px}
 .btn{width:100%;padding:12px;margin:5px 0;border:none;border-radius:11px;background:var(--accent);color:#fff;font-size:15px;font-weight:bold}
+.btnDanger{background:#b71c1c}
 .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .row button{flex:1;min-width:90px;padding:10px;border:none;border-radius:10px;background:var(--bg);color:var(--gold);font-size:13px}
+.mediaCmds{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.mediaCmds button{flex:1;min-width:82px;padding:8px 3px;border:none;border-radius:9px;background:var(--bg);color:var(--gold);font-size:12px;font-weight:bold}
+.mediaCmds .playCmd{background:var(--accent);color:#fff}
 .hidden{display:none}
 .empty{text-align:center;color:var(--soft);padding:24px 10px;font-size:14px}
 .formTitle{color:var(--gold);font-size:16px;margin:0 0 6px}
 .hero{text-align:center;background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--line)}
+#libLogoBig{width:64px;height:64px;object-fit:contain;border-radius:14px;background:var(--bg);padding:4px;display:none;margin:4px auto}
 #editorPhotoBig{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:none;margin:6px auto}
 #photoFallbackBig{width:120px;height:120px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:54px;margin:6px auto}
-.hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:#fbbf24}
+.hero h2{font-size:30px;line-height:1.8;margin:8px 0 4px;font-family:'Aref Ruqaa',serif;font-weight:700;color:var(--gold)}
 .hero .slogan{color:#fff;font-size:16px;line-height:1.9}
 .docBtn{display:block;text-align:center;background:var(--accent);color:#fff;padding:11px;border-radius:10px;text-decoration:none;font-weight:bold;margin:8px 0}
+.fileLabel{font-size:13px;color:var(--soft);display:block;margin-top:8px}
 #restOpenBtn{position:fixed;bottom:18px;right:14px;z-index:80;padding:11px 16px;border-radius:999px;border:2px solid var(--gold);background:var(--accent);color:#fff;font-weight:bold;font-size:14px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 #restWindow{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:120;align-items:center;justify-content:center;padding:14px}
 #restBox{background:var(--card);color:#fff;width:min(520px,100%);max-height:90vh;overflow:auto;border:2px solid var(--accent);border-radius:18px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -85,7 +103,7 @@ textarea{min-height:110px}
 <img id="editorPhotoSmall" alt="صورة المحرر">
 <div id="photoFallback">📚</div>
 <div>
-<h1>مكتبة الحمزي الإلكترونية</h1>
+<h1 id="libTitle">مكتبة الحمزي الإلكترونية</h1>
 <p class="sub">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
 <p class="prep">إعداد: الحمزي 777</p>
 </div>
@@ -94,6 +112,7 @@ textarea{min-height:110px}
 <div id="loginBar">
 <span id="who">زائر</span>
 <span>
+<button id="installBtn" onclick="installApp()">📲 تثبيت التطبيق</button>
 <button onclick="login()">دخول المحرر / ناشر</button>
 <button class="ghost" onclick="logout()">خروج</button>
 </span>
@@ -102,14 +121,28 @@ textarea{min-height:110px}
 
 <div id="settingsPanel">
 <div id="panelHead"><h3>☰ الإعدادات</h3><button id="panelClose" onclick="toggleSettings(false)">✕</button></div>
-<h3>🏷️ شعار المكتبة</h3>
+<div id="editorOnly">
+<h3>🎨 ألوان المكتبة</h3>
+<div class="swatches" id="swatches"></div>
+<h3>✏️ الاسم والشعار والصورة</h3>
+<input id="setName" placeholder="اسم المكتبة">
+<button class="btn" onclick="saveName()">حفظ الاسم</button>
 <input id="setLogo" placeholder="رابط شعار المكتبة أو اسم ملفه">
 <button class="btn" onclick="saveLogo()">حفظ الشعار</button>
 <button class="btn" style="background:#374151" onclick="resetLogo()">استعادة الشعار الافتراضي</button>
-<h3>🖼️ صورة المحرر</h3>
 <input id="setPhoto" placeholder="رابط صورة المحرر أو اسم ملفها">
 <button class="btn" onclick="savePhoto()">حفظ الصورة</button>
 <button class="btn" style="background:#374151" onclick="resetPhoto()">استعادة الصورة الافتراضية</button>
+<button class="btn" onclick="changeEditorPassword()">🔐 تغيير كلمة سر المحرر</button>
+<h3>🪟 التحكم بنوافذ المكتبة (المحرر فقط)</h3>
+<input id="newSectionName" placeholder="اسم النافذة الجديدة مثال: 📖 الكتب">
+<button class="btn" onclick="addSection()">إضافة نافذة</button>
+<select id="deleteSectionSelect"></select>
+<button class="btn btnDanger" onclick="deleteSection()">حذف النافذة المختارة</button>
+<h3>👥 إضافة ناشر</h3>
+<input id="pubName" placeholder="اسم الناشر">
+<input id="pubPass" placeholder="كلمة سر الناشر">
+<button class="btn" onclick="addPublisher()">إضافة الناشر</button>
 <h3>🎧 ضبط نافذة الاستراحة</h3>
 <div class="setRow">
 <label><input type="checkbox" id="restEnabled"> تفعيل نافذة الاستراحة</label>
@@ -125,26 +158,83 @@ textarea{min-height:110px}
 <div id="restAdminList"></div>
 <button class="btn" onclick="restSaveSettings()">💾 حفظ ضبط الاستراحة</button>
 <button class="btn" style="background:#374151" onclick="restResetDefaults()">استعادة الأناشيد الافتراضية</button>
-<h3>🔐 كلمة سر المحرر</h3>
-<button class="btn" onclick="changeEditorPassword()">تغيير كلمة سر المحرر</button>
+<h3>🎬 أوامر الوسائط العامة</h3>
+<button class="btn" onclick="stopAllMedia()">⏹ إيقاف كل الوسائط</button>
+<button class="btn" style="background:#374151" onclick="pauseAllMedia()">⏸ إيقاف مؤقت لكل الوسائط</button>
+<h3>🧾 إضافة منشور إلى posts.json</h3>
+<p class="waiting">املأ بيانات المنشور ورابطه الخارجي، ثم احفظ مباشرة في GitHub أو انسخ الكود.</p>
+<select id="pjSection"></select>
+<select id="pjType">
+<option value="text">نص / عبارة</option>
+<option value="image">صورة</option>
+<option value="audio">صوت</option>
+<option value="suno">Suno</option>
+<option value="video">فيديو</option>
+<option value="article">مقال / مستند</option>
+</select>
+<input id="pjTitle" placeholder="عنوان المنشور">
+<textarea id="pjText" placeholder="نص المنشور أو المقال أو الوصف"></textarea>
+<input id="pjUrl" placeholder="رابط التشغيل: صوت / فيديو / Suno / يوتيوب">
+<input id="pjDownload" placeholder="رابط التحميل المباشر (اختياري)">
+<input id="pjImage" placeholder="رابط الصورة (اختياري)">
+<input id="pjDoc" placeholder="رابط مستند PDF / Word (اختياري)">
+<input id="pjDuration" placeholder="المدة مثال 04:35 (اختياري)">
+<label class="fileLabel">التاريخ:</label>
+<input type="date" id="pjDate">
+<label class="fileLabel">الترتيب داخل النافذة:</label>
+<input type="number" id="pjOrder" value="1">
+<label class="fileLabel"><input type="checkbox" id="pjPinned" style="width:auto"> تثبيت المنشور</label>
+<label class="fileLabel"><input type="checkbox" id="pjHidden" style="width:auto"> إخفاء المنشور مؤقتًا</label>
+<label class="fileLabel"><input type="checkbox" id="pjAllowDownload" checked style="width:auto"> السماح بالتحميل</label>
+<button class="btn" onclick="savePostToGitHub()">حفظ مباشر في posts.json</button>
+<button class="btn" style="background:#374151" onclick="copyPostJson()">نسخ كود المنشور</button>
+<button class="btn" style="background:#374151" onclick="openPostsJson()">فتح posts.json في GitHub</button>
+<h3>🔑 رمز GitHub للحفظ المباشر</h3>
+<input id="ghToken" type="password" placeholder="الصق رمز GitHub الدقيق هنا">
+<button class="btn" onclick="saveGhToken()">حفظ الرمز في هذا الهاتف</button>
+<button class="btn btnDanger" onclick="clearGhToken()">حذف الرمز</button>
+<p class="waiting">أنشئ Fine-grained token من GitHub لمستودع Alhamzi-library فقط، بصلاحية Contents: Read and write. لا ترسل الرمز لأي شخص.</p>
+</div>
+<h3>📝 طلبات عضوية الناشرين</h3>
+<div id="joinRequests"></div>
+<h3>⚖️ أحكام المكتبة وعقوباتها</h3>
+<ul class="violations">
+<li><b>المادة 1:</b> هدف المكتبة نشر العلم النافع والأناشيد والقرآن والأدعية والمقالات الهادفة فقط</li>
+<li><b>المادة 2:</b> يُمنع نشر أي محتوى مسيء أو مخالف للشرع أو الأخلاق أو خارج عن هدف المكتبة</li>
+<li><b>المادة 3:</b> يُمنع السب والشتم والإساءة لأي شخص، وعقوبته الحذف الفوري والحظر النهائي</li>
+<li><b>المادة 4:</b> يُمنع نشر روابط ضارة أو إعلانات مزعجة أو محتوى مضلل</li>
+<li><b>المادة 5:</b> يُمنع انتحال شخصية الإدارة أو المالك أو أي ناشر آخر</li>
+<li><b>المادة 6:</b> المخالفة الأولى: حذف المحتوى وتنبيه الناشر</li>
+<li><b>المادة 7:</b> تكرار المخالفة بعد التنبيه: إيقاف النشر والتعليق لمدة أسبوع</li>
+<li><b>المادة 8:</b> المخالفة الثالثة أو الإساءة الشديدة: حظر نهائي دون تنبيه</li>
+<li><b>المادة 9:</b> التعليقات المسيئة تُحذف، وعند التكرار يُحظر صاحبها من التعليق</li>
+<li><b>المادة 10:</b> طلبات العضوية بأسماء أو أرقام وهمية تُرفض ويُحظر الرقم</li>
+<li><b>المادة 11:</b> للناشر حق الاعتراض بمراسلة المحرر عبر بريد المكتبة خلال ثلاثة أيام</li>
+<li><b>المادة 12:</b> للمالك حذف أي محتوى مخالف وتعديل هذه الأحكام في أي وقت</li>
+</ul>
+<h3>🚫 سجل حظر الناشرين المخالفين</h3>
+<div id="pubList"></div>
 <button class="btn" style="background:#374151" onclick="toggleSettings(false)">إغلاق</button>
 </div>
 
 <section id="sec-home" class="active">
 <div class="card hero">
+<img id="libLogoBig" alt="شعار المكتبة">
 <img id="editorPhotoBig" alt="صورة المحرر">
 <div id="photoFallbackBig">📚</div>
-<h2>مكتبة الحمزي الإلكترونية</h2>
+<h2 id="libTitleBig">مكتبة الحمزي الإلكترونية</h2>
 <p style="color:#fff;margin:0">مكتبة الشهيد / عبد المجيد خالد هاشم الحمزي</p>
 <p class="slogan">علمٌ يُنتفع به، وأثرٌ يبقى، وصوتٌ حي في القلوب</p>
 <p style="color:#e7f5ee;font-size:13px">إعداد: الحمزي 777</p>
 </div>
 <h2>الصفحة الرئيسية</h2>
 <div class="card hidden" id="homeForm">
-<h3 class="formTitle">نشر صورة / عبارة / حكمة</h3>
+<h3 class="formTitle">نشر صورة / عبارة / حكمة / قول</h3>
 <input id="hTitle" placeholder="العنوان">
 <input id="hImg" placeholder="رابط الصورة">
-<textarea id="hText" placeholder="نص العبارة أو الحكمة"></textarea>
+<label class="fileLabel">أو ارفع صورة من هاتفك:</label>
+<input type="file" id="hFile" accept="image/*">
+<textarea id="hText" placeholder="نص العبارة أو الحكمة أو القول"></textarea>
 <button class="btn" onclick="addPost('home')">نشر</button>
 </div>
 <div id="homeList"></div>
@@ -155,7 +245,10 @@ textarea{min-height:110px}
 <div class="card hidden" id="spellingForm">
 <h3 class="formTitle">إضافة مقطع صوتي</h3>
 <input id="sName" placeholder="اسم المقطع">
+<input id="sDur" placeholder="المدة 4:20">
 <input id="sUrl" placeholder="رابط الصوت المباشر (mp3 / wav / m4a)">
+<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
+<input type="file" id="sFile" accept="audio/*">
 <button class="btn" onclick="addPost('spelling')">حفظ المقطع</button>
 </div>
 <div id="spellingList"></div>
@@ -166,7 +259,10 @@ textarea{min-height:110px}
 <div class="card hidden" id="anasheedForm">
 <h3 class="formTitle">إضافة نشيد</h3>
 <input id="aName" placeholder="اسم النشيد">
+<input id="aDur" placeholder="المدة">
 <input id="aUrl" placeholder="رابط الصوت أو رابط Suno الكامل">
+<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
+<input type="file" id="aFile" accept="audio/*">
 <button class="btn" onclick="addPost('anasheed')">حفظ النشيد</button>
 </div>
 <div id="anasheedList"></div>
@@ -178,6 +274,8 @@ textarea{min-height:110px}
 <h3 class="formTitle">إضافة فيديو علمي</h3>
 <input id="vTitle" placeholder="عنوان الفيديو">
 <input id="vUrl" placeholder="رابط الفيديو (mp4 / يوتيوب)">
+<label class="fileLabel">أو ارفع فيديو من هاتفك (mp4 / mov / webm):</label>
+<input type="file" id="vFile" accept="video/*">
 <textarea id="vDesc" placeholder="وصف الفيديو"></textarea>
 <button class="btn" onclick="addPost('videos')">نشر الفيديو</button>
 </div>
@@ -190,6 +288,8 @@ textarea{min-height:110px}
 <h3 class="formTitle">إضافة دعاء</h3>
 <input id="dName" placeholder="اسم الدعاء">
 <input id="dUrl" placeholder="رابط الصوت">
+<label class="fileLabel">أو ارفع ملف صوت من هاتفك:</label>
+<input type="file" id="dFile" accept="audio/*">
 <textarea id="dText" placeholder="نص الدعاء"></textarea>
 <button class="btn" onclick="addPost('duas')">حفظ الدعاء</button>
 </div>
@@ -203,16 +303,59 @@ textarea{min-height:110px}
 <input id="arTitle" placeholder="عنوان المقال">
 <textarea id="arText" placeholder="نص المقال كاملاً" style="min-height:220px"></textarea>
 <input id="arDoc" placeholder="رابط مستند (PDF / Word) اختياري">
+<label class="fileLabel">أو ارفع مستنداً من هاتفك (PDF / Word / نص):</label>
+<input type="file" id="arFile" accept=".pdf,.doc,.docx,.txt,.rtf">
 <button class="btn" onclick="addPost('articles')">نشر المقال</button>
 </div>
 <div id="articlesList"></div>
+</section>
+
+<div id="customSections"></div>
+
+<section id="sec-join">
+<h2>📝 طلب عضوية ناشر</h2>
+<div class="card">
+<h3 class="formTitle">استمارة طلب عضوية ناشر</h3>
+<p>املأ الاستمارة وسيصل طلبك إلى المحرر للمراجعة والقبول.</p>
+<input id="jName" placeholder="الاسم الكامل">
+<input id="jPhone" placeholder="رقم الهاتف / واتساب">
+<select id="jField">
+<option>أناشيد وصوتيات</option>
+<option>فيديوهات علمية</option>
+<option>أدعية وقرآن</option>
+<option>مقالات وكتابة</option>
+<option>تصميم وصور</option>
+<option>أخرى</option>
+</select>
+<input id="jSample" placeholder="رابط نموذج من عملك (اختياري)">
+<textarea id="jReason" placeholder="لماذا تريد الانضمام ناشرًا في المكتبة؟"></textarea>
+<label class="fileLabel"><input type="checkbox" id="jAgree" style="width:auto"> أوافق على أحكام المكتبة وعقوباتها</label>
+<button class="btn" onclick="sendJoinRequest()">إرسال طلب العضوية</button>
+</div>
+<div class="card">
+<h3 class="formTitle">⚖️ أحكام المكتبة وعقوباتها</h3>
+<ul class="violations">
+<li><b>المادة 1:</b> هدف المكتبة نشر العلم النافع والأناشيد والقرآن والأدعية والمقالات الهادفة فقط</li>
+<li><b>المادة 2:</b> يُمنع نشر أي محتوى مسيء أو مخالف للشرع أو الأخلاق أو خارج عن هدف المكتبة</li>
+<li><b>المادة 3:</b> يُمنع السب والشتم والإساءة لأي شخص، وعقوبته الحذف الفوري والحظر النهائي</li>
+<li><b>المادة 4:</b> يُمنع نشر روابط ضارة أو إعلانات مزعجة أو محتوى مضلل</li>
+<li><b>المادة 5:</b> يُمنع انتحال شخصية الإدارة أو المالك أو أي ناشر آخر</li>
+<li><b>المادة 6:</b> المخالفة الأولى: حذف المحتوى وتنبيه الناشر</li>
+<li><b>المادة 7:</b> تكرار المخالفة بعد التنبيه: إيقاف النشر والتعليق لمدة أسبوع</li>
+<li><b>المادة 8:</b> المخالفة الثالثة أو الإساءة الشديدة: حظر نهائي دون تنبيه</li>
+<li><b>المادة 9:</b> التعليقات المسيئة تُحذف، وعند التكرار يُحظر صاحبها من التعليق</li>
+<li><b>المادة 10:</b> طلبات العضوية بأسماء أو أرقام وهمية تُرفض ويُحظر الرقم</li>
+<li><b>المادة 11:</b> للناشر حق الاعتراض بمراسلة المحرر عبر بريد المكتبة خلال ثلاثة أيام</li>
+<li><b>المادة 12:</b> للمالك حذف أي محتوى مخالف وتعديل هذه الأحكام في أي وقت</li>
+</ul>
+</div>
 </section>
 
 <section id="sec-mail">
 <h2>📬 بريد المكتبة</h2>
 <div class="card">
 <h3 class="formTitle">راسل المحرر</h3>
-<p>أرسل مقالاً أو ملاحظة أو نشيدًا أو فيديو، وسيصل إلى المحرر.</p>
+<p>أرسل مقالاً أو ملاحظة أو فيديو أو تسجيلاً صوتياً أو نشيداً، وسيصل إلى المحرر وحده.</p>
 <input id="mName" placeholder="اسمك">
 <select id="mType">
 <option>مقال</option><option>ملاحظة</option><option>نشيد</option><option>فيديو</option><option>تسجيل صوتي</option>
@@ -247,72 +390,53 @@ textarea{min-height:110px}
 </div>
 
 <script>
-var SECTIONS=[['home','🏠 الرئيسية'],['spelling','📖 الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات'],['mail','📬 بريد المكتبة']];
+var GH_OWNER='leadingyemenischools',GH_REPO='Alhamzi-library',GH_BRANCH='main';
+var BASE_SECTIONS=[['home','🏠 الرئيسية'],['spelling','📖 الهجاء اليمانية'],['anasheed','🎵 الأناشيد'],['videos','🎬 الفيديوهات'],['duas','🤲 الأدعية'],['articles','📰 المقالات'],['join','📝 طلب عضوية'],['mail','📬 بريد المكتبة']];
+var customSections=JSON.parse(localStorage.getItem('libCustomSections')||'[]');
 var DEFAULT_PHOTO='IMG-20261206-WA0079%281%29.jpg';
 var DEFAULT_LOGO='IMG-20261209-WA0055%282%29.jpg';
-var isEditor=localStorage.getItem('libEditor')==='1';
+var currentUser=localStorage.getItem('libUser')||'';
+var isEditor=currentUser==='editor';
 var posts=JSON.parse(localStorage.getItem('libPosts')||'{"home":[],"spelling":[],"anasheed":[],"videos":[],"duas":[],"articles":[]}');
+var publishers=JSON.parse(localStorage.getItem('libPublishers')||'[]');
+var THEMES=[
+{name:'أخضر',bg:'#064e3b',card:'#065f46',accent:'#d97706',gold:'#fbbf24',soft:'#a7f3d0',line:'#10b981'},
+{name:'كحلي',bg:'#0f172a',card:'#1e293b',accent:'#2563eb',gold:'#fbbf24',soft:'#bfdbfe',line:'#3b82f6'},
+{name:'عنابي',bg:'#450a0a',card:'#7f1d1d',accent:'#b45309',gold:'#fde68a',soft:'#fecaca',line:'#dc2626'},
+{name:'بنفسجي',bg:'#2e1065',card:'#4c1d95',accent:'#9333ea',gold:'#fbbf24',soft:'#ddd6fe',line:'#a855f7'},
+{name:'بني',bg:'#292524',card:'#44403c',accent:'#d97706',gold:'#fde68a',soft:'#e7e5e4',line:'#a8a29e'}];
 function savePosts(){localStorage.setItem('libPosts',JSON.stringify(posts));}
+function savePublishers(){localStorage.setItem('libPublishers',JSON.stringify(publishers));}
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function val(id){return document.getElementById(id).value.trim();}
 function normalizePass(p){
  return String(p||'').trim().replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);});
 }
-function saveLogo(){
- var url=val('setLogo');
- if(!url){alert('اكتب رابط الشعار أو اسم ملفه');return;}
- localStorage.setItem('libLogo',url);
- applyLogo();
- alert('تم حفظ شعار المكتبة');
-}
-function resetLogo(){
- localStorage.removeItem('libLogo');
- applyLogo();
- alert('تمت استعادة الشعار الافتراضي');
-}
-function applyLogo(){
- var url=localStorage.getItem('libLogo')||DEFAULT_LOGO;
- var logo=document.getElementById('libLogoSmall');
- logo.onload=function(){logo.style.display='block';};
- logo.onerror=function(){logo.style.display='none';};
- logo.src=url;
- if(logo.complete&&logo.naturalWidth>0)logo.style.display='block';
- var input=document.getElementById('setLogo');
- if(input)input.value=url;
-}
-function savePhoto(){
- var url=val('setPhoto');
- if(!url){alert('اكتب رابط الصورة أو اسم ملفها');return;}
- localStorage.setItem('libEditorPhoto',url);
- applyPhoto();
- alert('تم حفظ صورة المحرر');
-}
-function resetPhoto(){
- localStorage.removeItem('libEditorPhoto');
- applyPhoto();
- alert('تمت استعادة الصورة الافتراضية');
-}
-function applyPhoto(){
- var url=localStorage.getItem('libEditorPhoto')||DEFAULT_PHOTO;
- var small=document.getElementById('editorPhotoSmall');
- var big=document.getElementById('editorPhotoBig');
- var fb=document.getElementById('photoFallback');
- var fbBig=document.getElementById('photoFallbackBig');
- function ok(){small.style.display='block';big.style.display='block';fb.style.display='none';fbBig.style.display='none';}
- function bad(){small.style.display='none';big.style.display='none';fb.style.display='flex';fbBig.style.display='flex';}
- small.onload=ok;big.onload=ok;small.onerror=bad;big.onerror=bad;
- small.src=url;big.src=url;
- if(small.complete&&small.naturalWidth>0)ok();
- var input=document.getElementById('setPhoto');
- if(input)input.value=url;
-}
+function allSections(){return BASE_SECTIONS.concat(customSections);}
 function buildNav(){
- document.getElementById('nav').innerHTML=SECTIONS.map(function(s){
-  return '<button data-sec="'+s[0]+'" onclick="showSection(\''+s[0]+'\')">'+s[1]+'</button>';
+ document.getElementById('nav').innerHTML=allSections().map(function(s){
+  return '<button data-sec="'+s[0]+'" onclick="showSection(\''+s[0]+'\')">'+esc(s[1])+'</button>';
+ }).join('');
+ document.getElementById('deleteSectionSelect').innerHTML=customSections.map(function(s){
+  return '<option value="'+s[0]+'">'+esc(s[1])+'</option>';
+ }).join('')||'<option value="">لا توجد نوافذ إضافية</option>';
+ document.getElementById('pjSection').innerHTML=allSections().map(function(s){
+  return '<option value="'+s[0]+'">'+esc(s[1])+'</option>';
+ }).join('');
+}
+function buildCustomSections(){
+ document.getElementById('customSections').innerHTML=customSections.map(function(s){
+  return '<section id="sec-'+s[0]+'"><h2>'+esc(s[1])+'</h2>'
+  +'<div class="card hidden pubForm" id="'+s[0]+'Form"><h3 class="formTitle">إضافة منشور</h3>'
+  +'<input id="'+s[0]+'Title" placeholder="العنوان"><input id="'+s[0]+'Url" placeholder="رابط صوت / فيديو / صورة">'
+  +'<textarea id="'+s[0]+'Text" placeholder="النص"></textarea>'
+  +'<button class="btn" onclick="addPost(\''+s[0]+'\')">نشر</button></div>'
+  +'<div id="'+s[0]+'List"></div></section>';
  }).join('');
 }
 function showSection(id){
  document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
- document.getElementById('sec-'+id).classList.add('active');
+ var sec=document.getElementById('sec-'+id);if(sec)sec.classList.add('active');
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-sec')===id);});
  window.scrollTo(0,0);
 }
@@ -321,38 +445,204 @@ function toggleSettings(show){
  p.style.display=(show===false||p.style.display==='block')?'none':'block';
 }
 function login(){
- var pass=prompt('أدخل كلمة سر المحرر');
+ var pass=prompt('أدخل كلمة سر المحرر أو الناشر');
  if(pass===null)return;
  pass=normalizePass(pass);
  var saved=normalizePass(localStorage.getItem('libEditorPass')||'777');
- if(pass===saved){isEditor=true;localStorage.setItem('libEditor','1');applyEditor();alert('مرحبًا بك أيها المحرر');}
- else alert('كلمة السر غير صحيحة');
+ if(pass===saved){currentUser='editor';isEditor=true;localStorage.setItem('libUser','editor');applyEditor();alert('مرحبًا بك أيها المحرر');return;}
+ var pub=publishers.find(function(p){return normalizePass(p.pass)===pass;});
+ if(pub){
+  if(pub.banned){alert('هذا الحساب محظور من النشر');return;}
+  currentUser=pub.name;isEditor=false;localStorage.setItem('libUser',pub.name);applyEditor();alert('مرحبًا بك يا '+pub.name);return;
+ }
+ alert('كلمة السر غير صحيحة');
 }
-function logout(){isEditor=false;localStorage.removeItem('libEditor');applyEditor();}
+function logout(){currentUser='';isEditor=false;localStorage.removeItem('libUser');applyEditor();}
 function changeEditorPassword(){
  var p=prompt('كلمة السر الجديدة');if(p===null)return;
  p=normalizePass(p);if(!p){alert('اكتب كلمة سر');return;}
  localStorage.setItem('libEditorPass',p);alert('تم تغيير كلمة السر');
 }
+function canPublish(){return isEditor||(currentUser&&currentUser!=='editor');}
 function applyEditor(){
- document.getElementById('who').textContent=isEditor?'المحرر':'زائر';
+ document.getElementById('who').textContent=isEditor?'المحرر':(currentUser?('الناشر: '+currentUser):'زائر');
  document.getElementById('menuBtn').style.display=isEditor?'block':'none';
+ document.getElementById('editorOnly').style.display=isEditor?'block':'none';
  ['homeForm','spellingForm','anasheedForm','videosForm','duasForm','articlesForm'].forEach(function(id){
-  var el=document.getElementById(id);if(el)el.classList.toggle('hidden',!isEditor);
+  var el=document.getElementById(id);if(el)el.classList.toggle('hidden',!canPublish());
  });
- renderAll();renderMail();
+ document.querySelectorAll('.pubForm').forEach(function(el){el.classList.toggle('hidden',!canPublish());});
+ renderAll();renderMail();renderPublishers();renderJoinRequests();
 }
-function val(id){return document.getElementById(id).value.trim();}
+function buildSwatches(){
+ var current=localStorage.getItem('libTheme')||'أخضر';
+ document.getElementById('swatches').innerHTML=THEMES.map(function(t){
+  return '<button class="swatch'+(t.name===current?' sel':'')+'" style="background:'+t.card+'" onclick="applyTheme(\''+t.name+'\')">'+t.name+'</button>';
+ }).join('');
+}
+function applyTheme(name){
+ var t=THEMES.find(function(x){return x.name===name;})||THEMES[0];
+ var r=document.documentElement.style;
+ r.setProperty('--bg',t.bg);r.setProperty('--card',t.card);r.setProperty('--accent',t.accent);
+ r.setProperty('--gold',t.gold);r.setProperty('--soft',t.soft);r.setProperty('--line',t.line);
+ localStorage.setItem('libTheme',t.name);buildSwatches();
+}
+function saveName(){
+ var name=val('setName');if(!name){alert('اكتب اسم المكتبة');return;}
+ localStorage.setItem('libName',name);applyName();alert('تم حفظ الاسم');
+}
+function applyName(){
+ var name=localStorage.getItem('libName')||'مكتبة الحمزي الإلكترونية';
+ document.getElementById('libTitle').textContent=name;
+ document.getElementById('libTitleBig').textContent=name;
+ document.title=name;
+ var input=document.getElementById('setName');if(input)input.value=name;
+}
+function saveLogo(){
+ var url=val('setLogo');if(!url){alert('اكتب رابط الشعار أو اسم ملفه');return;}
+ localStorage.setItem('libLogo',url);applyLogo();alert('تم حفظ شعار المكتبة');
+}
+function resetLogo(){localStorage.removeItem('libLogo');applyLogo();alert('تمت استعادة الشعار الافتراضي');}
+function applyLogo(){
+ var url=localStorage.getItem('libLogo')||DEFAULT_LOGO;
+ ['libLogoSmall','libLogoBig'].forEach(function(id){
+  var img=document.getElementById(id);if(!img)return;
+  img.onload=function(){img.style.display='block';};
+  img.onerror=function(){img.style.display='none';};
+  img.src=url;
+  if(img.complete&&img.naturalWidth>0)img.style.display='block';
+ });
+ var input=document.getElementById('setLogo');if(input)input.value=url;
+}
+function savePhoto(){
+ var url=val('setPhoto');if(!url){alert('اكتب رابط الصورة أو اسم ملفها');return;}
+ localStorage.setItem('libEditorPhoto',url);applyPhoto();alert('تم حفظ صورة المحرر');
+}
+function resetPhoto(){localStorage.removeItem('libEditorPhoto');applyPhoto();alert('تمت استعادة الصورة الافتراضية');}
+function applyPhoto(){
+ var url=localStorage.getItem('libEditorPhoto')||DEFAULT_PHOTO;
+ var small=document.getElementById('editorPhotoSmall'),big=document.getElementById('editorPhotoBig');
+ var fb=document.getElementById('photoFallback'),fbBig=document.getElementById('photoFallbackBig');
+ function ok(){small.style.display='block';big.style.display='block';fb.style.display='none';fbBig.style.display='none';}
+ function bad(){small.style.display='none';big.style.display='none';fb.style.display='flex';fbBig.style.display='flex';}
+ small.onload=ok;big.onload=ok;small.onerror=bad;big.onerror=bad;
+ small.src=url;big.src=url;
+ if(small.complete&&small.naturalWidth>0)ok();
+ var input=document.getElementById('setPhoto');if(input)input.value=url;
+}
+function addSection(){
+ var name=val('newSectionName');if(!name){alert('اكتب اسم النافذة');return;}
+ var id='sec'+Date.now();
+ customSections.push([id,name]);posts[id]=[];
+ localStorage.setItem('libCustomSections',JSON.stringify(customSections));savePosts();
+ buildCustomSections();buildNav();applyEditor();
+ document.getElementById('newSectionName').value='';
+ alert('تمت إضافة النافذة');showSection(id);
+}
+function deleteSection(){
+ var id=document.getElementById('deleteSectionSelect').value;
+ if(!id){alert('لا توجد نافذة إضافية للحذف');return;}
+ if(!confirm('حذف هذه النافذة ومنشوراتها؟'))return;
+ customSections=customSections.filter(function(s){return s[0]!==id;});delete posts[id];
+ localStorage.setItem('libCustomSections',JSON.stringify(customSections));savePosts();
+ buildCustomSections();buildNav();applyEditor();showSection('home');
+ alert('تم حذف النافذة');
+}
+function addPublisher(){
+ var name=val('pubName'),pass=val('pubPass');
+ if(!name||!pass){alert('اكتب اسم الناشر وكلمة سره');return;}
+ publishers.push({name:name,pass:normalizePass(pass),banned:false,warnings:0});
+ savePublishers();renderPublishers();
+ document.getElementById('pubName').value='';document.getElementById('pubPass').value='';
+ alert('تمت إضافة الناشر');
+}
+function renderPublishers(){
+ var box=document.getElementById('pubList');if(!box)return;
+ if(!publishers.length){box.innerHTML='<div class="empty">لا يوجد ناشرون</div>';return;}
+ box.innerHTML=publishers.map(function(p,i){
+  return '<div class="pubCard"><div class="pname">'+esc(p.name)+(p.banned?' 🚫 محظور':' ✅ نشط')+'</div>'
+  +'<div>عدد التنبيهات: '+(p.warnings||0)+'</div>'
+  +'<button onclick="warnPublisher('+i+')">تنبيه</button>'
+  +(p.banned?'<button class="ok" onclick="unbanPublisher('+i+')">رفع الحظر</button>':'<button class="danger" onclick="banPublisher('+i+')">حظر نهائي</button>')
+  +'<button class="danger" onclick="deletePublisher('+i+')">حذف الناشر</button></div>';
+ }).join('');
+}
+function warnPublisher(i){publishers[i].warnings=(publishers[i].warnings||0)+1;if(publishers[i].warnings>=2)publishers[i].banned=true;savePublishers();renderPublishers();alert('تم تنبيه الناشر');}
+function banPublisher(i){if(!confirm('حظر هذا الناشر نهائيًا؟'))return;publishers[i].banned=true;savePublishers();renderPublishers();}
+function unbanPublisher(i){publishers[i].banned=false;publishers[i].warnings=0;savePublishers();renderPublishers();}
+function deletePublisher(i){if(!confirm('حذف هذا الناشر؟'))return;publishers.splice(i,1);savePublishers();renderPublishers();}
+function sendJoinRequest(){
+ var name=val('jName'),phone=val('jPhone'),reason=val('jReason');
+ if(!name||!phone||!reason){alert('املأ الاسم ورقم الهاتف وسبب الطلب');return;}
+ if(!document.getElementById('jAgree').checked){alert('يجب الموافقة على أحكام المكتبة');return;}
+ var reqs=JSON.parse(localStorage.getItem('libJoinRequests')||'[]');
+ reqs.unshift({name:name,phone:phone,field:val('jField'),sample:val('jSample'),reason:reason,date:new Date().toLocaleString('ar'),status:'قيد المراجعة'});
+ localStorage.setItem('libJoinRequests',JSON.stringify(reqs));
+ alert('تم إرسال طلب العضوية إلى المحرر');
+ renderJoinRequests();
+}
+function renderJoinRequests(){
+ var box=document.getElementById('joinRequests');if(!box)return;
+ if(!isEditor){box.innerHTML='<div class="empty">تظهر الطلبات للمحرر فقط</div>';return;}
+ var reqs=JSON.parse(localStorage.getItem('libJoinRequests')||'[]');
+ if(!reqs.length){box.innerHTML='<div class="empty">لا توجد طلبات عضوية</div>';return;}
+ box.innerHTML=reqs.map(function(r,i){
+  return '<div class="pubCard"><div class="pname">'+esc(r.name)+' - '+esc(r.status)+'</div>'
+  +'<div>الهاتف: '+esc(r.phone)+'<br>المجال: '+esc(r.field)+'<br>السبب: '+esc(r.reason)
+  +(r.sample?'<br><a href="'+esc(r.sample)+'" target="_blank" style="color:#fbbf24">نموذج العمل</a>':'')
+  +'<br>'+esc(r.date)+'</div>'
+  +'<button onclick="approveJoin('+i+')">قبول وإنشاء ناشر</button>'
+  +'<button class="danger" onclick="rejectJoin('+i+')">رفض</button>'
+  +'<button class="danger" onclick="deleteJoin('+i+')">حذف الطلب</button></div>';
+ }).join('');
+}
+function approveJoin(i){
+ var reqs=JSON.parse(localStorage.getItem('libJoinRequests')||'[]');
+ var pass=prompt('كلمة سر الناشر الجديد '+reqs[i].name);
+ if(pass===null)return;
+ publishers.push({name:reqs[i].name,pass:normalizePass(pass),banned:false,warnings:0});
+ savePublishers();
+ reqs[i].status='مقبول';
+ localStorage.setItem('libJoinRequests',JSON.stringify(reqs));
+ renderJoinRequests();renderPublishers();
+ alert('تم قبول العضو وإنشاء حساب الناشر');
+}
+function rejectJoin(i){
+ var reqs=JSON.parse(localStorage.getItem('libJoinRequests')||'[]');
+ reqs[i].status='مرفوض';
+ localStorage.setItem('libJoinRequests',JSON.stringify(reqs));
+ renderJoinRequests();
+}
+function deleteJoin(i){
+ if(!confirm('حذف هذا الطلب؟'))return;
+ var reqs=JSON.parse(localStorage.getItem('libJoinRequests')||'[]');
+ reqs.splice(i,1);
+ localStorage.setItem('libJoinRequests',JSON.stringify(reqs));
+ renderJoinRequests();
+}
+function readFileAsDataUrl(input,callback){
+ var file=input&&input.files&&input.files[0];
+ if(!file){callback('');return;}
+ var reader=new FileReader();
+ reader.onload=function(){callback(reader.result);};
+ reader.readAsDataURL(file);
+}
 function addPost(sec){
- var p={id:Date.now()};
- if(sec==='home'){p.title=val('hTitle');p.img=val('hImg');p.text=val('hText');}
- if(sec==='spelling'){p.title=val('sName');p.url=val('sUrl');}
- if(sec==='anasheed'){p.title=val('aName');p.url=val('aUrl');}
- if(sec==='videos'){p.title=val('vTitle');p.url=val('vUrl');p.text=val('vDesc');}
- if(sec==='duas'){p.title=val('dName');p.url=val('dUrl');p.text=val('dText');}
- if(sec==='articles'){p.title=val('arTitle');p.text=val('arText');p.doc=val('arDoc');}
+ var p={id:Date.now(),by:isEditor?'المحرر':currentUser};
+ var fileInput=null;
+ if(sec==='home'){p.title=val('hTitle');p.img=val('hImg');p.text=val('hText');fileInput=document.getElementById('hFile');}
+ else if(sec==='spelling'){p.title=val('sName');p.duration=val('sDur');p.url=val('sUrl');fileInput=document.getElementById('sFile');}
+ else if(sec==='anasheed'){p.title=val('aName');p.duration=val('aDur');p.url=val('aUrl');fileInput=document.getElementById('aFile');}
+ else if(sec==='videos'){p.title=val('vTitle');p.url=val('vUrl');p.text=val('vDesc');fileInput=document.getElementById('vFile');}
+ else if(sec==='duas'){p.title=val('dName');p.url=val('dUrl');p.text=val('dText');fileInput=document.getElementById('dFile');}
+ else if(sec==='articles'){p.title=val('arTitle');p.text=val('arText');p.doc=val('arDoc');fileInput=document.getElementById('arFile');}
+ else{p.title=val(sec+'Title');p.url=val(sec+'Url');p.text=val(sec+'Text');}
  if(!p.title){alert('اكتب العنوان');return;}
- posts[sec].unshift(p);savePosts();renderAll();alert('تم النشر');
+ readFileAsDataUrl(fileInput,function(dataUrl){
+  if(dataUrl){if(sec==='home')p.img=dataUrl;else if(sec==='articles')p.doc=dataUrl;else p.url=dataUrl;}
+  if(!posts[sec])posts[sec]=[];
+  posts[sec].unshift(p);savePosts();renderAll();alert('تم النشر');
+ });
 }
 function deletePost(sec,id){if(!confirm('حذف هذا المنشور؟'))return;posts[sec]=posts[sec].filter(function(p){return p.id!==id;});savePosts();renderAll();}
 function mediaHtml(p){
@@ -362,20 +652,59 @@ function mediaHtml(p){
   if(p.url.indexOf('youtube.com')>-1||p.url.indexOf('youtu.be')>-1){
    var vid=p.url.split('v=')[1]||p.url.split('/').pop();vid=vid.split('&')[0];
    h+='<iframe height="220" src="https://www.youtube.com/embed/'+esc(vid)+'" allowfullscreen></iframe>';
-  }else if(/\.(mp4|webm|mov)(\?|$)/i.test(p.url)){h+='<video controls src="'+esc(p.url)+'"></video>';}
+  }else if(/\.(mp4|webm|mov)(\?|$)/i.test(p.url)||p.url.indexOf('data:video')===0){h+='<video controls src="'+esc(p.url)+'"></video>';}
   else if(p.url.indexOf('suno.com')>-1){h+='<a class="docBtn" target="_blank" href="'+esc(p.url)+'">تشغيل من Suno</a>';}
+  else if(/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(p.url)||p.url.indexOf('data:image')===0){h+='<img src="'+esc(p.url)+'">';}
   else{h+='<audio controls src="'+esc(p.url)+'"></audio>';}
+  h+='<div class="mediaCmds">'
+  +'<button class="playCmd" onclick="mediaPlay(this)">▶ تشغيل</button>'
+  +'<button onclick="mediaPause(this)">⏸ إيقاف</button>'
+  +'<button onclick="mediaRestart(this)">↺ من البداية</button>'
+  +'<button onclick="mediaDownload(\''+esc(p.url)+'\')">⬇ تحميل</button>'
+  +'<button onclick="mediaCopyLink(\''+esc(p.url)+'\')">🔗 نسخ الرابط</button>'
+  +'<button onclick="mediaShare(\''+esc(p.title)+'\',\''+esc(p.url)+'\')">📤 مشاركة</button>'
+  +'</div>';
  }
  if(p.doc)h+='<a class="docBtn" target="_blank" href="'+esc(p.doc)+'">فتح المستند</a>';
+ if(p.download)h+='<a class="docBtn" target="_blank" href="'+esc(p.download)+'">تحميل</a>';
  return h;
 }
+function mediaEl(btn){var card=btn.closest('.card');return card?card.querySelector('audio,video'):null;}
+function mediaPlay(btn){var m=mediaEl(btn);if(m){pauseAllMedia();m.play();}}
+function mediaPause(btn){var m=mediaEl(btn);if(m)m.pause();}
+function mediaRestart(btn){var m=mediaEl(btn);if(m){pauseAllMedia();m.currentTime=0;m.play();}}
+function mediaDownload(url){
+ var a=document.createElement('a');a.href=url;a.download='';a.target='_blank';
+ document.body.appendChild(a);a.click();a.remove();
+}
+function mediaCopyLink(url){
+ if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert('تم نسخ الرابط');});
+ else prompt('انسخ الرابط',url);
+}
+function mediaShare(title,url){
+ if(navigator.share)navigator.share({title:title,url:url}).catch(function(){});
+ else mediaCopyLink(url);
+}
+function pauseAllMedia(){
+ document.querySelectorAll('audio,video').forEach(function(m){m.pause();});
+ if(typeof restAudio!=='undefined')restAudio.pause();
+}
+function stopAllMedia(){
+ document.querySelectorAll('audio,video').forEach(function(m){m.pause();m.currentTime=0;});
+ if(typeof restAudio!=='undefined'){restAudio.pause();restAudio.currentTime=0;restRender();}
+}
 function renderAll(){
- ['home','spelling','anasheed','videos','duas','articles'].forEach(function(sec){
+ allSections().forEach(function(s){
+  var sec=s[0];if(sec==='mail'||sec==='join')return;
   var box=document.getElementById(sec+'List');if(!box)return;
-  if(!posts[sec].length){box.innerHTML='<div class="empty">لا يوجد محتوى بعد</div>';return;}
-  box.innerHTML=posts[sec].map(function(p){
-   return '<div class="card"><h3>'+esc(p.title)+'</h3>'+mediaHtml(p)+(p.text?'<p>'+esc(p.text)+'</p>':'')
-   +(isEditor?'<div class="row"><button onclick="deletePost(\''+sec+'\','+p.id+')">حذف</button></div>':'')+'</div>';
+  var list=(posts[sec]||[]).filter(function(p){return !p.hidden||isEditor;});
+  if(!list.length){box.innerHTML='<div class="empty">لا يوجد محتوى بعد</div>';return;}
+  box.innerHTML=list.map(function(p){
+   return '<div class="card"><h3>'+esc(p.title)+(p.pinned?' 📌':'')+'</h3>'+mediaHtml(p)
+   +(p.text?'<p>'+esc(p.text)+'</p>':'')
+   +(p.duration?'<p>المدة: '+esc(p.duration)+'</p>':'')
+   +(p.by?'<p>نشره: '+esc(p.by)+'</p>':'')
+   +((isEditor||p.by===currentUser)?'<div class="row"><button onclick="deletePost(\''+sec+'\','+p.id+')">حذف</button></div>':'')+'</div>';
   }).join('');
  });
 }
@@ -394,6 +723,88 @@ function renderMail(){
  box.innerHTML='<h2>رسائل واردة</h2>'+(mails.map(function(m){
   return '<div class="card"><h3>'+esc(m.name)+' - '+esc(m.type)+'</h3><p>'+esc(m.text)+'</p>'+(m.link?'<a class="docBtn" target="_blank" href="'+esc(m.link)+'">فتح الرابط</a>':'')+'<p>'+esc(m.date)+'</p></div>';
  }).join('')||'<div class="empty">لا رسائل</div>');
+}
+function buildPostJson(){
+ return {
+  id:'post-'+Date.now(),
+  section:document.getElementById('pjSection').value,
+  type:document.getElementById('pjType').value,
+  title:val('pjTitle'),
+  text:val('pjText'),
+  url:val('pjUrl'),
+  download:val('pjDownload'),
+  image:val('pjImage'),
+  doc:val('pjDoc'),
+  duration:val('pjDuration'),
+  date:document.getElementById('pjDate').value||new Date().toISOString().slice(0,10),
+  order:Number(document.getElementById('pjOrder').value||1),
+  pinned:document.getElementById('pjPinned').checked,
+  hidden:document.getElementById('pjHidden').checked,
+  allowDownload:document.getElementById('pjAllowDownload').checked
+ };
+}
+function copyPostJson(){
+ var p=buildPostJson();
+ if(!p.title){alert('اكتب عنوان المنشور');return;}
+ var text=JSON.stringify(p,null,2);
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){alert('تم نسخ كود المنشور');});
+ else prompt('انسخ كود المنشور',text);
+}
+function openPostsJson(){
+ window.open('https://github.com/'+GH_OWNER+'/'+GH_REPO+'/blob/'+GH_BRANCH+'/posts.json','_blank');
+}
+function saveGhToken(){
+ var t=val('ghToken');if(!t){alert('الصق الرمز أولًا');return;}
+ localStorage.setItem('libGhToken',t);alert('تم حفظ الرمز في هذا الهاتف');
+}
+function clearGhToken(){localStorage.removeItem('libGhToken');document.getElementById('ghToken').value='';alert('تم حذف الرمز');}
+function b64EncodeUnicode(str){return btoa(unescape(encodeURIComponent(str)));}
+function b64DecodeUnicode(str){return decodeURIComponent(escape(atob(str.replace(/\n/g,''))));}
+async function savePostToGitHub(){
+ var token=localStorage.getItem('libGhToken')||val('ghToken');
+ if(!token){alert('احفظ رمز GitHub أولًا');return;}
+ var p=buildPostJson();
+ if(!p.title){alert('اكتب عنوان المنشور');return;}
+ var api='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/posts.json';
+ try{
+  var res=await fetch(api,{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json'}});
+  var data=await res.json();
+  var current=[];
+  if(res.ok&&data.content){try{current=JSON.parse(b64DecodeUnicode(data.content));}catch(e){current=[];}}
+  if(!Array.isArray(current))current=current.posts||[];
+  current.unshift(p);
+  var body={message:'Add post: '+p.title,content:b64EncodeUnicode(JSON.stringify(current,null,2)),branch:GH_BRANCH};
+  if(data.sha)body.sha=data.sha;
+  var put=await fetch(api,{method:'PUT',headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!put.ok)throw new Error('GitHub '+put.status);
+  if(!posts[p.section])posts[p.section]=[];
+  posts[p.section].unshift({id:Date.now(),title:p.title,text:p.text,url:p.url,img:p.image,doc:p.doc,download:p.allowDownload?p.download:'',duration:p.duration,pinned:p.pinned,hidden:p.hidden,by:'المحرر'});
+  savePosts();renderAll();
+  alert('تم حفظ المنشور في posts.json');
+ }catch(e){alert('تعذر الحفظ المباشر: '+e.message+'\nتأكد من الرمز وصلاحية Contents');}
+}
+async function loadRemotePosts(){
+ try{
+  var res=await fetch('posts.json?ts='+Date.now());
+  if(!res.ok)return;
+  var data=await res.json();
+  var list=Array.isArray(data)?data:(data.posts||[]);
+  list.forEach(function(p){
+   if(!posts[p.section])posts[p.section]=[];
+   var exists=posts[p.section].some(function(x){return x.title===p.title&&x.url===p.url;});
+   if(!exists)posts[p.section].push({id:Date.now()+Math.random(),title:p.title,text:p.text,url:p.url,img:p.image,doc:p.doc,download:p.allowDownload?p.download:'',duration:p.duration,pinned:p.pinned,hidden:p.hidden,by:'المكتبة'});
+  });
+  savePosts();renderAll();
+ }catch(e){}
+}
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){
+ e.preventDefault();deferredInstall=e;
+ document.getElementById('installBtn').style.display='inline-block';
+});
+function installApp(){
+ if(deferredInstall){deferredInstall.prompt();deferredInstall=null;document.getElementById('installBtn').style.display='none';}
+ else alert('من قائمة المتصفح اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية');
 }
 var REST_KEY='libraryRestV1';
 var restDefaults={enabled:true,showOnEntry:true,autoplay:true,defaultIndex:0,volume:0.85,repeatAll:true,tracks:[
@@ -419,7 +830,7 @@ function restRender(){
  }).join('');
 }
 function restPlayTrack(i){restCurrent=(i+restS.tracks.length)%restS.tracks.length;restAudio.src=restS.tracks[restCurrent].url;restPlay();}
-function restPlay(){restAudio.play().then(restRender).catch(function(){document.getElementById('restStatus').textContent='اضغط تشغيل لبدء الاستماع';});}
+function restPlay(){pauseAllMedia();restAudio.play().then(restRender).catch(function(){document.getElementById('restStatus').textContent='اضغط تشغيل لبدء الاستماع';});}
 function restToggle(){if(restAudio.paused)restPlay();else{restAudio.pause();restRender();}}
 function restNext(){restPlayTrack(restCurrent+1);}
 function restPrev(){restPlayTrack(restCurrent-1);}
@@ -463,7 +874,12 @@ function restInitSettings(){
  document.getElementById('restRepeat').checked=restS.repeatAll;
  document.getElementById('restVolume').value=Math.round(restS.volume*100);
 }
-buildNav();showSection('home');applyEditor();applyPhoto();applyLogo();restInitSettings();restAdminRender();restRender();
+applyTheme(localStorage.getItem('libTheme')||'أخضر');
+buildCustomSections();buildNav();showSection('home');
+applyName();applyPhoto();applyLogo();applyEditor();
+document.getElementById('ghToken').value=localStorage.getItem('libGhToken')||'';
+restInitSettings();restAdminRender();restRender();
+loadRemotePosts();
 if(restS.enabled&&restS.showOnEntry)setTimeout(openRestWindow,700);
 if(restS.enabled&&restS.autoplay){
  restAudio.src=restS.tracks[restCurrent].url;
@@ -472,5 +888,9 @@ if(restS.enabled&&restS.autoplay){
 }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 </script>
+<script src="editor-settings.js"></script>
+<script src="library-pro.js"></script>
+<script src="library-advanced.js"></script>
+<script src="library-media.js"></script>
 </body>
 </html>
