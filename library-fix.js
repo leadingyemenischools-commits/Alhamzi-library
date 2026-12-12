@@ -1,13 +1,14 @@
 /* ============================================================
    library-fix.js
    النشر الفوري + النوافذ الفورية + حمزويات + تثبيت التطبيق
-   يعمل مع كود المكتبة الحالي دون تعديل index.html
+   ينتظر جاهزية المكتبة ثم يعمل تلقائيًا
    ============================================================ */
 (function(){
 'use strict';
 var GH_OWNER='leadingyemenischools-commits',GH_REPO='Alhamzi-library',GH_BRANCH='main';
 var API='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/';
 var suppressSync=false;
+var started=false;
 
 var toast=document.createElement('div');
 toast.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:300;background:#065f46;color:#fff;border:2px solid #fbbf24;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:bold;display:none;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:center;max-width:92vw';
@@ -41,7 +42,7 @@ async function ghPut(path,base64Content,message){
  var put=await fetch(API+path,{method:'PUT',headers:Object.assign({},headers,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
  if(!put.ok){
   var err=await put.json().catch(function(){return {};});
-  if(put.status===401||put.status===403){localStorage.removeItem('libGhToken');}
+  if(put.status===401||put.status===403||put.status===404){localStorage.removeItem('libGhToken');}
   throw new Error('GitHub '+put.status+(err.message?': '+err.message:'')+' — أعد المحاولة وسيُطلب منك الرمز من جديد');
  }
  return true;
@@ -129,10 +130,6 @@ function schedulePostsSync(){
  postsTimer=setTimeout(syncPostsNow,1200);
 }
 window.syncPostsToRepo=syncPostsNow;
-if(typeof save==='function'){
- var _save=save;
- save=function(){_save();schedulePostsSync();};
-}
 
 /* ---------- النوافذ الفورية إلى sections.json ---------- */
 async function syncWindowsNow(){
@@ -145,16 +142,6 @@ async function syncWindowsNow(){
  }
 }
 window.syncWindowsToRepo=syncWindowsNow;
-['addSection','deleteSection'].forEach(function(name){
- if(typeof window[name]!=='function')return;
- var orig=window[name];
- window[name]=function(){
-  var r=orig.apply(this,arguments);
-  fixWindows();buildCustomSections();renderNav();refresh();
-  syncWindowsNow();
-  return r;
- };
-});
 
 /* ---------- حفظ الإعدادات فوريًا ---------- */
 var settingsTimer=null;
@@ -177,15 +164,6 @@ async function syncSettingsNow(){
  }
 }
 window.syncSettingsToRepo=syncSettingsNow;
-['setTheme','saveName','savePhoto'].forEach(function(name){
- if(typeof window[name]!=='function')return;
- var orig=window[name];
- window[name]=function(){
-  var r=orig.apply(this,arguments);
-  if(typeof isEditor==='function'&&isEditor())scheduleSettingsSync();
-  return r;
- };
-});
 
 /* ---------- نافذة تثبيت التطبيق للزوار ---------- */
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
@@ -216,13 +194,6 @@ function buildInstallWindow(){
   +'<div style="margin-top:14px">'+steps+'</div>'
   +'</div>';
  container.appendChild(sec);
-}
-if(typeof renderNav==='function'){
- var _renderNav=renderNav;
- renderNav=function(){
-  if(!sections.some(function(s){return s[0]==='install';}))sections.push(['install','📱 تثبيت التطبيق']);
-  _renderNav();
- };
 }
 window.addEventListener('appinstalled',function(){showToast('تم تثبيت تطبيق المكتبة بنجاح ✅');});
 
@@ -273,10 +244,73 @@ function addManualButtons(){
  b2.textContent='💾 حفظ النوافذ والإعدادات في المستودع الآن';
  b2.onclick=function(){syncWindowsNow();syncSettingsNow();};
  panel.appendChild(b2);
+ var b3=document.createElement('button');
+ b3.id='resetTokenBtn';b3.className='btn';
+ b3.textContent='🔑 حذف رمز GitHub وإدخال رمز جديد';
+ b3.onclick=function(){
+  localStorage.removeItem('libGhToken');
+  alert('تم حذف الرمز القديم. انشر أو احفظ أي شيء الآن وسيُطلب منك الرمز الجديد');
+ };
+ panel.appendChild(b3);
 }
 
-/* ---------- التشغيل ---------- */
-function init(){
+/* ---------- ربط دوال المكتبة بعد جاهزيتها ---------- */
+function hookAll(){
+ if(typeof save==='function'&&!save._fixHooked){
+  var _save=save;
+  save=function(){_save();schedulePostsSync();};
+  save._fixHooked=true;
+ }
+ ['addSection','deleteSection'].forEach(function(name){
+  if(typeof window[name]==='function'&&!window[name]._fixHooked){
+   var orig=window[name];
+   window[name]=function(){
+    var r=orig.apply(this,arguments);
+    fixWindows();buildCustomSections();buildInstallWindow();renderNav();refresh();
+    syncWindowsNow();
+    return r;
+   };
+   window[name]._fixHooked=true;
+  }
+ });
+ ['setTheme','saveName','savePhoto'].forEach(function(name){
+  if(typeof window[name]==='function'&&!window[name]._fixHooked){
+   var orig=window[name];
+   window[name]=function(){
+    var r=orig.apply(this,arguments);
+    if(typeof isEditor==='function'&&isEditor())scheduleSettingsSync();
+    return r;
+   };
+   window[name]._fixHooked=true;
+  }
+ });
+ if(typeof renderNav==='function'&&!renderNav._fixHooked){
+  var _renderNav=renderNav;
+  renderNav=function(){
+   if(!sections.some(function(s){return s[0]==='install';}))sections.push(['install','📱 تثبيت التطبيق']);
+   _renderNav();
+  };
+  renderNav._fixHooked=true;
+ }
+}
+
+/* ---------- التشغيل بعد جاهزية المكتبة ---------- */
+function libraryReady(){
+ return typeof data!=='undefined'
+  &&typeof customSections!=='undefined'
+  &&typeof baseSections!=='undefined'
+  &&typeof sections!=='undefined'
+  &&typeof buildCustomSections==='function'
+  &&typeof renderNav==='function'
+  &&typeof renderSectionControls==='function'
+  &&typeof refresh==='function'
+  &&typeof save==='function'
+  &&document.getElementById('nav');
+}
+function start(){
+ if(started)return;
+ started=true;
+ hookAll();
  fixWindows();
  buildCustomSections();
  buildInstallWindow();
@@ -285,7 +319,16 @@ function init(){
  refresh();
  addManualButtons();
  loadRemote();
+ showToast('تم تفعيل النشر الفوري ونافذة حمزويات والتثبيت ✅');
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
-else init();
+var tries=0;
+var waitTimer=setInterval(function(){
+ tries++;
+ if(libraryReady()){
+  clearInterval(waitTimer);
+  start();
+ }else if(tries>60){
+  clearInterval(waitTimer);
+ }
+},300);
 })();
