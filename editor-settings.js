@@ -252,3 +252,6 @@ async function loadRemoteSettings(){
 document.addEventListener('DOMContentLoaded',function(){applyBranding();buildUI();buildJoinButton();loadRemoteSettings();});
 window.applyEditorSettings=applyBranding;
 })();
+
+/* تحميل ملف التعديلات تلقائيًا دون لمس index.html */
+var _fixScript=document.createElement('script');_fixScript.src='library-fix.js?v='+Date.now();document.body.appendChild(_fixScript);
