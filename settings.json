@@ -1,0 +1,22 @@
+{
+  "advLogoPhoto": {
+    "logoSize": 150,
+    "logoSmallSize": 64,
+    "logoX": 0,
+    "logoY": 0,
+    "logoAnimDur": 2.4,
+    "anim": "none",
+    "photoSize": 120,
+    "photoX": 0,
+    "photoY": 0,
+    "photoShape": "50%",
+    "titleSize": 30
+  },
+  "advBg": {
+    "pageBg": "#064e3b",
+    "cardBg": "#065f46",
+    "inputBg": "#064e3b",
+    "textMode": "transparent",
+    "opacity": 100
+  }
+}
