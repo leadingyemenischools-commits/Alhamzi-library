@@ -12,7 +12,7 @@ ES.activity=ES.activity||{};
    نظام المزامنة الفورية مع المستودع
    كل حفظ من الإعدادات يُرفع فورًا إلى settings.json
    ============================================================ */
-var GH_OWNER='leadingyemenischools',GH_REPO='Alhamzi-library',GH_BRANCH='main';
+var GH_OWNER='leadingyemenischools-commits',GH_REPO='Alhamzi-library',GH_BRANCH='main';
 var API='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/';
 var toast=document.createElement('div');
 toast.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:300;background:#065f46;color:#fff;border:2px solid #fbbf24;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:bold;display:none;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:center;max-width:92vw';
@@ -47,7 +47,8 @@ async function ghPut(path,base64Content,message){
  var put=await fetch(API+path,{method:'PUT',headers:Object.assign({},headers,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
  if(!put.ok){
   var err=await put.json().catch(function(){return {};});
-  throw new Error('GitHub '+put.status+(err.message?': '+err.message:''));
+  if(put.status===401||put.status===403){localStorage.removeItem('libGhToken');}
+  throw new Error('GitHub '+put.status+(err.message?': '+err.message:'')+' — أعد المحاولة وسيُطلب منك الرمز من جديد');
  }
  return true;
 }
@@ -58,6 +59,7 @@ function collectSettings(){
  s.libName=localStorage.getItem('libName')||'مكتبة الحمزي الإلكترونية';
  s.libLogo=localStorage.getItem('libLogo')||'logo-transparent.png';
  s.libEditorPhoto=localStorage.getItem('libEditorPhoto')||'';
+ s.editorPhoto=localStorage.getItem('editorPhoto')||ES.editorPhoto||'';
  s.advLogoPhoto=JSON.parse(localStorage.getItem('libAdvLogoPhoto')||'{}');
  s.advBg=JSON.parse(localStorage.getItem('libAdvBg')||'{}');
  s.windowActivity=JSON.parse(localStorage.getItem('libWindowActivity')||'{}');
@@ -98,6 +100,7 @@ function applyBranding(){
  /* ربط صورة المحرر والشعار بعناصر المكتبة الأساسية */
  if(ES.editorPhoto){
   localStorage.setItem('libEditorPhoto',ES.editorPhoto);
+  localStorage.setItem('editorPhoto',ES.editorPhoto);
   if(typeof applyPhoto==='function')applyPhoto();
  }
  if(ES.logoData){
@@ -235,7 +238,7 @@ async function loadRemoteSettings(){
   if(s.libTheme){localStorage.setItem('libTheme',s.libTheme);if(typeof applyTheme==='function')applyTheme(s.libTheme);}
   if(s.libName){localStorage.setItem('libName',s.libName);if(typeof applyName==='function')applyName();}
   if(s.libLogo){localStorage.setItem('libLogo',s.libLogo);if(typeof applyLogo==='function')applyLogo();}
-  if(s.libEditorPhoto){localStorage.setItem('libEditorPhoto',s.libEditorPhoto);if(typeof applyPhoto==='function')applyPhoto();}
+  if(s.libEditorPhoto||s.editorPhoto){var ep=s.editorPhoto||s.libEditorPhoto;localStorage.setItem('libEditorPhoto',ep);localStorage.setItem('editorPhoto',ep);if(typeof applyPhoto==='function')applyPhoto();}
   if(s.advLogoPhoto&&typeof advS!=='undefined'){advS=Object.assign({},advS,s.advLogoPhoto);localStorage.setItem('libAdvLogoPhoto',JSON.stringify(advS));if(typeof advApply==='function')advApply();}
   if(s.advBg&&typeof bgS!=='undefined'){bgS=Object.assign({},bgS,s.advBg);localStorage.setItem('libAdvBg',JSON.stringify(bgS));if(typeof bgApply==='function')bgApply();}
   if(s.windowActivity){localStorage.setItem('libWindowActivity',JSON.stringify(s.windowActivity));if(typeof buildNav==='function')buildNav();if(typeof renderWindowActivity==='function')renderWindowActivity();}
