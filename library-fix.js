@@ -5,7 +5,7 @@
    ============================================================ */
 (function(){
 'use strict';
-var GH_OWNER='leadingyemenischools',GH_REPO='Alhamzi-library',GH_BRANCH='main';
+var GH_OWNER='leadingyemenischools-commits',GH_REPO='Alhamzi-library',GH_BRANCH='main';
 var API='https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/';
 var suppressSync=false;
 
@@ -41,7 +41,8 @@ async function ghPut(path,base64Content,message){
  var put=await fetch(API+path,{method:'PUT',headers:Object.assign({},headers,{'Content-Type':'application/json'}),body:JSON.stringify(body)});
  if(!put.ok){
   var err=await put.json().catch(function(){return {};});
-  throw new Error('GitHub '+put.status+(err.message?': '+err.message:''));
+  if(put.status===401||put.status===403){localStorage.removeItem('libGhToken');}
+  throw new Error('GitHub '+put.status+(err.message?': '+err.message:'')+' — أعد المحاولة وسيُطلب منك الرمز من جديد');
  }
  return true;
 }
