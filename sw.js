@@ -1,14 +1,16 @@
-const CACHE = 'alhamzi-library-v37';
+const CACHE = 'alhamzi-library-v38';
 const ASSETS = [
   './',
   './index.html',
   './library.js',
   './editor-settings.js',
+  './library-fix.js',
   './library-pro.js',
   './library-advanced.js',
   './library-media.js',
   './library-rest.js',
   './posts.json',
+  './sections.json',
   './settings.json',
   './manifest.json',
   './logo-transparent.png',
@@ -77,11 +79,13 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/index.html') ||
     url.pathname.endsWith('/library.js') ||
     url.pathname.endsWith('/editor-settings.js') ||
+    url.pathname.endsWith('/library-fix.js') ||
     url.pathname.endsWith('/library-pro.js') ||
     url.pathname.endsWith('/library-advanced.js') ||
     url.pathname.endsWith('/library-media.js') ||
     url.pathname.endsWith('/library-rest.js') ||
     url.pathname.endsWith('/posts.json') ||
+    url.pathname.endsWith('/sections.json') ||
     url.pathname.endsWith('/settings.json') ||
     url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('/logo-transparent.png') ||
