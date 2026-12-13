@@ -1,4 +1,34 @@
 (function(){
+/* إصلاح خطأ الترويسات العربية في fetch */
+(function(){
+  var origFetch = window.fetch;
+  function fixValue(v){
+    v = String(v == null ? '' : v);
+    return /[^\x00-\xFF]/.test(v) ? encodeURIComponent(v) : v;
+  }
+  function fixHeaders(h){
+    if(!h) return h;
+    if(h instanceof Headers){
+      var nh = new Headers();
+      h.forEach(function(v,k){ nh.set(k, fixValue(v)); });
+      return nh;
+    }
+    if(Array.isArray(h)){
+      return h.map(function(pair){ return [pair[0], fixValue(pair[1])]; });
+    }
+    if(typeof h === 'object'){
+      var o = {};
+      Object.keys(h).forEach(function(k){ o[k] = fixValue(h[k]); });
+      return o;
+    }
+    return h;
+  }
+  window.fetch = function(input, init){
+    if(init && init.headers) init.headers = fixHeaders(init.headers);
+    return origFetch.apply(this, arguments);
+  };
+})();
+
 var KEY='libraryAdvancedV2';
 var ADV=JSON.parse(localStorage.getItem(KEY)||'{}');
 ADV.tags=ADV.tags||{};
@@ -195,5 +225,146 @@ document.addEventListener('DOMContentLoaded',function(){
  setTimeout(function(){enhanceCards();applyFonts();},3000);
  observeChanges();
 });
+
+/* ============================================================
+   إضافات: البحث الذكي + القراءة الصوتية + الأوامر الصوتية
+   ============================================================ */
+function foldAr(s){
+  return String(s||'')
+    .replace(/[أإآٱ]/g,'ا')
+    .replace(/ة/g,'ه')
+    .replace(/ى/g,'ي')
+    .replace(/[ًٌٍَُِّْـ]/g,'')
+    .replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim()
+    .toLowerCase();
+}
+function aiSearch(q){
+  var query = foldAr(q);
+  var all = cards();
+  var info = document.getElementById('aiSearchInfo');
+  if(!query){
+    all.forEach(function(c){ c.style.display=''; });
+    if(info) info.textContent = 'يتم عرض كل المنشورات';
+    return;
+  }
+  var synonyms = {
+    'دعاء':['دعاء','مناجاه','ابتهال','تضرع'],
+    'نشيد':['نشيد','انشوده','اغنيه','استراحه'],
+    'قصه':['قصه','حكايه','روايه'],
+    'كتاب':['كتاب','مؤلف','مكتبه'],
+    'فرج':['فرج','هم','كرب','ضيق','حزن'],
+    'وطن':['وطن','وطنيه','يمن','حميري']
+  };
+  var words = query.split(' ').filter(Boolean);
+  var found = 0;
+  all.forEach(function(c){
+    var hay = foldAr(textOf(c));
+    var score = 0;
+    if(hay.indexOf(query) > -1) score += 100;
+    words.forEach(function(w){
+      if(w.length > 1 && hay.indexOf(w) > -1) score += 20;
+    });
+    Object.keys(synonyms).forEach(function(key){
+      if(query.indexOf(key) > -1){
+        synonyms[key].forEach(function(syn){
+          if(hay.indexOf(syn) > -1) score += 15;
+        });
+      }
+    });
+    if(score > 0){ c.style.display=''; found++; }
+    else c.style.display='none';
+  });
+  if(info) info.textContent = found ? ('تم العثور على ' + found + ' نتيجة') : 'لم أجد نتيجة مطابقة، جرّب كلمة أخرى';
+}
+function aiReadCurrent(){
+  var visible = cards().filter(function(c){ return c.style.display !== 'none' && c.offsetParent !== null; });
+  if(!visible.length){ alert('لا يوجد منشور ظاهر للقراءة'); return; }
+  speak(textOf(visible[0]).slice(0, 4000));
+}
+function aiStopReading(){
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function aiVoiceCommand(raw){
+  var cmd = foldAr(raw);
+  if(cmd.indexOf('اوقف') > -1 || cmd.indexOf('توقف') > -1 || cmd.indexOf('اسكت') > -1){
+    aiStopReading(); return;
+  }
+  if(cmd.indexOf('اقرا') > -1 || cmd.indexOf('استمع') > -1){
+    aiReadCurrent(); return;
+  }
+  if(cmd.indexOf('اعرض الكل') > -1 || cmd.indexOf('عرض الكل') > -1){
+    var input = document.getElementById('aiSearchInput');
+    if(input) input.value = '';
+    aiSearch(''); return;
+  }
+  if(cmd.indexOf('بحث') > -1 || cmd.indexOf('ابحث') > -1){
+    var q = raw.replace(/.*عن\s*/,'').trim();
+    var input2 = document.getElementById('aiSearchInput');
+    if(input2) input2.value = q;
+    aiSearch(q); return;
+  }
+  var target = raw.replace(/^(افتح|اعرض|اذهب|انتقل).*/,'').trim();
+  if(!target) target = raw;
+  var match = cards().filter(function(c){
+    return foldAr(textOf(c)).indexOf(foldAr(target)) > -1;
+  })[0];
+  if(match){
+    match.style.display = '';
+    match.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+function aiStartVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ alert('الأوامر الصوتية غير مدعومة في هذا المتصفح، جرّب متصفح كروم'); return; }
+  var rec = new SR();
+  rec.lang = 'ar-SA';
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  rec.onresult = function(e){ aiVoiceCommand(e.results[0][0].transcript); };
+  rec.onerror = function(){ alert('تعذر سماعك، حاول مرة أخرى'); };
+  try{
+    rec.start();
+    var info = document.getElementById('aiSearchInfo');
+    if(info) info.textContent = 'أتكلم... قل أمرك الآن 🎤';
+  }catch(e){ alert('الميكروفون مشغول الآن'); }
+}
+function buildAISearch(){
+  if(document.getElementById('aiSearchWrap')) return;
+  var style = document.createElement('style');
+  style.textContent = '#aiSearchWrap{margin:12px;padding:12px;background:#fff;border:2px solid #065f46;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)}'
+    + '#aiSearchWrap input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}'
+    + '#aiSearchWrap .aiRow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}'
+    + '#aiSearchWrap button{flex:1;border:0;border-radius:10px;padding:11px 8px;font-size:15px;font-weight:bold;cursor:pointer;background:#065f46;color:#fff}'
+    + '#aiSearchWrap button:nth-child(2){background:#b45309}'
+    + '#aiSearchWrap button:nth-child(3){background:#7f1d1d}';
+  document.head.appendChild(style);
+  var wrap = document.createElement('div');
+  wrap.id = 'aiSearchWrap';
+  wrap.innerHTML = '<div style="font-weight:bold;font-size:17px;margin-bottom:6px">🔍 البحث الذكي في المكتبة</div>'
+    + '<input id="aiSearchInput" type="search" placeholder="اكتب كلمة أو معنى... مثال: دعاء للفرج">'
+    + '<div class="aiRow">'
+    + '<button id="aiSearchBtn">🔍 بحث</button>'
+    + '<button id="aiVoiceBtn">🎤 أمر صوتي</button>'
+    + '<button id="aiReadBtn">🔊 استمع</button>'
+    + '<button id="aiStopBtn">⏹ إيقاف</button>'
+    + '</div>'
+    + '<div id="aiSearchInfo" style="margin-top:8px;font-size:14px;color:#333"></div>';
+  var anchor = document.querySelector('main') || document.body.firstChild;
+  anchor.parentNode.insertBefore(wrap, anchor);
+  var input = document.getElementById('aiSearchInput');
+  var timer = null;
+  input.addEventListener('input', function(){
+    clearTimeout(timer);
+    timer = setTimeout(function(){ aiSearch(input.value); }, 250);
+  });
+  document.getElementById('aiSearchBtn').onclick = function(){ aiSearch(input.value); };
+  document.getElementById('aiVoiceBtn').onclick = aiStartVoice;
+  document.getElementById('aiReadBtn').onclick = aiReadCurrent;
+  document.getElementById('aiStopBtn').onclick = aiStopReading;
+}
+document.addEventListener('DOMContentLoaded', buildAISearch);
+
 window.LibraryAdvanced={spamCheck:spamCheck,speak:speak,applyFonts:applyFonts};
 })();
