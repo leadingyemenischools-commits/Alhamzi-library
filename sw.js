@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v52';
+const CACHE = 'alhamzi-library-v53';
 const ASSETS = [
   './',
   './index.html',
@@ -9,9 +9,6 @@ const ASSETS = [
   './library-advanced.js',
   './library-media.js',
   './library-rest.js',
-  './posts.json',
-  './sections.json',
-  './settings.json',
   './manifest.json',
   './logo-transparent.png',
   './editor-logo.png',
@@ -49,12 +46,36 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('fetch', event => {
+  // === إصلاح نهائي: لا تمرر أي طلب لـ GitHub API عبر الكاش أبدًا ===
+  // هذا كان سبب بقاء خطأ 404 حتى بعد تصحيح التوكن والمالك
+  if (event.request.url.indexOf('api.github.com') !== -1) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
 
   if (event.request.headers.has('range')) {
     event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // === إصلاح نهائي: posts.json و settings.json و sections.json لا تُخزّن أبدًا ===
+  // حتى تظهر التعديلات فورًا بعد النشر، بدون الحاجة لمسح الكاش
+  if (
+    url.pathname.endsWith('/posts.json') ||
+    url.pathname.endsWith('/settings.json') ||
+    url.pathname.endsWith('/sections.json')
+  ) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).catch(async () => {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        return Response.error();
+      })
+    );
     return;
   }
 
@@ -66,8 +87,10 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       caches.match(event.request).then(cached => {
         const network = fetch(event.request).then(response => {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          }
           return response;
         }).catch(() => cached);
         return cached || network;
@@ -86,9 +109,6 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/library-advanced.js') ||
     url.pathname.endsWith('/library-media.js') ||
     url.pathname.endsWith('/library-rest.js') ||
-    url.pathname.endsWith('/posts.json') ||
-    url.pathname.endsWith('/sections.json') ||
-    url.pathname.endsWith('/settings.json') ||
     url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('/logo-transparent.png') ||
     url.pathname.endsWith('/editor-logo.png') ||
@@ -99,8 +119,11 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          // لا تخزّن الرد إلا إذا كان سليمًا، حتى لا تتخزن الصفحة البيضاء أو خطأ 404
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          }
           return response;
         })
         .catch(async () => {
@@ -118,8 +141,10 @@ self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request).then(cached => {
       const network = fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+        }
         return response;
       }).catch(() => cached);
       return cached || network;
