@@ -1,7 +1,9 @@
-const CACHE = 'alhamzi-library-v53';
+const CACHE = 'alhamzi-library-v55';
 const ASSETS = [
   './',
   './index.html',
+  './library-v2.html',
+  './library-v3.html',
   './library.js',
   './editor-settings.js',
   './library-fix.js',
@@ -13,6 +15,7 @@ const ASSETS = [
   './logo-transparent.png',
   './editor-logo.png',
   './lib-logo.png',
+  './cover.jpg',
   './IMG-20261209-WA0055%282%29.jpg',
   './IMG-20261206-WA0079%281%29.jpg',
   './operetta.mp3',
@@ -47,7 +50,6 @@ self.addEventListener('message', event => {
 
 self.addEventListener('fetch', event => {
   // === إصلاح نهائي: لا تمرر أي طلب لـ GitHub API عبر الكاش أبدًا ===
-  // هذا كان سبب بقاء خطأ 404 حتى بعد تصحيح التوكن والمالك
   if (event.request.url.indexOf('api.github.com') !== -1) {
     event.respondWith(fetch(event.request));
     return;
@@ -63,7 +65,6 @@ self.addEventListener('fetch', event => {
   }
 
   // === إصلاح نهائي: posts.json و settings.json و sections.json لا تُخزّن أبدًا ===
-  // حتى تظهر التعديلات فورًا بعد النشر، بدون الحاجة لمسح الكاش
   if (
     url.pathname.endsWith('/posts.json') ||
     url.pathname.endsWith('/settings.json') ||
@@ -102,6 +103,8 @@ self.addEventListener('fetch', event => {
   const freshFirst =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/library-v2.html') ||
+    url.pathname.endsWith('/library-v3.html') ||
     url.pathname.endsWith('/library.js') ||
     url.pathname.endsWith('/editor-settings.js') ||
     url.pathname.endsWith('/library-fix.js') ||
@@ -113,13 +116,13 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/logo-transparent.png') ||
     url.pathname.endsWith('/editor-logo.png') ||
     url.pathname.endsWith('/lib-logo.png') ||
+    url.pathname.endsWith('/cover.jpg') ||
     url.pathname.endsWith('/');
 
   if (freshFirst) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          // لا تخزّن الرد إلا إذا كان سليمًا، حتى لا تتخزن الصفحة البيضاء أو خطأ 404
           if (response && response.ok) {
             const copy = response.clone();
             caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
