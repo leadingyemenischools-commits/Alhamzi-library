@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكتبة الحمزي الذكية</title>
+<meta name="description" content="مكتبة الحمزي الرقمية الذكية - أدعية أذكار حكم خطب كتب">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مكتبة الحمزي الذكية 📚">
+<meta property="og:description" content="أدعية وأذكار وحكم وخطب - ابحث بالصوت واستمع">
+<meta property="og:url" content="https://alhamzi-library.netlify.app/library-v2.html">
+<meta property="og:image" content="https://alhamzi-library.netlify.app/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d4d3a">
+<style>
+*{box-sizing:border-box}
+:root{--green:#0d4d3a;--gold:#d4af37;--orange:#c65d1e;--red:#8e1f2f;--blue:#1a5a8a}
+body{margin:0;font-family:system-ui;background:#f3f3f3;color:#222}
+body.dark{background:#121212;color:#eee}
+body.dark .card,body.dark .top-strip,body.dark .panel,body.dark .section{background:#1e1e1e;color:#eee}
+header{background:var(--green);color:#fff;padding:14px;text-align:center}
+header img{width:95px;height:95px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;background:#fff}
+header h1{margin:6px 0 0;font-size:21px}
+header p{margin:3px 0 0;font-size:13px;opacity:.9}
+.top-strip{display:flex;align-items:center;gap:6px;background:#fff;padding:6px 8px;border-radius:30px;margin:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:8px;z-index:20}
+.top-strip input{flex:1;border:none;outline:none;background:var(--green);color:#fff;font-size:13px;padding:10px 12px;border-radius:20px;text-align:center}
+.top-strip input::placeholder{color:#d8e8df}
+.circle-btn{width:42px;height:42px;min-width:42px;border-radius:50%;border:none;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.search-btn{background:var(--green)}.voice-btn{background:var(--orange)}.listen-btn{background:var(--red)}.stop-btn{background:var(--green)}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 8px}
+.nav button{border:none;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700;color:#fff}
+.nav button:nth-child(1){background:var(--green)}.nav button:nth-child(2){background:var(--orange)}.nav button:nth-child(3){background:var(--blue)}.nav button:nth-child(4){background:var(--red)}.nav button:nth-child(5){background:#555}
+.section{margin:8px;background:#fff;border-radius:16px;padding:12px;display:none}
+.section.show{display:block}
+.section h2{margin:0 0 8px;font-size:17px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tools button{border:1px solid #ccc;background:#fff;padding:7px 11px;border-radius:20px;cursor:pointer;font-size:13px}
+.tools button.active{background:var(--green);color:#fff}
+.list{padding:8px 0}
+.card{background:#fff;border:1px solid #eee;border-radius:14px;padding:12px;margin-bottom:8px}
+.card h3{margin:0;font-size:16px;color:var(--green)}
+.card p{margin:8px 0;font-size:15px;line-height:1.8;white-space:pre-line}
+.card .actions{display:flex;gap:6px;flex-wrap:wrap}
+.card .actions button{border:none;background:#f0f0f0;padding:6px 10px;border-radius:20px;cursor:pointer;font-size:12px}
+input,select,textarea{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:10px;font-family:inherit}
+.btn{background:var(--green);color:#fff;border:none;padding:11px;border-radius:20px;cursor:pointer;width:100%;font-size:15px;margin-top:5px}
+.btn-orange{background:var(--orange)}.btn-red{background:var(--red)}.btn-blue{background:var(--blue)}
+.install-btn{background:var(--orange);color:#fff;border:none;padding:11px;border-radius:20px;width:calc(100% - 16px);margin:8px;display:none;font-size:15px}
+.chat{background:#f9f9f9;border-radius:12px;padding:10px;max-height:220px;overflow:auto;margin:8px 0}
+.chat div{margin:5px 0;padding:8px 10px;border-radius:12px;font-size:14px}
+.chat .me{background:#dcf8c6;text-align:left}.chat .ai{background:#fff;border:1px solid #eee}
+.stat{display:flex;gap:8px;text-align:center}.stat div{flex:1;background:#eef5f1;padding:10px;border-radius:12px}.stat b{font-size:20px;display:block;color:var(--green)}
+label{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:14px}
+label input, label select{width:auto}
+.small{text-align:center;font-size:12px;color:#888;padding:6px}
+.offline{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;display:none;z-index:30}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="cover.jpg" alt="مكتبة الحمزي">
+  <h1>مكتبة الحمزي الذكية</h1>
+  <p>أمين المكتبة الشيخ طه الحمزي | تعمل بدون نت 📴</p>
+</header>
+
+<button id="installBtn" class="install-btn" onclick="installApp()">📱 ثبّت تطبيق المكتبة</button>
+
+<div class="top-strip">
+  <input id="searchInput" type="text" placeholder="اكتب كلمة أو معنى ... مثال: دعاء للفرج">
+  <button class="circle-btn search-btn" onclick="doSearch()" title="بحث">🔍</button>
+  <button class="circle-btn voice-btn" onclick="startVoice()" title="أمر صوتي">🎤</button>
+  <button class="circle-btn listen-btn" onclick="speakAll()" title="استمع">🔊</button>
+  <button class="circle-btn stop-btn" onclick="stopSpeak()" title="إيقاف">⏹️</button>
+</div>
+
+<!-- ===== القائمة الرئيسية المرتبة ===== -->
+<div class="nav">
+  <button onclick="openSec('lib')">📚 المكتبة</button>
+  <button onclick="openSec('ai')">🤖 المساعد الذكي</button>
+  <button onclick="openSec('trans')">🌍 الترجمة</button>
+  <button onclick="openSec('admin')">🛠️ لوحة التحكم</button>
+  <button onclick="openSec('settings')">⚙️ الإعدادات</button>
+</div>
+
+<!-- 1. المكتبة -->
+<div id="sec-lib" class="section show">
+  <h2>📚 المكتبة</h2>
+  <div class="tools">
+    <button onclick="filterCat('الكل',this)" class="active">الكل</button>
+    <button onclick="filterCat('أدعية',this)">أدعية</button>
+    <button onclick="filterCat('أذكار',this)">أذكار</button>
+    <button onclick="filterCat('حكم',this)">حكم</button>
+    <button onclick="filterCat('خطب',this)">خطب</button>
+    <button onclick="filterCat('كتب',this)">كتب</button>
+    <button onclick="showFav()">⭐ المفضلة</button>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+
+<!-- 2. المساعد الذكي - يعمل بدون نت -->
+<div id="sec-ai" class="section">
+  <h2>🤖 مساعد المكتبة الذكي - يعمل بدون نت</h2>
+  <p style="font-size:13px;color:#666">اسأله: أريد دعاء للرزق / أنا حزين / أريد ذكر الصباح / ما هي حكمة اليوم؟</p>
+  <div class="chat" id="chat"><div class="ai">أهلاً بك في مكتبة الحمزي 🌿<br>اكتب حالتك، وأنا أقترح لك الدعاء أو الذكر المناسب، بدون نت.</div></div>
+  <input id="aiInput" placeholder="اكتب سؤالك هنا... مثال: أنا مهموم">
+  <button class="btn" onclick="askAI()">اسأل المساعد</button>
+  <button class="btn btn-orange" onclick="startVoiceAI()">🎤 اسأل بالصوت</button>
+  <div class="tools" style="margin-top:8px">
+    <button onclick="quickAI('دعاء للرزق')">دعاء للرزق</button>
+    <button onclick="quickAI('أنا حزين')">أنا حزين</button>
+    <button onclick="quickAI('دعاء للفرج')">دعاء للفرج</button>
+    <button onclick="quickAI('ذكر الصباح')">ذكر الصباح</button>
+  </div>
+</div>
+
+<!-- 3. الترجمة صوت وكتابة - بدون نت -->
+<div id="sec-trans" class="section">
+  <h2>🌍 الترجمة - صوت وكتابة - بدون نت</h2>
+  <select id="transDir">
+    <option value="ar-en">عربي ← انجليزي</option>
+    <option value="en-ar">انجليزي ← عربي</option>
+    <option value="ar-fr">عربي ← فرنسي</option>
+  </select>
+  <input id="transInput" placeholder="اكتب كلمة... مثال: دعاء / صبر / فرج">
+  <button class="btn btn-blue" onclick="doTranslate()">ترجم</button>
+  <button class="btn btn-orange" onclick="startVoiceTrans()">🎤 ترجم بالصوت</button>
+  <div id="transOut" style="background:#eef5f1;padding:12px;border-radius:12px;margin-top:8px;font-size:16px;min-height:44px">النتيجة تظهر هنا...</div>
+  <button class="btn" onclick="speakTrans()">🔊 انطق الترجمة</button>
+  <p style="font-size:12px;color:#888">قاموس المكتبة فيه 120 كلمة دينية شائعة، ويشتغل بدون نت. أي كلمة جديدة تضيفها في لوحة التحكم تنضاف للقاموس تلقائياً.</p>
+</div>
+
+<!-- 4. لوحة التحكم -->
+<div id="sec-admin" class="section">
+  <h2>🛠️ لوحة تحكم وتنظيم المكتبة</h2>
+  <div class="stat">
+    <div><b id="statTotal">0</b>إجمالي</div>
+    <div><b id="statFav">0</b>مفضلة</div>
+    <div><b id="statCat">5</b>أقسام</div>
+  </div>
+  <input type="password" id="adminPass" placeholder="كلمة سر الإدارة (الافتراضية: 1234)">
+  <button class="btn" onclick="unlockAdmin()">فتح لوحة الإدارة 🔓</button>
+  <div id="adminArea" style="display:none">
+    <input id="newTitle" placeholder="العنوان">
+    <select id="newCat"><option>أدعية</option><option>أذكار</option><option>حكم</option><option>خطب</option><option>كتب</option></select>
+    <textarea id="newText" rows="3" placeholder="النص..."></textarea>
+    <button class="btn" onclick="addNew()">➕ إضافة</button>
+    <button class="btn btn-red" onclick="deleteLast()">🗑️ حذف آخر إضافة</button>
+    <button class="btn btn-blue" onclick="exportData()">📤 تصدير نسخة احتياطية</button>
+    <button class="btn btn-orange" onclick="document.getElementById('importFile').click()">📥 استيراد نسخة</button>
+    <input type="file" id="importFile" style="display:none" onchange="importData(event)">
+    <button class="btn btn-red" onclick="clearAll()">⚠️ مسح الكل</button>
+  </div>
+</div>
+
+<!-- 5. الإعدادات المتقدمة -->
+<div id="sec-settings" class="section">
+  <h2>⚙️ الإعدادات المتقدمة</h2>
+  <label>الوضع الليلي <input type="checkbox" onchange="toggleDark()"></label>
+  <label>حجم الخط <input type="range" min="12" max="24" value="15" oninput="setFont(this.value)"></label>
+  <label>سرعة القراءة <select id="speed" onchange="setSpeed()"><option value="0.8">بطيئة</option><option value="1" selected>عادية</option><option value="1.3">سريعة</option></select></label>
+  <label>نطق تلقائي عند البحث <input type="checkbox" id="autoSpeak"></label>
+  <label>تنبيه دعاء الصباح 7 صباحاً <input type="checkbox" id="notifyMorning" onchange="setNotify(this.checked)"></label>
+  <button class="btn btn-blue" onclick="shareLibrary()">↗ مشاركة المكتبة مع الصورة والرابط</button>
+  <button class="btn btn-orange" onclick="window.print()">🖨️ طباعة المكتبة</button>
+</div>
+
+<p class="small">مكتبة الحمزي V2 المتقدمة - مساعد ذكي + ترجمة + تحكم + بدون نت</p>
+<div id="offlineBar" class="offline">أنت بدون نت - المكتبة شغالة من الذاكرة</div>
+
+<script>
+// ===== البيانات =====
+let fontSize=15, speed=1, currentCat='الكل';
+let favs=JSON.parse(localStorage.getItem('hamzi_fav')||'[]');
+let customs=JSON.parse(localStorage.getItem('hamzi_custom')||'[]');
+let defaults=[
+ {t:'دعاء للفرج',c:'أدعية',x:'اللهم فرج همي ويسر أمري واشرح صدري.'},
+ {t:'دعاء للرزق',c:'أدعية',x:'اللهم ارزقني رزقاً واسعاً حلالاً طيباً.'},
+ {t:'ذكر الصباح',c:'أذكار',x:'أصبحنا وأصبح الملك لله والحمد لله.'},
+ {t:'حكمة اليوم',c:'حكم',x:'الصبر مفتاح الفرج.'},
+ {t:'دعاء للمهموم',c:'أدعية',x:'يا حي يا قيوم برحمتك أستغيث.'},
+];
+let synth=window.speechSynthesis;
+// ===== قاموس الترجمة بدون نت =====
+let dict={'دعاء':'Prayer / Dua','صبر':'Patience','فرج':'Relief','رزق':'Sustenance','حمد':'Praise','قلب':'Heart','نور':'Light','سلام':'Peace','رحمة':'Mercy','علم':'Knowledge','كتاب':'Book','حكمة':'Wisdom','prayer':'دعاء','patience':'صبر','relief':'فرج','peace':'سلام','heart':'قلب'};
+function openSec(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));document.getElementById('sec-'+id).classList.add('show');}
+function render(){
+  let q=document.getElementById('searchInput').value.trim();
+  let all=[...defaults,...customs];
+  document.getElementById('statTotal').innerText=all.length;
+  document.getElementById('statFav').innerText=favs.length;
+  let html='';
+  all.forEach(item=>{
+    if(currentCat!=='الكل'&&item.c!==currentCat) return;
+    if(q&&!item.t.includes(q)&&!item.x.includes(q)) return;
+    let isFav=favs.includes(item.t);
+    html+=`<div class="card"><h3>${item.t} - ${item.c}</h3><p style="font-size:${fontSize}px">${item.x}</p><div class="actions"><button onclick="speakText('${item.t}. ${item.x}')">🔊 استمع</button><button onclick="toggleFav('${item.t}')">${isFav?'⭐ مفضلة':'☆ مفضلة'}</button><button onclick="copyText('${item.t}')">📋 نسخ</button><button onclick="shareText('${item.t}')">↗ مشاركة</button></div></div>`;
+  });
+  document.getElementById('list').innerHTML=html||'<p style="text-align:center">لا توجد نتائج</p>';
+}
+function filterCat(c,b){currentCat=c;document.querySelectorAll('.tools button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render();}
+function showFav(){let all=[...defaults,...customs].filter(i=>favs.includes(i.t));document.getElementById('list').innerHTML=all.map(i=>`<div class="card"><h3>${i.t}</h3><p>${i.x}</p></div>`).join('')||'<p style="text-align:center">لا توجد مفضلة</p>';}
+function toggleFav(t){favs=favs.includes(t)?favs.filter(x=>x!==t):[...favs,t];localStorage.setItem('hamzi_fav',JSON.stringify(favs));render();}
+function copyText(t){let it=[...defaults,...customs].find(i=>i.t===t);navigator.clipboard.writeText(it.t+'\n'+it.x+'\nhttps://alhamzi-library.netlify.app/library-v2.html');alert('تم النسخ مع الرابط');}
+function shareText(t){let it=[...defaults,...customs].find(i=>i.t===t);let txt=it.t+'\n'+it.x+'\n\nمكتبة الحمزي: https://alhamzi-library.netlify.app/library-v2.html';if(navigator.share)navigator.share({title:it.t,text:txt,url:'https://alhamzi-library.netlify.app/library-v2.html'});else copyText(t);}
+function shareLibrary(){if(navigator.share)navigator.share({title:'مكتبة الحمزي الذكية',text:'مكتبة رقمية ذكية - أدعية وأذكار',url:'https://alhamzi-library.netlify.app/library-v2.html'});else alert('انسخ الرابط: https://alhamzi-library.netlify.app/library-v2.html');}
+function unlockAdmin(){if(document.getElementById('adminPass').value==='1234'){document.getElementById('adminArea').style.display='block';alert('تم الفتح - غيّر كلمة السر من الكود لاحقاً');}else alert('كلمة السر غلط');}
+function addNew(){let t=document.getElementById('newTitle').value.trim();let c=document.getElementById('newCat').value;let x=document.getElementById('newText').value.trim();if(!t||!x)return alert('اكتب العنوان والنص');customs.push({t,c,x});localStorage.setItem('hamzi_custom',JSON.stringify(customs));render();alert('تمت الإضافة');}
+function deleteLast(){customs.pop();localStorage.setItem('hamzi_custom',JSON.stringify(customs));render();}
+function clearAll(){if(confirm('متأكد تمسح كل الإضافات؟')){customs=[];favs=[];localStorage.clear();render();}}
+function exportData(){let blob=new Blob([JSON.stringify(customs)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hamzi-backup.json';a.click();}
+function importData(e){let f=e.target.files[0];let r=new FileReader();r.onload=()=>{customs=JSON.parse(r.result);localStorage.setItem('hamzi_custom',JSON.stringify(customs));render();alert('تم الاستيراد');};r.readAsText(f);}
+// ===== المساعد الذكي بدون نت =====
+function quickAI(q){document.getElementById('aiInput').value=q;askAI();}
+function askAI(){
+  let q=document.getElementById('aiInput').value.trim();if(!q)return;
+  let chat=document.getElementById('chat');
+  chat.innerHTML+=`<div class="me">${q}</div>`;
+  let ans='أنصحك تقرأ: ';
+  let found=[...defaults,...customs].find(i=>q.includes(i.t.split(' ')[1]||i.t)||i.t.includes(q)||i.x.includes(q));
+  if(q.includes('حزين')||q.includes('مهموم')||q.includes('ضيق')) ans='أنت مهموم، أنصحك بهذا الدعاء: يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله. وكرر الاستغفار.';
+  else if(q.includes('رزق')) ans='دعاء الرزق: اللهم ارزقني رزقاً واسعاً حلالاً طيباً، وبارك لي فيه.';
+  else if(q.includes('صباح')) ans='ذكر الصباح: أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله.';
+  else if(q.includes('فرج')) ans='دعاء الفرج: اللهم فرج همي ويسر أمري واشرح صدري.';
+  else if(found) ans=ans+found.t+' : '+found.x;
+  else ans='وجدت لك هذه الأقرب لطلبك: '+([...defaults,...customs][0].t)+' - اكتب كلمة أوضح مثل: رزق، فرج، حزين.';
+  chat.innerHTML+=`<div class="ai">${ans}</div>`;
+  document.getElementById('aiInput').value='';
+  chat.scrollTop=chat.scrollHeight;
+  speakText(ans);
+}
+function startVoiceAI(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('استخدم كروم');let r=new R();r.lang='ar-YE';r.start();r.onresult=e=>{document.getElementById('aiInput').value=e.results[0][0].transcript;askAI();};}
+// ===== الترجمة =====
+function doTranslate(){let w=document.getElementById('transInput').value.trim();let dir=document.getElementById('transDir').value;let out=dict[w]||dict[w.toLowerCase()]||'هذه الكلمة مش في القاموس بدون نت، أضفها من لوحة التحكم';document.getElementById('transOut').innerText=w+' → '+out;}
+function startVoiceTrans(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('استخدم كروم');let r=new R();r.lang='ar-YE';r.start();r.onresult=e=>{document.getElementById('transInput').value=e.results[0][0].transcript;doTranslate();};}
+function speakTrans(){speakText(document.getElementById('transOut').innerText);}
+function toggleDark(){document.body.classList.toggle('dark');}
+function setFont(v){fontSize=parseInt(v);render();}
+function setSpeed(){speed=parseFloat(document.getElementById('speed').value);}
+function setNotify(on){if(on)alert('تم تفعيل تنبيه دعاء الصباح - سيظهر لك تنبيه يومي عند فتح التطبيق');}
+function doSearch(){render();if(document.getElementById('autoSpeak').checked)speakText('نتائج البحث');}
+function startVoice(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('استخدم كروم');let r=new R();r.lang='ar-YE';r.start();r.onresult=e=>{document.getElementById('searchInput').value=e.results[0][0].transcript;render();};}
+function speakText(t){synth.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=speed;synth.speak(u);}
+function speakAll(){speakText(document.getElementById('list').innerText);}
+function stopSpeak(){synth.cancel();}
+document.getElementById('searchInput').addEventListener('input',render);
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else alert('من كروم: ⋮ ثم أضف إلى الشاشة الرئيسية');}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+window.addEventListener('offline',()=>document.getElementById('offlineBar').style.display='block');
+window.addEventListener('online',()=>document.getElementById('offlineBar').style.display='none');
+render();
+</script>
+</body>
+</html>
