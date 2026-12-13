@@ -29,6 +29,10 @@
   };
 })();
 
+/* === إصلاح المالك والفرع === */
+window.GH_OWNER = 'leadingyemenischools-commits';
+window.GH_REPO = 'Alhamzi-library';
+
 var KEY='libraryAdvancedV2';
 var ADV=JSON.parse(localStorage.getItem(KEY)||'{}');
 ADV.tags=ADV.tags||{};
@@ -367,15 +371,27 @@ function buildAISearch(){
 document.addEventListener('DOMContentLoaded', buildAISearch);
 
 /* ============================================================
-   الإصلاح النهائي للحفظ في المستودع
+   الإصلاح النهائي للحفظ في المستودع - مع إصلاح 404
    ============================================================ */
+function isValidToken(t){
+  t = String(t||'').trim();
+  return t.indexOf('ghp_') === 0 || t.indexOf('github_pat_') === 0;
+}
 function getGithubToken(){
-  var keys = ['gh_token','github_token','token','GH_TOKEN'];
+  var keys = ['gh_token','githubToken','github_token','token','GH_TOKEN','ghToken'];
   for(var i=0;i<keys.length;i++){
     var t = String(localStorage.getItem(keys[i]) || '').trim();
-    if(t && t.indexOf('ghp_') === 0) return t;
+    if(isValidToken(t)) return t;
   }
   return '';
+}
+function saveTokenEverywhere(t){
+  t = String(t||'').trim();
+  if(!isValidToken(t)) return false;
+  ['gh_token','githubToken','github_token','token'].forEach(function(k){
+    try{ localStorage.setItem(k, t); }catch(e){}
+  });
+  return true;
 }
 function downloadBackup(filename, content){
   try{
@@ -388,6 +404,16 @@ function downloadBackup(filename, content){
     a.remove();
   }catch(e){}
 }
+async function getDefaultBranch(owner, repo, headers){
+  try{
+    var r = await fetch('https://api.github.com/repos/' + owner + '/' + repo, { headers: headers });
+    if(r.ok){
+      var j = await r.json();
+      if(j.default_branch) return j.default_branch;
+    }
+  }catch(e){}
+  return 'main';
+}
 async function saveToGithubFixed(filename, content, message){
   filename = String(filename || 'posts.json');
   content = String(content == null ? '' : content);
@@ -396,8 +422,8 @@ async function saveToGithubFixed(filename, content, message){
   if(!token){
     return { ok:true, where:'local', note:'تم الحفظ محليًا لأنه لا يوجد توكن' };
   }
-  var owner = window.GH_OWNER || 'leadingyemenischools-commits';
-  var repo = window.GH_REPO || 'Alhamzi-library';
+  var owner = 'leadingyemenischools-commits';
+  var repo = 'Alhamzi-library';
   var safePath = filename.split('/').map(function(p){ return encodeURIComponent(p); }).join('/');
   var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + safePath;
   var headers = {
@@ -409,10 +435,14 @@ async function saveToGithubFixed(filename, content, message){
   var binary = '';
   bytes.forEach(function(b){ binary += String.fromCharCode(b); });
   var b64 = btoa(binary);
-  for(var attempt=0; attempt<2; attempt++){
+  var branch = await getDefaultBranch(owner, repo, headers);
+  var branchesToTry = [branch, 'main', 'master'].filter(function(v,i,a){ return a.indexOf(v) === i; });
+  var lastError = '';
+  for(var bIdx=0; bIdx<branchesToTry.length; bIdx++){
+    var curBranch = branchesToTry[bIdx];
     var sha;
     try{
-      var getRes = await fetch(url, { headers: headers });
+      var getRes = await fetch(url + '?ref=' + encodeURIComponent(curBranch), { headers: headers });
       if(getRes.ok){
         var getJson = await getRes.json();
         sha = getJson.sha;
@@ -421,7 +451,7 @@ async function saveToGithubFixed(filename, content, message){
     var body = {
       message: message || 'تحديث المكتبة',
       content: b64,
-      branch: 'main'
+      branch: curBranch
     };
     if(sha) body.sha = sha;
     try{
@@ -431,27 +461,33 @@ async function saveToGithubFixed(filename, content, message){
         body: JSON.stringify(body)
       });
       if(res.ok) return await res.json();
-      if(res.status === 409 && attempt === 0) continue;
       var errText = '';
       try{ errText = await res.text(); }catch(e){}
+      lastError = errText;
+      if(res.status === 409) continue;
+      if(res.status === 404 && bIdx < branchesToTry.length - 1) continue;
       var reason = 'خطأ ' + res.status;
-      if(res.status === 401) reason = 'التوكن خاطئ أو منتهي (401)';
-      if(res.status === 403) reason = 'التوكن بدون صلاحية الكتابة (403)';
-      if(res.status === 404) reason = 'اسم المالك أو المستودع أو الفرع خطأ (404)';
-      if(res.status === 409) reason = 'تعارض في النسخة (409)';
+      if(res.status === 401) reason = 'التوكن خاطئ أو منتهي (401) - أعد إنشاء التوكن';
+      if(res.status === 403) reason = 'التوكن بدون صلاحية الكتابة (403) - تأكد من تفعيل repo';
+      if(res.status === 404) reason = 'لم يجد GitHub المستودع (404) - تأكد أن حسابك مصرح له لمنظمة leadingyemenischools-commits من صفحة التوكن في GitHub، وأن المالك هو leadingyemenischools-commits وليس Alhamzi';
+      if(res.status === 409) reason = 'تعارض في النسخة (409) - حاول النشر مرة أخرى';
       if(res.status === 422) reason = 'بيانات غير صالحة (422)';
       downloadBackup('backup-' + filename, content);
-      throw new Error(reason + ' | تم حفظ نسخة محلية وتنزيل نسخة احتياطية. التفاصيل: ' + errText.slice(0,200));
+      throw new Error(reason + ' | تم حفظ نسخة احتياطية. التفاصيل: ' + errText.slice(0,300));
     }catch(e){
-      if(attempt === 0 && String(e.message || '').indexOf('409') > -1) continue;
+      if(String(e.message||'').indexOf('409') > -1 && bIdx < branchesToTry.length - 1) continue;
+      if(bIdx < branchesToTry.length - 1 && String(e.message||'').indexOf('404') > -1) continue;
       downloadBackup('backup-' + filename, content);
       throw e;
     }
   }
+  downloadBackup('backup-' + filename, content);
+  throw new Error('تعذر النشر بعد تجربة كل الفروع: ' + lastError.slice(0,300));
 }
 window.saveToGithub = saveToGithubFixed;
 window.saveWithFallback = saveToGithubFixed;
 window.getGithubToken = getGithubToken;
+window.saveTokenEverywhere = saveTokenEverywhere;
 
 /* ============================================================
    صندوق النشر + حقل التوكن للجوال بدون Console وبدون دخول المستودع
@@ -464,7 +500,8 @@ function buildPublishBox(){
   box.id = 'publishBox';
   box.className = 'settingsBox';
   box.innerHTML = '<h3>نشر مباشر بدون دخول المستودع</h3>'
-    + '<label>التوكن (يُدخل مرة واحدة فقط)</label><input id="pubToken" type="password" placeholder="الصق التوكن هنا ghp_...">'
+    + '<div style="font-size:13px;color:#555">المستودع: leadingyemenischools-commits / Alhamzi-library</div>'
+    + '<label>التوكن (يُدخل مرة واحدة فقط)</label><input id="pubToken" type="password" placeholder="الصق التوكن هنا ghp_... أو github_pat_...">'
     + '<button id="pubSaveToken">حفظ التوكن في هاتفي</button>'
     + '<label>اسم الملف</label><input id="pubFile" value="posts.json">'
     + '<label>المحتوى</label><textarea id="pubContent" rows="6" placeholder="الصق هنا محتوى المنشور"></textarea>'
@@ -472,11 +509,12 @@ function buildPublishBox(){
     + '<div id="pubMsg" style="margin-top:8px"></div>';
   panel.appendChild(box);
   var tokenInput = document.getElementById('pubToken');
-  if(localStorage.getItem('gh_token')) tokenInput.value = localStorage.getItem('gh_token');
+  var existing = getGithubToken();
+  if(existing) tokenInput.value = existing;
   document.getElementById('pubSaveToken').onclick = function(){
     var t = tokenInput.value.trim();
-    if(!t || t.indexOf('ghp_') !== 0){ alert('التوكن غير صحيح، يجب أن يبدأ بـ ghp_'); return; }
-    localStorage.setItem('gh_token', t);
+    if(!isValidToken(t)){ alert('التوكن غير صحيح، يجب أن يبدأ بـ ghp_ أو github_pat_'); return; }
+    saveTokenEverywhere(t);
     alert('تم حفظ التوكن في هاتفك، لن تحتاج إدخاله مرة أخرى');
   };
   document.getElementById('pubBtn').onclick = async function(){
