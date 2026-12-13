@@ -368,8 +368,6 @@ document.addEventListener('DOMContentLoaded', buildAISearch);
 
 /* ============================================================
    الإصلاح النهائي للحفظ في المستودع
-   هذه الدالة تعوّض دالة الحفظ القديمة في library.js تلقائيًا
-   لأن هذا الملف يُحمّل بعدها
    ============================================================ */
 function getGithubToken(){
   var keys = ['gh_token','github_token','token','GH_TOKEN'];
@@ -393,36 +391,24 @@ function downloadBackup(filename, content){
 async function saveToGithubFixed(filename, content, message){
   filename = String(filename || 'posts.json');
   content = String(content == null ? '' : content);
-
-  // 1) حفظ محلي دائمًا أولًا، حتى لا يضيع أي عمل
   try{ localStorage.setItem('local_' + filename, content); }catch(e){}
-
   var token = getGithubToken();
-
-  // 2) لا يوجد توكن: وضع الزائر، لا نحاول الاتصال بـ GitHub
   if(!token){
     return { ok:true, where:'local', note:'تم الحفظ محليًا لأنه لا يوجد توكن' };
   }
-
   var owner = window.GH_OWNER || 'leadingyemenischools-commits';
   var repo = window.GH_REPO || 'Alhamzi-library';
   var safePath = filename.split('/').map(function(p){ return encodeURIComponent(p); }).join('/');
   var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + safePath;
-
-  // ترويسات آمنة فقط: كلها حروف لاتينية، لا عربي فيها أبدًا
   var headers = {
     'Authorization': 'Bearer ' + token,
     'Accept': 'application/vnd.github+json',
     'Content-Type': 'application/json'
   };
-
-  // تحويل النص العربي إلى Base64 بطريقة صحيحة
   var bytes = new TextEncoder().encode(content);
   var binary = '';
   bytes.forEach(function(b){ binary += String.fromCharCode(b); });
   var b64 = btoa(binary);
-
-  // 3) محاولتان: الثانية تعالج مشكلة sha القديم (خطأ 409)
   for(var attempt=0; attempt<2; attempt++){
     var sha;
     try{
@@ -432,14 +418,12 @@ async function saveToGithubFixed(filename, content, message){
         sha = getJson.sha;
       }
     }catch(e){}
-
     var body = {
       message: message || 'تحديث المكتبة',
       content: b64,
       branch: 'main'
     };
     if(sha) body.sha = sha;
-
     try{
       var res = await fetch(url, {
         method: 'PUT',
@@ -447,10 +431,7 @@ async function saveToGithubFixed(filename, content, message){
         body: JSON.stringify(body)
       });
       if(res.ok) return await res.json();
-
-      // 409 = الملف تغيّر، نعيد المحاولة مرة واحدة بـ sha جديد
       if(res.status === 409 && attempt === 0) continue;
-
       var errText = '';
       try{ errText = await res.text(); }catch(e){}
       var reason = 'خطأ ' + res.status;
@@ -459,8 +440,6 @@ async function saveToGithubFixed(filename, content, message){
       if(res.status === 404) reason = 'اسم المالك أو المستودع أو الفرع خطأ (404)';
       if(res.status === 409) reason = 'تعارض في النسخة (409)';
       if(res.status === 422) reason = 'بيانات غير صالحة (422)';
-
-      // 4) فشل GitHub: حفظ محلي + نسخة احتياطية + رسالة واضحة
       downloadBackup('backup-' + filename, content);
       throw new Error(reason + ' | تم حفظ نسخة محلية وتنزيل نسخة احتياطية. التفاصيل: ' + errText.slice(0,200));
     }catch(e){
@@ -470,10 +449,51 @@ async function saveToGithubFixed(filename, content, message){
     }
   }
 }
-// تعويض دالة الحفظ القديمة في library.js
 window.saveToGithub = saveToGithubFixed;
 window.saveWithFallback = saveToGithubFixed;
 window.getGithubToken = getGithubToken;
+
+/* ============================================================
+   صندوق النشر + حقل التوكن للجوال بدون Console وبدون دخول المستودع
+   ============================================================ */
+function buildPublishBox(){
+  if(document.getElementById('publishBox')) return;
+  var panel = document.getElementById('settingsPanel');
+  if(!panel) return;
+  var box = document.createElement('div');
+  box.id = 'publishBox';
+  box.className = 'settingsBox';
+  box.innerHTML = '<h3>نشر مباشر بدون دخول المستودع</h3>'
+    + '<label>التوكن (يُدخل مرة واحدة فقط)</label><input id="pubToken" type="password" placeholder="الصق التوكن هنا ghp_...">'
+    + '<button id="pubSaveToken">حفظ التوكن في هاتفي</button>'
+    + '<label>اسم الملف</label><input id="pubFile" value="posts.json">'
+    + '<label>المحتوى</label><textarea id="pubContent" rows="6" placeholder="الصق هنا محتوى المنشور"></textarea>'
+    + '<button id="pubBtn">نشر الآن</button>'
+    + '<div id="pubMsg" style="margin-top:8px"></div>';
+  panel.appendChild(box);
+  var tokenInput = document.getElementById('pubToken');
+  if(localStorage.getItem('gh_token')) tokenInput.value = localStorage.getItem('gh_token');
+  document.getElementById('pubSaveToken').onclick = function(){
+    var t = tokenInput.value.trim();
+    if(!t || t.indexOf('ghp_') !== 0){ alert('التوكن غير صحيح، يجب أن يبدأ بـ ghp_'); return; }
+    localStorage.setItem('gh_token', t);
+    alert('تم حفظ التوكن في هاتفك، لن تحتاج إدخاله مرة أخرى');
+  };
+  document.getElementById('pubBtn').onclick = async function(){
+    var msg = document.getElementById('pubMsg');
+    var file = document.getElementById('pubFile').value.trim() || 'posts.json';
+    var content = document.getElementById('pubContent').value;
+    if(!content){ msg.textContent = 'اكتب المحتوى أولًا'; return; }
+    msg.textContent = 'جارٍ النشر...';
+    try{
+      await window.saveToGithub(file, content, 'نشر من داخل المكتبة');
+      msg.textContent = 'تم النشر بنجاح، سيظهر للزوار بعد دقيقة';
+    }catch(e){
+      msg.textContent = 'تعذر النشر: ' + e.message;
+    }
+  };
+}
+document.addEventListener('DOMContentLoaded', buildPublishBox);
 
 window.LibraryAdvanced={spamCheck:spamCheck,speak:speak,applyFonts:applyFonts,saveToGithub:saveToGithubFixed,getGithubToken:getGithubToken};
 })();
