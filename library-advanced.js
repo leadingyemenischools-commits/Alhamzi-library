@@ -366,5 +366,114 @@ function buildAISearch(){
 }
 document.addEventListener('DOMContentLoaded', buildAISearch);
 
-window.LibraryAdvanced={spamCheck:spamCheck,speak:speak,applyFonts:applyFonts};
+/* ============================================================
+   الإصلاح النهائي للحفظ في المستودع
+   هذه الدالة تعوّض دالة الحفظ القديمة في library.js تلقائيًا
+   لأن هذا الملف يُحمّل بعدها
+   ============================================================ */
+function getGithubToken(){
+  var keys = ['gh_token','github_token','token','GH_TOKEN'];
+  for(var i=0;i<keys.length;i++){
+    var t = String(localStorage.getItem(keys[i]) || '').trim();
+    if(t && t.indexOf('ghp_') === 0) return t;
+  }
+  return '';
+}
+function downloadBackup(filename, content){
+  try{
+    var blob = new Blob([content], {type:'application/json;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }catch(e){}
+}
+async function saveToGithubFixed(filename, content, message){
+  filename = String(filename || 'posts.json');
+  content = String(content == null ? '' : content);
+
+  // 1) حفظ محلي دائمًا أولًا، حتى لا يضيع أي عمل
+  try{ localStorage.setItem('local_' + filename, content); }catch(e){}
+
+  var token = getGithubToken();
+
+  // 2) لا يوجد توكن: وضع الزائر، لا نحاول الاتصال بـ GitHub
+  if(!token){
+    return { ok:true, where:'local', note:'تم الحفظ محليًا لأنه لا يوجد توكن' };
+  }
+
+  var owner = window.GH_OWNER || 'leadingyemenischools-commits';
+  var repo = window.GH_REPO || 'Alhamzi-library';
+  var safePath = filename.split('/').map(function(p){ return encodeURIComponent(p); }).join('/');
+  var url = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + safePath;
+
+  // ترويسات آمنة فقط: كلها حروف لاتينية، لا عربي فيها أبدًا
+  var headers = {
+    'Authorization': 'Bearer ' + token,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  // تحويل النص العربي إلى Base64 بطريقة صحيحة
+  var bytes = new TextEncoder().encode(content);
+  var binary = '';
+  bytes.forEach(function(b){ binary += String.fromCharCode(b); });
+  var b64 = btoa(binary);
+
+  // 3) محاولتان: الثانية تعالج مشكلة sha القديم (خطأ 409)
+  for(var attempt=0; attempt<2; attempt++){
+    var sha;
+    try{
+      var getRes = await fetch(url, { headers: headers });
+      if(getRes.ok){
+        var getJson = await getRes.json();
+        sha = getJson.sha;
+      }
+    }catch(e){}
+
+    var body = {
+      message: message || 'تحديث المكتبة',
+      content: b64,
+      branch: 'main'
+    };
+    if(sha) body.sha = sha;
+
+    try{
+      var res = await fetch(url, {
+        method: 'PUT',
+        headers: headers,
+        body: JSON.stringify(body)
+      });
+      if(res.ok) return await res.json();
+
+      // 409 = الملف تغيّر، نعيد المحاولة مرة واحدة بـ sha جديد
+      if(res.status === 409 && attempt === 0) continue;
+
+      var errText = '';
+      try{ errText = await res.text(); }catch(e){}
+      var reason = 'خطأ ' + res.status;
+      if(res.status === 401) reason = 'التوكن خاطئ أو منتهي (401)';
+      if(res.status === 403) reason = 'التوكن بدون صلاحية الكتابة (403)';
+      if(res.status === 404) reason = 'اسم المالك أو المستودع أو الفرع خطأ (404)';
+      if(res.status === 409) reason = 'تعارض في النسخة (409)';
+      if(res.status === 422) reason = 'بيانات غير صالحة (422)';
+
+      // 4) فشل GitHub: حفظ محلي + نسخة احتياطية + رسالة واضحة
+      downloadBackup('backup-' + filename, content);
+      throw new Error(reason + ' | تم حفظ نسخة محلية وتنزيل نسخة احتياطية. التفاصيل: ' + errText.slice(0,200));
+    }catch(e){
+      if(attempt === 0 && String(e.message || '').indexOf('409') > -1) continue;
+      downloadBackup('backup-' + filename, content);
+      throw e;
+    }
+  }
+}
+// تعويض دالة الحفظ القديمة في library.js
+window.saveToGithub = saveToGithubFixed;
+window.saveWithFallback = saveToGithubFixed;
+window.getGithubToken = getGithubToken;
+
+window.LibraryAdvanced={spamCheck:spamCheck,speak:speak,applyFonts:applyFonts,saveToGithub:saveToGithubFixed,getGithubToken:getGithubToken};
 })();
