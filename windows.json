@@ -1,0 +1,23 @@
+{
+  "fixed": [
+    { "id": "home", "title": "الرئيسية", "publish": ["editor"] },
+    { "id": "hijaa", "title": "الهجاء اليمانية", "publish": ["editor", "publisher"] },
+    { "id": "anashid", "title": "الأناشيد", "publish": ["editor", "publisher"] },
+    { "id": "videos", "title": "الفيديوهات", "publish": ["editor", "publisher"] },
+    { "id": "adeya", "title": "الأدعية", "publish": ["editor", "publisher"] },
+    { "id": "articles", "title": "المقالات", "publish": ["editor", "publisher"] },
+    { "id": "istiraha", "title": "الاستراحة", "publish": ["editor", "publisher"] },
+    { "id": "events", "title": "الأحداث", "publish": ["editor", "publisher"] },
+    { "id": "ads", "title": "الإعلانات", "publish": ["editor", "publisher"] },
+    { "id": "membership", "title": "طلب عضوية", "publish": ["editor", "publisher"] },
+    { "id": "mail", "title": "بريد المكتبة", "publish": ["editor", "publisher"] },
+    { "id": "novels", "title": "الروايات", "publish": ["editor", "publisher"] },
+    { "id": "stories", "title": "القصص", "publish": ["editor", "publisher"] },
+    { "id": "nahj", "title": "نهج آل البيت", "publish": ["editor", "publisher"] }
+  ],
+  "dynamic": [
+    { "id": "books", "title": "الكتب", "publish": ["editor", "publisher"], "addedBy": "editor" },
+    { "id": "qawl", "title": "القول السديد", "publish": ["editor", "publisher"], "addedBy": "editor" },
+    { "id": "hamzawiyat", "title": "حَمْزَوِيّات", "publish": ["editor", "publisher"], "addedBy": "editor" }
+  ]
+}
