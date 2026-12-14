@@ -32,6 +32,7 @@ header p{margin:3px 0 0;font-size:13px;opacity:.9}
 .nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 8px}
 .nav button{border:none;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700;color:#fff}
 .nav button:nth-child(1){background:var(--green)}.nav button:nth-child(2){background:var(--orange)}.nav button:nth-child(3){background:var(--blue)}.nav button:nth-child(4){background:var(--red)}.nav button:nth-child(5){background:#555}
+.nav button.albayan-btn{background:#064e3b !important;border:2px solid var(--gold) !important}
 .section{margin:8px;background:#fff;border-radius:16px;padding:12px;display:none}
 .section.show{display:block}
 .section h2{margin:0 0 8px;font-size:17px}
@@ -56,6 +57,10 @@ label{display:flex;justify-content:space-between;align-items:center;padding:7px 
 label input, label select{width:auto}
 .small{text-align:center;font-size:12px;color:#888;padding:6px}
 .offline{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;display:none;z-index:30}
+.albayan-card{background:#fffdf5;border:2px solid #064e3b;border-radius:14px;padding:14px;margin-bottom:10px;text-align:center}
+.albayan-card h3{color:#064e3b;font-size:18px;margin:0}
+.albayan-card p{color:#555;font-size:14px}
+.albayan-card button{background:#064e3b;color:#fff;border:none;padding:12px;border-radius:20px;width:100%;font-size:16px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
@@ -83,6 +88,7 @@ label input, label select{width:auto}
   <button onclick="openSec('trans')">🌍 الترجمة</button>
   <button onclick="openSec('admin')">🛠️ لوحة التحكم</button>
   <button onclick="openSec('settings')">⚙️ الإعدادات</button>
+  <button class="albayan-btn" onclick="openSec('albayan')">📖 تطبيقات البيان</button>
 </div>
 
 <!-- 1. المكتبة -->
@@ -98,6 +104,23 @@ label input, label select{width:auto}
     <button onclick="showFav()">⭐ المفضلة</button>
   </div>
   <div class="list" id="list"></div>
+</div>
+
+<!-- ===== تطبيقات البيان - جديد ===== -->
+<div id="sec-albayan" class="section">
+  <h2>📖 تطبيقات البيان</h2>
+  <p style="font-size:13px;color:#666;text-align:center">نافذة تطبيقات البيان - تعمل بدون نت بعد أول تحميل</p>
+  <div class="albayan-card">
+    <h3>📖 من هدي القرآن</h3>
+    <p>دروس السيد حسين بدرالدين الحوثي</p>
+    <button onclick="location.href='app-bayan-1.html'">افتح التطبيق ▶</button>
+  </div>
+  <div class="albayan-card">
+    <h3>📖 مصحف التيسير</h3>
+    <p>برواية حفص عن عاصم - للعلامة بدر الدين ابن أمير الدين الحوثي<br>كتابة صحيحة بقاعدة الهجاء اليمانية<br>قراءة صحيحة غير مكسّرة - بكل المشائخ اليمنيين</p>
+    <button onclick="location.href='app-bayan-2.html'">افتح المصحف ▶</button>
+  </div>
+  <button class="btn btn-orange" onclick="installApp()">⬇️ تثبيت التطبيق</button>
 </div>
 
 <!-- 2. المساعد الذكي - يعمل بدون نت -->
@@ -183,7 +206,6 @@ let defaults=[
  {t:'دعاء للمهموم',c:'أدعية',x:'يا حي يا قيوم برحمتك أستغيث.'},
 ];
 let synth=window.speechSynthesis;
-// ===== قاموس الترجمة بدون نت =====
 let dict={'دعاء':'Prayer / Dua','صبر':'Patience','فرج':'Relief','رزق':'Sustenance','حمد':'Praise','قلب':'Heart','نور':'Light','سلام':'Peace','رحمة':'Mercy','علم':'Knowledge','كتاب':'Book','حكمة':'Wisdom','prayer':'دعاء','patience':'صبر','relief':'فرج','peace':'سلام','heart':'قلب'};
 function openSec(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));document.getElementById('sec-'+id).classList.add('show');}
 function render(){
@@ -212,7 +234,6 @@ function deleteLast(){customs.pop();localStorage.setItem('hamzi_custom',JSON.str
 function clearAll(){if(confirm('متأكد تمسح كل الإضافات؟')){customs=[];favs=[];localStorage.clear();render();}}
 function exportData(){let blob=new Blob([JSON.stringify(customs)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hamzi-backup.json';a.click();}
 function importData(e){let f=e.target.files[0];let r=new FileReader();r.onload=()=>{customs=JSON.parse(r.result);localStorage.setItem('hamzi_custom',JSON.stringify(customs));render();alert('تم الاستيراد');};r.readAsText(f);}
-// ===== المساعد الذكي بدون نت =====
 function quickAI(q){document.getElementById('aiInput').value=q;askAI();}
 function askAI(){
   let q=document.getElementById('aiInput').value.trim();if(!q)return;
@@ -229,30 +250,4 @@ function askAI(){
   chat.innerHTML+=`<div class="ai">${ans}</div>`;
   document.getElementById('aiInput').value='';
   chat.scrollTop=chat.scrollHeight;
-  speakText(ans);
-}
-function startVoiceAI(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('استخدم كروم');let r=new R();r.lang='ar-YE';r.start();r.onresult=e=>{document.getElementById('aiInput').value=e.results[0][0].transcript;askAI();};}
-// ===== الترجمة =====
-function doTranslate(){let w=document.getElementById('transInput').value.trim();let dir=document.getElementById('transDir').value;let out=dict[w]||dict[w.toLowerCase()]||'هذه الكلمة مش في القاموس بدون نت، أضفها من لوحة التحكم';document.getElementById('transOut').innerText=w+' → '+out;}
-function startVoiceTrans(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('استخدم كروم');let r=new R();r.lang='ar-YE';r.start();r.onresult=e=>{document.getElementById('transInput').value=e.results[0][0].transcript;doTranslate();};}
-function speakTrans(){speakText(document.getElementById('transOut').innerText);}
-function toggleDark(){document.body.classList.toggle('dark');}
-function setFont(v){fontSize=parseInt(v);render();}
-function setSpeed(){speed=parseFloat(document.getElementById('speed').value);}
-function setNotify(on){if(on)alert('تم تفعيل تنبيه دعاء الصباح - سيظهر لك تنبيه يومي عند فتح التطبيق');}
-function doSearch(){render();if(document.getElementById('autoSpeak').checked)speakText('نتائج البحث');}
-function startVoice(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('استخدم كروم');let r=new R();r.lang='ar-YE';r.start();r.onresult=e=>{document.getElementById('searchInput').value=e.results[0][0].transcript;render();};}
-function speakText(t){synth.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=speed;synth.speak(u);}
-function speakAll(){speakText(document.getElementById('list').innerText);}
-function stopSpeak(){synth.cancel();}
-document.getElementById('searchInput').addEventListener('input',render);
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else alert('من كروم: ⋮ ثم أضف إلى الشاشة الرئيسية');}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
-window.addEventListener('offline',()=>document.getElementById('offlineBar').style.display='block');
-window.addEventListener('online',()=>document.getElementById('offlineBar').style.display='none');
-render();
-</script>
-</body>
-</html>
+  speakText(ans
