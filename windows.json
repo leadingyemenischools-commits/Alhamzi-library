@@ -13,7 +13,29 @@
     { "id": "mail", "title": "بريد المكتبة", "publish": ["editor", "publisher"] },
     { "id": "novels", "title": "الروايات", "publish": ["editor", "publisher"] },
     { "id": "stories", "title": "القصص", "publish": ["editor", "publisher"] },
-    { "id": "nahj", "title": "نهج آل البيت", "publish": ["editor", "publisher"] }
+    { "id": "nahj", "title": "نهج آل البيت", "publish": ["editor", "publisher"] },
+    {
+      "id": "albayan",
+      "title": "تطبيقات البيان",
+      "publish": ["editor", "publisher"],
+      "icon": "📖",
+      "apps": [
+        {
+          "name": "من هدي القرآن",
+          "desc": "دروس السيد حسين بدرالدين الحوثي",
+          "icon": "📖",
+          "file": "app-bayan-1.html",
+          "offline": true
+        },
+        {
+          "name": "مصحف التيسير",
+          "desc": "برواية حفص عن عاصم - للعلامة بدر الدين ابن أمير الدين الحوثي - هجاء يماني - بكل المشائخ اليمنيين",
+          "icon": "📖",
+          "file": "app-bayan-2.html",
+          "offline": true
+        }
+      ]
+    }
   ],
   "dynamic": [
     { "id": "books", "title": "الكتب", "publish": ["editor", "publisher"], "addedBy": "editor" },
