@@ -2,15 +2,15 @@
   "editorSettings": {
     "libraryName": "مكتبة الشهيد العميد عبد المجيد خالد هاشم الحمزي",
     "libraryFont": "Aref Ruqaa",
-    "editorPhoto": "",
+    "editorPhoto": "editor.png",
     "logoData": "",
     "activity": {}
   },
   "libTheme": "أخضر زمردي",
   "libName": "مكتبة الحمزي الإلكترونية",
   "libLogo": "logo-transparent.png",
-  "libEditorPhoto": "",
-  "editorPhoto": "",
+  "libEditorPhoto": "editor.png",
+  "editorPhoto": "editor.png",
   "advLogoPhoto": {
     "logoSize": 150,
     "logoSmallSize": 64,
@@ -34,5 +34,5 @@
   "windowActivity": {},
   "customSections": [],
   "rest": null,
-  "updatedAt": "2026-12-14T08:47:48.004Z"
+  "updatedAt": "2026-12-14T09:45:50.556Z"
 }
