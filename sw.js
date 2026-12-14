@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v58';
+const CACHE = 'alhamzi-library-v59';
 const ASSETS = [
   './',
   './index.html',
@@ -23,7 +23,11 @@ const ASSETS = [
   './nasheed3.mp3',
   './nasheed4.mp3',
   './nasheed5.mp3',
-  './nasheed6.mp3'
+  './nasheed6.mp3',
+  // ===== تطبيقات البيان =====
+  './windows.json',
+  './app-bayan-1.html',
+  './app-bayan-2.html'
 ];
 
 self.addEventListener('install', event => {
@@ -49,7 +53,7 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // === إصلاح نهائي: لا تمرر أي طلب لـ GitHub API عبر الكاش أبدًا ===
+  // === لا تمرر أي طلب لـ GitHub API عبر الكاش أبدًا ===
   if (event.request.url.indexOf('api.github.com') !== -1) {
     event.respondWith(fetch(event.request));
     return;
@@ -64,11 +68,24 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // === إصلاح نهائي: posts.json و settings.json و sections.json لا تُخزّن أبدًا ===
+  // === صوت المشائخ اليمنيين + صوت القرآن لا يتخزن في الكاش، يشتغل مباشرة من النت ===
+  // عشان ما يعلق الصوت ولا يتقطع
+  if (
+    url.hostname.includes('everyayah.com') ||
+    url.hostname.includes('cdn.islamic.network') ||
+    url.hostname.includes('api.alquran.cloud')
+  ) {
+    event.respondWith(fetch(event.request).catch(() => Response.error()));
+    return;
+  }
+
+  // === posts.json و settings.json و sections.json و windows.json لا تُخزّن أبدًا ===
+  // عشان أي تعديل في تطبيقات البيان يطلع فوراً بدون ما تحتاج تحذف الكاش
   if (
     url.pathname.endsWith('/posts.json') ||
     url.pathname.endsWith('/settings.json') ||
-    url.pathname.endsWith('/sections.json')
+    url.pathname.endsWith('/sections.json') ||
+    url.pathname.endsWith('/windows.json')
   ) {
     event.respondWith(
       fetch(event.request, { cache: 'no-store' }).catch(async () => {
@@ -118,6 +135,8 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/lib-logo.png') ||
     url.pathname.endsWith('/editor.png') ||
     url.pathname.endsWith('/cover.jpg') ||
+    url.pathname.endsWith('/app-bayan-1.html') ||
+    url.pathname.endsWith('/app-bayan-2.html') ||
     url.pathname.endsWith('/');
 
   if (freshFirst) {
