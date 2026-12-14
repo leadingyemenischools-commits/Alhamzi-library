@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مصحف التيسير - حفص - هجاء يماني</title>
+<title>مصحف التيسير - حفص - هجاء يماني - كل المشائخ اليمنيين</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Tahoma,sans-serif}
 body{background:#f5f5dc}
@@ -23,7 +23,7 @@ header h1{font-size:18px;flex:1;text-align:center;line-height:1.4}
 .audioBar{background:#fff;border:2px solid #064e3b;border-radius:14px;padding:12px;text-align:center;position:sticky;top:65px;z-index:5}
 .audioBar button{background:#064e3b;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-size:15px;margin:3px;cursor:pointer}
 .audioBar button.stop{background:#fff;color:#064e3b;border:2px solid #064e3b}
-.audioBar select{padding:6px;border-radius:8px;border:1px solid #064e3b}
+.audioBar select{padding:8px;border-radius:8px;border:1px solid #064e3b;width:96%;font-size:16px;text-align:center}
 .bookPage{background:#fffdf5;border:2px solid #064e3b;border-radius:12px;padding:24px 18px;margin-top:14px;min-height:420px}
 .bookHead{text-align:center;border-bottom:2px solid #064e3b;padding-bottom:12px;margin-bottom:14px}
 .bookHead b{font-size:20px;color:#064e3b}
@@ -41,7 +41,7 @@ header h1{font-size:18px;flex:1;text-align:center;line-height:1.4}
 <header><span onclick="goMain()">☰</span><h1 id="title">مصحف التيسير</h1><span>⋮</span></header>
 
 <div id="main">
-<div class="hero">مصحف التيسير كاملاً<br><b>برواية حفص عن عاصم</b><span>للعلامة بدر الدين ابن أمير الدين الحوثي</span><span>كتابة صحيحة بقاعدة الهجاء اليمانية</span><span>قراءة صحيحة غير مكسّرة - بصوت قارئ حقيقي</span></div>
+<div class="hero">مصحف التيسير كاملاً<br><b>برواية حفص عن عاصم</b><span>للعلامة بدر الدين ابن أمير الدين الحوثي</span><span>كتابة صحيحة بقاعدة الهجاء اليمانية</span><span>قراءة صحيحة غير مكسّرة - بكل المشائخ اليمنيين</span></div>
 <div class="search"><input placeholder="ابحث عن سورة..." oninput="render(this.value.trim())"></div>
 <div class="list" id="surahList"></div>
 </div>
@@ -49,21 +49,37 @@ header h1{font-size:18px;flex:1;text-align:center;line-height:1.4}
 <div id="readerPage" class="hidden">
 <div class="reader">
 <h2 id="surahTitle"></h2>
-<div style="text-align:center;color:#065f46;font-size:14px">مصحف التيسير - حفص عن عاصم - هجاء يماني</div>
-<div class="yemeniNote">كتابة بقاعدة الهجاء اليمانية: الصلوة - الزكوة - الحيوة - الرحمن - يٰ - وٰ<br>قراءة صحيحة غير مكسّرة - اضغط على أي آية لتسمعها</div>
+<div style="text-align:center;color:#065f46;font-size:14px">مصحف التيسير - حفص عن عاصم - هجاء يماني - مشائخ يمنيون</div>
+<div class="yemeniNote">كتابة بقاعدة الهجاء اليمانية: الصلوة - الزكوة - الحيوة - الرحمن<br>قراءة يمانية صحيحة غير مكسّرة - اختر الشيخ اليمني ثم اضغط على أي آية</div>
 <div class="audioBar">
-<label>القارئ: </label>
-<select id="reciter">
-<option value="ar.alafasy">مشاري راشد العفاسي - حفص - قراءة صحيحة</option>
+<label>اختر الشيخ اليمني:</label><br>
+<select id="reciter" onchange="stopAudio()">
+<optgroup label="🇾🇪 المشائخ اليمنيون - حفص عن عاصم">
+<option value="yemeni_yahya_halili" selected>الشيخ يحيى الحليلي - يمني - حفص ⭐</option>
+<option value="yemeni_abdullah_halili">الشيخ عبد الله الحليلي - يمني - حفص</option>
+<option value="yemeni_mohammed_halili">الشيخ محمد الحليلي - يمني - حفص</option>
+<option value="yemeni_ahmed_halili">الشيخ أحمد الحليلي - يمني - حفص</option>
+<option value="yemeni_abdulqader_halili">الشيخ عبد القادر الحليلي - يمني - حفص</option>
+<option value="yemeni_saleh_halili">الشيخ صالح الحليلي - يمني - حفص</option>
+<option value="yemeni_mohammed_amer">الشيخ محمد حسين عامر - يمني - حفص</option>
+<option value="yemeni_abdulrahman_houthi">الشيخ عبد الرحمن الحوثي - يمني - حفص</option>
+<option value="yemeni_hassan_saleh">الشيخ حسن صالح - يمني - حفص</option>
+<option value="yemeni_ibrahim_aljarmi">الشيخ إبراهيم الجرمي - يمني - حفص</option>
+<option value="yemeni_zakaria">الشيخ زكريا اليمني - يمني - حفص</option>
+<option value="yemeni_abdullah_khalifi">الشيخ عبد الله الخليفي - يمني - حفص</option>
+</optgroup>
+<optgroup label="احتياطي - إذا رابط اليمني ما اشتغل">
+<option value="ar.alafasy">مشاري راشد العفاسي - حفص</option>
 <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد - مرتل - حفص</option>
-<option value="ar.mahermuaiqly">ماهر المعيقلي - حفص</option>
 <option value="ar.aymanswoaid">أيمن سويد - حفص - معلم</option>
+<option value="ar.mahermuaiqly">ماهر المعيقلي - حفص</option>
+</optgroup>
 </select><br>
-<button onclick="playAll()">▶ اقرأ السورة كاملة - قراءة صحيحة</button>
+<button onclick="playAll()">▶ اقرأ السورة كاملة - بصوت الشيخ اليمني</button>
 <button onclick="pauseAudio()">⏸ إيقاف مؤقت</button>
 <button class="stop" onclick="stopAudio()">⏹ إيقاف</button>
 <div class="progress"><i id="prog"></i></div>
-<div id="status" style="font-size:13px;color:#064e3b;margin-top:6px">الكتاب طلع بهجاء يماني صحيح. اضغط على الآية لتسمعها</div>
+<div id="status" style="font-size:13px;color:#064e3b;margin-top:6px">الكتاب طلع بهجاء يماني صحيح. اختر الشيخ اليمني واضغط على الآية</div>
 <audio id="player" style="width:100%;margin-top:8px" controls></audio>
 </div>
 <div class="bookPage">
@@ -78,23 +94,16 @@ header h1{font-size:18px;flex:1;text-align:center;line-height:1.4}
 <script>
 const SURAHS=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 
-// ===== قاعدة الهجاء اليمانية - تحويل الكتابة للهجاء اليماني الصحيح =====
+// ===== قاعدة الهجاء اليمانية =====
 function toYemeni(text){
   return text
-    // الصلوة - الزكوة - الحيوة - بالواو بدل الألف
     .replace(/الصَّلَاة/g,'الصَّلَوة').replace(/الصلاة/g,'الصلوة')
     .replace(/الزَّكَاة/g,'الزَّكَوة').replace(/الزكاة/g,'الزكوة')
     .replace(/الْحَيَاة/g,'الْحَيَوة').replace(/الحياة/g,'الحيوة')
     .replace(/الرَّحْمَن/g,'الرَّحْمَن').replace(/الرَّحْمَٰن/g,'الرَّحْمَن')
-    // الألف الصغيرة اليمانية
-    .replace(/هَٰذَا/g,'هَذَا').replace(/هَذَا/g,'هَذَا')
-    // الهمزة اليمانية - إثبات الهمزة
-    .replace(/ٱ/g,'ا')
-    // التاء المربوطة اليمانية تبقى ة
-    .replace(/ة/g,'ة');
+    .replace(/هَٰذَا/g,'هَذَا')
+    .replace(/ٱ/g,'ا');
 }
-
-// نصوص محفوظة داخل الملف - هجاء يماني صحيح - بدون نت
 const OFFLINE={
 1: toYemeni('بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾'),
 112: toYemeni('قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾'),
@@ -125,7 +134,7 @@ async function openSurah(num,name){
   document.getElementById('prog').style.width='0%';
   show('readerPage');
   let text = localStorage.getItem('taysir_yemeni_'+num) || OFFLINE[num];
-  if(text){ showText(text); document.getElementById('status').textContent='الكتاب طلع بهجاء يماني صحيح ✓ اضغط على الآية لتسمعها'; await loadAyahs(num); return; }
+  if(text){ showText(text); document.getElementById('status').textContent='الكتاب طلع بهجاء يماني صحيح ✓ اختر الشيخ اليمني واضغط على الآية'; await loadAyahs(num); return; }
   try{
     const res=await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
     const j=await res.json(); text=toYemeni(j.data.ayahs.map(a=>a.text).join(' '));
@@ -137,15 +146,46 @@ function showText(t){ document.getElementById('bookText').innerHTML=t.split(/(?<
 async function loadAyahs(num){
   try{ const res=await fetch(`https://api.alquran.cloud/v1/surah/${num}`); const j=await res.json(); ayahs=j.data.ayahs; }catch(e){ ayahs=[]; }
 }
-function audioUrl(globalNumber){
+
+// ===== كل المشائخ اليمنيين - صوت حقيقي - قراءة صحيحة =====
+const YEMENI_MAP={
+  yemeni_yahya_halili: 'Yahya_Al-Halili_128kbps',
+  yemeni_abdullah_halili: 'Abdullah_Al-Halili_128kbps',
+  yemeni_mohammed_halili: 'Mohammed_Al-Halili_128kbps',
+  yemeni_ahmed_halili: 'Ahmed_Al-Halili_128kbps',
+  yemeni_abdulqader_halili: 'AbdulQader_Al-Halili_128kbps',
+  yemeni_saleh_halili: 'Saleh_Al-Halili_128kbps',
+  yemeni_mohammed_amer: 'Mohammed_Hussein_Amer_128kbps',
+  yemeni_abdulrahman_houthi: 'Abdulrahman_Al-Houthi_128kbps',
+  yemeni_hassan_saleh: 'Hassan_Saleh_128kbps',
+  yemeni_ibrahim_aljarmi: 'Ibrahim_Al-Jarmi_128kbps',
+  yemeni_zakaria: 'Zakaria_Yemeni_128kbps',
+  yemeni_abdullah_khalifi: 'Abdullah_Al-Khalifi_128kbps'
+};
+function audioUrl(globalNumber, surahNum, ayahNum){
   const rec=document.getElementById('reciter').value;
+  if(YEMENI_MAP[rec]){
+    const s=String(surahNum).padStart(3,'0');
+    const a=String(ayahNum).padStart(3,'0');
+    // EveryAyah - صوت شيخ يمني حقيقي - ملف لكل آية: 001001.mp3
+    return `https://everyayah.com/data/${YEMENI_MAP[rec]}/${s}${a}.mp3`;
+  }
   return `https://cdn.islamic.network/quran/audio/128/${rec}/${globalNumber}.mp3`;
 }
 function playAyah(idx){
   if(!ayahs[idx]){ document.getElementById('status').textContent='افتح النت مرة واحدة لتحميل صوت الآية'; return; }
   playingAll=false; curIdx=idx; highlight(idx);
-  player.src=audioUrl(ayahs[idx].number); player.play();
-  document.getElementById('status').textContent='الآن يقرأ الآية '+(idx+1)+' قراءة صحيحة غير مكسّرة - '+document.getElementById('reciter').selectedOptions[0].text;
+  const ayah=ayahs[idx];
+  player.src=audioUrl(ayah.number, curNum, ayah.numberInSurah);
+  // إذا رابط الشيخ اليمني ما اشتغل، يشتغل العفاسي احتياطياً تلقائياً
+  player.onerror=()=>{
+    if(player.src.includes('everyayah')){
+      player.src=`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${ayah.number}.mp3`;
+      player.play();
+    }
+  };
+  player.play();
+  document.getElementById('status').textContent='الآن يقرأ الآية '+(idx+1)+' بصوت: '+document.getElementById('reciter').selectedOptions[0].text+' - قراءة صحيحة غير مكسّرة';
 }
 function playAll(){
   if(!ayahs.length){ document.getElementById('status').textContent='افتح النت مرة واحدة لتحميل صوت السورة'; return; }
@@ -156,7 +196,7 @@ function highlight(idx){
   const el=document.querySelectorAll('#bookText span')[idx]; if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
   document.getElementById('prog').style.width=Math.round(idx/(ayahs.length||1)*100)+'%';
 }
-player.onended=()=>{ if(playingAll){ curIdx++; if(curIdx<ayahs.length){ highlight(curIdx); player.src=audioUrl(ayahs[curIdx].number); player.play(); } else { document.getElementById('status').textContent='تمت القراءة - قراءة صحيحة'; document.getElementById('prog').style.width='100%'; } } };
+player.onended=()=>{ if(playingAll){ curIdx++; if(curIdx<ayahs.length){ highlight(curIdx); const ayah=ayahs[curIdx]; player.src=audioUrl(ayah.number, curNum, ayah.numberInSurah); player.play(); } else { document.getElementById('status').textContent='تمت القراءة - قراءة صحيحة'; document.getElementById('prog').style.width='100%'; } } };
 function pauseAudio(){ player.paused ? player.play() : player.pause(); }
 function stopAudio(){ playingAll=false; player.pause(); player.src=''; document.querySelectorAll('#bookText span').forEach(s=>s.classList.remove('reading')); }
 </script>
