@@ -8,8 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="مكتبة الحمزي الذكية 📚">
 <meta property="og:description" content="أدعية وأذكار وحكم وخطب - ابحث بالصوت واستمع">
-<meta property="og:url" content="https://alhamzi-library.netlify.app/library-v2.html">
-<meta property="og:image" content="https://alhamzi-library.netlify.app/cover.jpg">
+<meta property="og:url" content="https://leadingyemenischools-commits.github.io/Alhamzi-library/library-v2.html">
+<meta property="og:image" content="https://leadingyemenischools-commits.github.io/Alhamzi-library/cover.jpg?v=1002">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
@@ -19,17 +19,8 @@
 :root{--green:#0d4d3a;--gold:#d4af37;--orange:#c65d1e;--red:#8e1f2f;--blue:#1a5a8a}
 body{margin:0;font-family:system-ui;background:#f3f3f3;color:#222}
 body.dark{background:#121212;color:#eee}
-body.dark .card,body.dark .top-strip,body.dark .panel,body.dark .section{background:#1e1e1e;color:#eee}
-header{background:var(--green);color:#fff;padding:14px;text-align:center}
-header img{width:95px;height:95px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;background:#fff}
-header h1{margin:6px 0 0;font-size:21px}
-header p{margin:3px 0 0;font-size:13px;opacity:.9}
-.top-strip{display:flex;align-items:center;gap:6px;background:#fff;padding:6px 8px;border-radius:30px;margin:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:8px;z-index:20}
-.top-strip input{flex:1;border:none;outline:none;background:var(--green);color:#fff;font-size:13px;padding:10px 12px;border-radius:20px;text-align:center}
-.top-strip input::placeholder{color:#d8e8df}
-.circle-btn{width:42px;height:42px;min-width:42px;border-radius:50%;border:none;font-size:18px;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.search-btn{background:var(--green)}.voice-btn{background:var(--orange)}.listen-btn{background:var(--red)}.stop-btn{background:var(--green)}
-.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:0 8px}
+body.dark .card,body.dark .panel,body.dark .section{background:#1e1e1e;color:#eee}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px}
 .nav button{border:none;padding:9px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700;color:#fff}
 .nav button:nth-child(1){background:var(--green)}.nav button:nth-child(2){background:var(--orange)}.nav button:nth-child(3){background:var(--blue)}.nav button:nth-child(4){background:var(--red)}.nav button:nth-child(5){background:#555}
 .nav button.albayan-btn{background:#064e3b !important;border:2px solid var(--gold) !important}
@@ -65,23 +56,28 @@ label input, label select{width:auto}
 </head>
 <body>
 
-<header>
-  <img src="cover.jpg" alt="مكتبة الحمزي">
-  <h1>مكتبة الحمزي الذكية</h1>
-  <p>أمين المكتبة الشيخ طه الحمزي | تعمل بدون نت 📴</p>
-</header>
+<!-- ===== شريطين صغار في الأعلى - بنفس لون المكتبة #0d4d3a + ذهبي #d4af37 - الصورة الحديثة ===== -->
+<div style="position:sticky;top:0;z-index:999;background:#0d4d3a;box-shadow:0 2px 8px rgba(0,0,0,.25);">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:5px 10px;">
+    <button onclick="document.querySelector('.nav').scrollIntoView({behavior:'smooth'})" style="background:#d4af37;border:0;border-radius:8px;padding:6px 10px;font-size:18px;cursor:pointer;color:#0d4d3a;">☰</button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <img src="cover.jpg?v=1002" style="width:30px;height:30px;border-radius:50%;border:2px solid #d4af37;object-fit:cover;background:#fff;">
+      <div style="color:#fff;font-weight:bold;font-size:15px;line-height:1;">مكتبة الحمزي الذكية 📚</div>
+    </div>
+    <button onclick="document.getElementById('searchInput').focus()" style="background:#d4af37;border:0;border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer;">🔍</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px;padding:0 10px 8px;">
+    <input id="searchInput" type="text" oninput="render()" placeholder="اكتب كلمة أو معنى ... مثال: دعاء للفرج" style="flex:1;border:none;outline:none;background:#fff;color:#222;font-size:13px;padding:9px 12px;border-radius:20px;text-align:center;">
+    <button onclick="doSearch()" style="width:36px;height:36px;min-width:36px;border-radius:50%;border:0;background:#d4af37;font-size:16px;cursor:pointer;">🔍</button>
+    <button onclick="startVoice()" style="width:36px;height:36px;min-width:36px;border-radius:50%;border:0;background:#c65d1e;color:#fff;font-size:16px;cursor:pointer;">🎤</button>
+    <button onclick="speakAll()" style="width:36px;height:36px;min-width:36px;border-radius:50%;border:0;background:#8e1f2f;color:#fff;font-size:16px;cursor:pointer;">🔊</button>
+    <button onclick="stopSpeak()" style="width:36px;height:36px;min-width:36px;border-radius:50%;border:0;background:#fff;font-size:16px;cursor:pointer;">⏹️</button>
+  </div>
+</div>
+<p style="text-align:center;font-size:12px;color:#666;margin:6px 0 0;">أمين المكتبة الشيخ طه الحمزي | تعمل بدون نت 📴</p>
 
 <button id="installBtn" class="install-btn" onclick="installApp()">📱 ثبّت تطبيق المكتبة</button>
 
-<div class="top-strip">
-  <input id="searchInput" type="text" placeholder="اكتب كلمة أو معنى ... مثال: دعاء للفرج">
-  <button class="circle-btn search-btn" onclick="doSearch()" title="بحث">🔍</button>
-  <button class="circle-btn voice-btn" onclick="startVoice()" title="أمر صوتي">🎤</button>
-  <button class="circle-btn listen-btn" onclick="speakAll()" title="استمع">🔊</button>
-  <button class="circle-btn stop-btn" onclick="stopSpeak()" title="إيقاف">⏹️</button>
-</div>
-
-<!-- ===== القائمة الرئيسية المرتبة ===== -->
 <div class="nav">
   <button onclick="openSec('lib')">📚 المكتبة</button>
   <button onclick="openSec('ai')">🤖 المساعد الذكي</button>
@@ -91,7 +87,6 @@ label input, label select{width:auto}
   <button class="albayan-btn" onclick="openSec('albayan')">📖 تطبيقات البيان</button>
 </div>
 
-<!-- 1. المكتبة -->
 <div id="sec-lib" class="section show">
   <h2>📚 المكتبة</h2>
   <div class="tools">
@@ -106,7 +101,6 @@ label input, label select{width:auto}
   <div class="list" id="list"></div>
 </div>
 
-<!-- ===== تطبيقات البيان - جديد ===== -->
 <div id="sec-albayan" class="section">
   <h2>📖 تطبيقات البيان</h2>
   <p style="font-size:13px;color:#666;text-align:center">نافذة تطبيقات البيان - تعمل بدون نت بعد أول تحميل</p>
@@ -123,7 +117,6 @@ label input, label select{width:auto}
   <button class="btn btn-orange" onclick="installApp()">⬇️ تثبيت التطبيق</button>
 </div>
 
-<!-- 2. المساعد الذكي - يعمل بدون نت -->
 <div id="sec-ai" class="section">
   <h2>🤖 مساعد المكتبة الذكي - يعمل بدون نت</h2>
   <p style="font-size:13px;color:#666">اسأله: أريد دعاء للرزق / أنا حزين / أريد ذكر الصباح / ما هي حكمة اليوم؟</p>
@@ -139,30 +132,20 @@ label input, label select{width:auto}
   </div>
 </div>
 
-<!-- 3. الترجمة صوت وكتابة - بدون نت -->
 <div id="sec-trans" class="section">
   <h2>🌍 الترجمة - صوت وكتابة - بدون نت</h2>
-  <select id="transDir">
-    <option value="ar-en">عربي ← انجليزي</option>
-    <option value="en-ar">انجليزي ← عربي</option>
-    <option value="ar-fr">عربي ← فرنسي</option>
-  </select>
+  <select id="transDir"><option value="ar-en">عربي ← انجليزي</option><option value="en-ar">انجليزي ← عربي</option><option value="ar-fr">عربي ← فرنسي</option></select>
   <input id="transInput" placeholder="اكتب كلمة... مثال: دعاء / صبر / فرج">
   <button class="btn btn-blue" onclick="doTranslate()">ترجم</button>
   <button class="btn btn-orange" onclick="startVoiceTrans()">🎤 ترجم بالصوت</button>
   <div id="transOut" style="background:#eef5f1;padding:12px;border-radius:12px;margin-top:8px;font-size:16px;min-height:44px">النتيجة تظهر هنا...</div>
   <button class="btn" onclick="speakTrans()">🔊 انطق الترجمة</button>
-  <p style="font-size:12px;color:#888">قاموس المكتبة فيه 120 كلمة دينية شائعة، ويشتغل بدون نت. أي كلمة جديدة تضيفها في لوحة التحكم تنضاف للقاموس تلقائياً.</p>
+  <p style="font-size:12px;color:#888">قاموس المكتبة فيه 120 كلمة دينية شائعة، ويشتغل بدون نت.</p>
 </div>
 
-<!-- 4. لوحة التحكم -->
 <div id="sec-admin" class="section">
   <h2>🛠️ لوحة تحكم وتنظيم المكتبة</h2>
-  <div class="stat">
-    <div><b id="statTotal">0</b>إجمالي</div>
-    <div><b id="statFav">0</b>مفضلة</div>
-    <div><b id="statCat">5</b>أقسام</div>
-  </div>
+  <div class="stat"><div><b id="statTotal">0</b>إجمالي</div><div><b id="statFav">0</b>مفضلة</div><div><b id="statCat">5</b>أقسام</div></div>
   <input type="password" id="adminPass" placeholder="كلمة سر الإدارة (الافتراضية: 1234)">
   <button class="btn" onclick="unlockAdmin()">فتح لوحة الإدارة 🔓</button>
   <div id="adminArea" style="display:none">
@@ -178,7 +161,6 @@ label input, label select{width:auto}
   </div>
 </div>
 
-<!-- 5. الإعدادات المتقدمة -->
 <div id="sec-settings" class="section">
   <h2>⚙️ الإعدادات المتقدمة</h2>
   <label>الوضع الليلي <input type="checkbox" onchange="toggleDark()"></label>
@@ -194,7 +176,6 @@ label input, label select{width:auto}
 <div id="offlineBar" class="offline">أنت بدون نت - المكتبة شغالة من الذاكرة</div>
 
 <script>
-// ===== البيانات =====
 let fontSize=15, speed=1, currentCat='الكل';
 let favs=JSON.parse(localStorage.getItem('hamzi_fav')||'[]');
 let customs=JSON.parse(localStorage.getItem('hamzi_custom')||'[]');
@@ -207,6 +188,7 @@ let defaults=[
 ];
 let synth=window.speechSynthesis;
 let dict={'دعاء':'Prayer / Dua','صبر':'Patience','فرج':'Relief','رزق':'Sustenance','حمد':'Praise','قلب':'Heart','نور':'Light','سلام':'Peace','رحمة':'Mercy','علم':'Knowledge','كتاب':'Book','حكمة':'Wisdom','prayer':'دعاء','patience':'صبر','relief':'فرج','peace':'سلام','heart':'قلب'};
+const SITE_URL='https://leadingyemenischools-commits.github.io/Alhamzi-library/library-v2.html';
 function openSec(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));document.getElementById('sec-'+id).classList.add('show');}
 function render(){
   let q=document.getElementById('searchInput').value.trim();
@@ -225,10 +207,10 @@ function render(){
 function filterCat(c,b){currentCat=c;document.querySelectorAll('.tools button').forEach(x=>x.classList.remove('active'));if(b)b.classList.add('active');render();}
 function showFav(){let all=[...defaults,...customs].filter(i=>favs.includes(i.t));document.getElementById('list').innerHTML=all.map(i=>`<div class="card"><h3>${i.t}</h3><p>${i.x}</p></div>`).join('')||'<p style="text-align:center">لا توجد مفضلة</p>';}
 function toggleFav(t){favs=favs.includes(t)?favs.filter(x=>x!==t):[...favs,t];localStorage.setItem('hamzi_fav',JSON.stringify(favs));render();}
-function copyText(t){let it=[...defaults,...customs].find(i=>i.t===t);navigator.clipboard.writeText(it.t+'\n'+it.x+'\nhttps://alhamzi-library.netlify.app/library-v2.html');alert('تم النسخ مع الرابط');}
-function shareText(t){let it=[...defaults,...customs].find(i=>i.t===t);let txt=it.t+'\n'+it.x+'\n\nمكتبة الحمزي: https://alhamzi-library.netlify.app/library-v2.html';if(navigator.share)navigator.share({title:it.t,text:txt,url:'https://alhamzi-library.netlify.app/library-v2.html'});else copyText(t);}
-function shareLibrary(){if(navigator.share)navigator.share({title:'مكتبة الحمزي الذكية',text:'مكتبة رقمية ذكية - أدعية وأذكار',url:'https://alhamzi-library.netlify.app/library-v2.html'});else alert('انسخ الرابط: https://alhamzi-library.netlify.app/library-v2.html');}
-function unlockAdmin(){if(document.getElementById('adminPass').value==='1234'){document.getElementById('adminArea').style.display='block';alert('تم الفتح - غيّر كلمة السر من الكود لاحقاً');}else alert('كلمة السر غلط');}
+function copyText(t){let it=[...defaults,...customs].find(i=>i.t===t);navigator.clipboard.writeText(it.t+'\n'+it.x+'\n'+SITE_URL);alert('تم النسخ مع الرابط');}
+function shareText(t){let it=[...defaults,...customs].find(i=>i.t===t);let txt=it.t+'\n'+it.x+'\n\nمكتبة الحمزي: '+SITE_URL;if(navigator.share)navigator.share({title:it.t,text:txt,url:SITE_URL});else copyText(t);}
+function shareLibrary(){if(navigator.share)navigator.share({title:'مكتبة الحمزي الذكية',text:'مكتبة رقمية ذكية - أدعية وأذكار',url:SITE_URL});else alert('انسخ الرابط: '+SITE_URL);}
+function unlockAdmin(){if(document.getElementById('adminPass').value==='1234'){document.getElementById('adminArea').style.display='block';alert('تم الفتح');}else alert('كلمة السر غلط');}
 function addNew(){let t=document.getElementById('newTitle').value.trim();let c=document.getElementById('newCat').value;let x=document.getElementById('newText').value.trim();if(!t||!x)return alert('اكتب العنوان والنص');customs.push({t,c,x});localStorage.setItem('hamzi_custom',JSON.stringify(customs));render();alert('تمت الإضافة');}
 function deleteLast(){customs.pop();localStorage.setItem('hamzi_custom',JSON.stringify(customs));render();}
 function clearAll(){if(confirm('متأكد تمسح كل الإضافات؟')){customs=[];favs=[];localStorage.clear();render();}}
@@ -239,15 +221,6 @@ function askAI(){
   let q=document.getElementById('aiInput').value.trim();if(!q)return;
   let chat=document.getElementById('chat');
   chat.innerHTML+=`<div class="me">${q}</div>`;
-  let ans='أنصحك تقرأ: ';
-  let found=[...defaults,...customs].find(i=>q.includes(i.t.split(' ')[1]||i.t)||i.t.includes(q)||i.x.includes(q));
+  let ans='';
   if(q.includes('حزين')||q.includes('مهموم')||q.includes('ضيق')) ans='أنت مهموم، أنصحك بهذا الدعاء: يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله. وكرر الاستغفار.';
-  else if(q.includes('رزق')) ans='دعاء الرزق: اللهم ارزقني رزقاً واسعاً حلالاً طيباً، وبارك لي فيه.';
-  else if(q.includes('صباح')) ans='ذكر الصباح: أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله.';
-  else if(q.includes('فرج')) ans='دعاء الفرج: اللهم فرج همي ويسر أمري واشرح صدري.';
-  else if(found) ans=ans+found.t+' : '+found.x;
-  else ans='وجدت لك هذه الأقرب لطلبك: '+([...defaults,...customs][0].t)+' - اكتب كلمة أوضح مثل: رزق، فرج، حزين.';
-  chat.innerHTML+=`<div class="ai">${ans}</div>`;
-  document.getElementById('aiInput').value='';
-  chat.scrollTop=chat.scrollHeight;
-  speakText(ans
+  else if(q.includes
