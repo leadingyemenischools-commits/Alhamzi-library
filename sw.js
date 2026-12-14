@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v56';
+const CACHE = 'alhamzi-library-v58';
 const ASSETS = [
   './',
   './index.html',
@@ -15,8 +15,8 @@ const ASSETS = [
   './logo-transparent.png',
   './editor-logo.png',
   './lib-logo.png',
+  './editor.png',
   './cover.jpg',
-  './IMG-20261209-WA0055%282%29.jpg',
   './IMG-20261206-WA0079%281%29.jpg',
   './operetta.mp3',
   './operetta2.mp3',
@@ -116,6 +116,7 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/logo-transparent.png') ||
     url.pathname.endsWith('/editor-logo.png') ||
     url.pathname.endsWith('/lib-logo.png') ||
+    url.pathname.endsWith('/editor.png') ||
     url.pathname.endsWith('/cover.jpg') ||
     url.pathname.endsWith('/');
 
