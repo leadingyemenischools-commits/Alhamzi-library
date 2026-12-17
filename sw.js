@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v67';
+const CACHE = 'alhamzi-library-v68';
 const ASSETS = [
   './',
   './index.html',
@@ -53,7 +53,6 @@ self.addEventListener('message', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // === لا تمرر أي طلب لـ GitHub API عبر الكاش أبدًا ===
   if (event.request.url.indexOf('api.github.com') !== -1) {
     event.respondWith(fetch(event.request));
     return;
@@ -68,8 +67,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // === صوت المشائخ اليمنيين + صوت القرآن لا يتخزن في الكاش، يشتغل مباشرة من النت ===
-  // عشان ما يعلق الصوت ولا يتقطع
   if (
     url.hostname.includes('everyayah.com') ||
     url.hostname.includes('cdn.islamic.network') ||
@@ -79,8 +76,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // === posts.json و settings.json و sections.json و windows.json لا تُخزّن أبدًا ===
-  // عشان أي تعديل في تطبيقات البيان يطلع فوراً بدون ما تحتاج تحذف الكاش
   if (
     url.pathname.endsWith('/posts.json') ||
     url.pathname.endsWith('/settings.json') ||
