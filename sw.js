@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v66';
+const CACHE = 'alhamzi-library-v67';
 const ASSETS = [
   './',
   './index.html',
