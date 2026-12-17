@@ -65,14 +65,5 @@
         }
       ]
     }
-  ],
-  "screenshots": [
-    {
-      "src": "cover.jpg",
-      "sizes": "1200x630",
-      "type": "image/jpeg",
-      "form_factor": "wide",
-      "label": "مكتبة الحمزي الإلكترونية - صورة الغلاف"
-    }
   ]
 }
