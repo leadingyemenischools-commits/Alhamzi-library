@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v68';
+const CACHE = 'alhamzi-library-v69';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,12 @@ const ASSETS = [
   './library-advanced.js',
   './library-media.js',
   './library-rest.js',
+  './library-pwa.js',
+  './library-ai.js',
+  './library-stats.js',
+  './library-audio.js',
+  './library-share.js',
+  './library-admin.js',
   './manifest.json',
   './logo-transparent.png',
   './editor-logo.png',
@@ -24,7 +30,6 @@ const ASSETS = [
   './nasheed4.mp3',
   './nasheed5.mp3',
   './nasheed6.mp3',
-  // ===== تطبيقات البيان =====
   './windows.json',
   './app-bayan-1.html',
   './app-bayan-2.html'
@@ -57,16 +62,12 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(event.request));
     return;
   }
-
   if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
-
   if (event.request.headers.has('range')) {
     event.respondWith(fetch(event.request));
     return;
   }
-
   if (
     url.hostname.includes('everyayah.com') ||
     url.hostname.includes('cdn.islamic.network') ||
@@ -75,7 +76,6 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(event.request).catch(() => Response.error()));
     return;
   }
-
   if (
     url.pathname.endsWith('/posts.json') ||
     url.pathname.endsWith('/settings.json') ||
@@ -91,11 +91,9 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-
   const isFontRequest =
     url.hostname === 'fonts.googleapis.com' ||
     url.hostname === 'fonts.gstatic.com';
-
   if (isFontRequest) {
     event.respondWith(
       caches.match(event.request).then(cached => {
@@ -111,7 +109,6 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-
   const freshFirst =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/index.html') ||
@@ -124,6 +121,12 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/library-advanced.js') ||
     url.pathname.endsWith('/library-media.js') ||
     url.pathname.endsWith('/library-rest.js') ||
+    url.pathname.endsWith('/library-pwa.js') ||
+    url.pathname.endsWith('/library-ai.js') ||
+    url.pathname.endsWith('/library-stats.js') ||
+    url.pathname.endsWith('/library-audio.js') ||
+    url.pathname.endsWith('/library-share.js') ||
+    url.pathname.endsWith('/library-admin.js') ||
     url.pathname.endsWith('/manifest.json') ||
     url.pathname.endsWith('/logo-transparent.png') ||
     url.pathname.endsWith('/editor-logo.png') ||
@@ -133,7 +136,6 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/app-bayan-1.html') ||
     url.pathname.endsWith('/app-bayan-2.html') ||
     url.pathname.endsWith('/');
-
   if (freshFirst) {
     event.respondWith(
       fetch(event.request)
@@ -155,7 +157,6 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-
   event.respondWith(
     caches.match(event.request).then(cached => {
       const network = fetch(event.request).then(response => {
