@@ -29,7 +29,6 @@
   };
 })();
 
-/* === إصلاح المالك والفرع === */
 window.GH_OWNER = 'leadingyemenischools-commits';
 window.GH_REPO = 'Alhamzi-library';
 
@@ -290,48 +289,4 @@ function aiSearch(q){
     var score = 0;
     if(hay.indexOf(query) > -1) score += 100;
     words.forEach(function(w){ if(w.length > 1 && hay.indexOf(w) > -1) score += 20; });
-    Object.keys(synonyms).forEach(function(key){
-      if(query.indexOf(key) > -1){ synonyms[key].forEach(function(syn){ if(hay.indexOf(syn) > -1) score += 15; }); }
-    });
-    if(score > 0){ c.style.display=''; c.style.outline='2px solid #059669'; c.style.borderRadius='12px'; found++; }
-    else { c.style.display='none'; c.style.outline=''; }
-  });
-  if(info) info.textContent = found ? ('تم العثور على ' + found + ' نتيجة لـ "' + q + '"') : 'لم أجد نتيجة، جرّب كلمة أخرى مثل: فرج، حكمة، دعاء';
-}
-function aiReadCurrent(){
-  var visible = cards().filter(function(c){ return c.style.display !== 'none' && c.offsetParent !== null; });
-  if(!visible.length){ alert('لا يوجد منشور ظاهر للقراءة'); return; }
-  speak(textOf(visible[0]).slice(0, 4000));
-}
-function aiStopReading(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
-function aiVoiceCommand(raw){
-  var cmd = foldAr(raw);
-  if(cmd.indexOf('اوقف') > -1 || cmd.indexOf('توقف') > -1 || cmd.indexOf('اسكت') > -1){ aiStopReading(); return; }
-  if(cmd.indexOf('اقرا') > -1 || cmd.indexOf('استمع') > -1){ aiReadCurrent(); return; }
-  if(cmd.indexOf('اعرض الكل') > -1 || cmd.indexOf('عرض الكل') > -1){
-    var input = document.getElementById('aiSearchInput'); if(input) input.value = ''; aiSearch(''); return;
-  }
-  if(cmd.indexOf('بحث') > -1 || cmd.indexOf('ابحث') > -1){
-    var q = raw.replace(/.*عن\s*/,'').trim();
-    var input2 = document.getElementById('aiSearchInput'); if(input2) input2.value = q; aiSearch(q); return;
-  }
-  var match = cards().filter(function(c){ return foldAr(textOf(c)).indexOf(foldAr(raw)) > -1; })[0];
-  if(match){ match.style.display=''; match.scrollIntoView({behavior:'smooth', block:'center'}); }
-}
-function aiStartVoice(){
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ alert('الأوامر الصوتية غير مدعومة في هذا المتصفح، جرّب كروم'); return; }
-  var rec = new SR(); rec.lang = 'ar-SA'; rec.interimResults = false; rec.maxAlternatives = 1;
-  rec.onresult = function(e){ aiVoiceCommand(e.results[0][0].transcript); };
-  rec.onerror = function(){ alert('تعذر سماعك، حاول مرة أخرى'); };
-  try{ rec.start(); var info=document.getElementById('aiSearchInfo'); if(info) info.textContent='أتكلم... قل أمرك الآن 🎤'; }catch(e){ alert('الميكروفون مشغول الآن'); }
-}
-function buildAISearch(){
-  if(document.getElementById('aiSearchWrap')) return;
-  var style=document.createElement('style');
-  style.textContent='#aiSearchWrap{margin:12px;padding:12px;background:#fff;border:2px solid #065f46;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)} #aiSearchWrap input{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box} #aiSearchWrap .aiRow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap} #aiSearchWrap .aiRow button{flex:1;padding:10px;border:0;border-radius:10px;font-weight:bold;cursor:pointer} #aiSearchInfo{font-size:13px;color:#065f46;margin-top:6px}';
-  document.head.appendChild(style);
-  var wrap=document.createElement('div'); wrap.id='aiSearchWrap';
-  wrap.innerHTML='<input id="aiSearchInput" placeholder="🔍 بحث ذكي: اكتب ضيق، فرج، حكمة، قصة، نشيد...">'
-  +'<div class="aiRow"><button id="aiSearchBtn" style="background:#065f46;color:#fff">بحث</button><button id="aiReadBtn" style="background:#0ea5e9;color:#fff">🔊 استمع</button><button id="aiVoiceBtn" style="background:#f59e0b;color:#fff">🎤 أمر صوتي</button></div>'
-  +'<div class="aiRow"><button id="theme-btn" style="background:#f1f5f9;border:1px solid #ddd">🌙 ليلي</button><button id="font-minus" style="background:#f1f5f9;border:1px solid #ddd">A-</button><span style="align-self:center">الخط: <b id="font-size-lbl">'+ADV.bodyFontSize+'</b></span><button id="font-plus" style="background:#f1f5f9;border:1px solid #ddd">A+</button><button id="show-f
+    Object.keys(synonyms).forEach(function(key
