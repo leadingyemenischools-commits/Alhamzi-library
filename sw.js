@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v69';
+const CACHE = 'alhamzi-library-v70';
 const ASSETS = [
   './',
   './index.html',
@@ -109,33 +109,35 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
+  // تجاهل ?v= اللي يجي من المحمل، عشان يتعرف على الملف الصح
+  const path = url.pathname;
   const freshFirst =
     event.request.mode === 'navigate' ||
-    url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/library-v2.html') ||
-    url.pathname.endsWith('/library-v3.html') ||
-    url.pathname.endsWith('/library.js') ||
-    url.pathname.endsWith('/editor-settings.js') ||
-    url.pathname.endsWith('/library-fix.js') ||
-    url.pathname.endsWith('/library-pro.js') ||
-    url.pathname.endsWith('/library-advanced.js') ||
-    url.pathname.endsWith('/library-media.js') ||
-    url.pathname.endsWith('/library-rest.js') ||
-    url.pathname.endsWith('/library-pwa.js') ||
-    url.pathname.endsWith('/library-ai.js') ||
-    url.pathname.endsWith('/library-stats.js') ||
-    url.pathname.endsWith('/library-audio.js') ||
-    url.pathname.endsWith('/library-share.js') ||
-    url.pathname.endsWith('/library-admin.js') ||
-    url.pathname.endsWith('/manifest.json') ||
-    url.pathname.endsWith('/logo-transparent.png') ||
-    url.pathname.endsWith('/editor-logo.png') ||
-    url.pathname.endsWith('/lib-logo.png') ||
-    url.pathname.endsWith('/editor.png') ||
-    url.pathname.endsWith('/cover.jpg') ||
-    url.pathname.endsWith('/app-bayan-1.html') ||
-    url.pathname.endsWith('/app-bayan-2.html') ||
-    url.pathname.endsWith('/');
+    path.endsWith('/index.html') ||
+    path.endsWith('/library-v2.html') ||
+    path.endsWith('/library-v3.html') ||
+    path.endsWith('/library.js') ||
+    path.endsWith('/editor-settings.js') ||
+    path.endsWith('/library-fix.js') ||
+    path.endsWith('/library-pro.js') ||
+    path.endsWith('/library-advanced.js') ||
+    path.endsWith('/library-media.js') ||
+    path.endsWith('/library-rest.js') ||
+    path.endsWith('/library-pwa.js') ||
+    path.endsWith('/library-ai.js') ||
+    path.endsWith('/library-stats.js') ||
+    path.endsWith('/library-audio.js') ||
+    path.endsWith('/library-share.js') ||
+    path.endsWith('/library-admin.js') ||
+    path.endsWith('/manifest.json') ||
+    path.endsWith('/logo-transparent.png') ||
+    path.endsWith('/editor-logo.png') ||
+    path.endsWith('/lib-logo.png') ||
+    path.endsWith('/editor.png') ||
+    path.endsWith('/cover.jpg') ||
+    path.endsWith('/app-bayan-1.html') ||
+    path.endsWith('/app-bayan-2.html') ||
+    path.endsWith('/');
   if (freshFirst) {
     event.respondWith(
       fetch(event.request)
@@ -147,7 +149,7 @@ self.addEventListener('fetch', event => {
           return response;
         })
         .catch(async () => {
-          const cached = await caches.match(event.request);
+          const cached = await caches.match(event.request, { ignoreSearch: true });
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
@@ -158,7 +160,7 @@ self.addEventListener('fetch', event => {
     return;
   }
   event.respondWith(
-    caches.match(event.request).then(cached => {
+    caches.match(event.request, { ignoreSearch: true }).then(cached => {
       const network = fetch(event.request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
