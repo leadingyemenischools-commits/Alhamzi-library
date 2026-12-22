@@ -236,8 +236,6 @@ function observeChanges(){
  var obs=new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(function(){enhanceCards();applyFonts();lazyImages();},300);});
  obs.observe(document.body,{childList:true,subtree:true});
 }
-
-/* ============ المرحلة 1: بحث ذكي + مفضلة + ليلي + خط + تقدم ============ */
 function foldAr(s){
   return String(s||'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ًٌٍَُِّْـ]/g,'').replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
 }
@@ -261,12 +259,8 @@ function applyThemeAndFont(){
 function toggleTheme(){
   ADV.theme = ADV.theme==='dark' ? 'light' : 'dark';
   save(); applyThemeAndFont();
-  // إعادة تلوين البطاقات في الوضع الليلي بدون إعادة تحميل
-  if(ADV.theme==='dark'){
-    cards().forEach(function(c){ c.style.backgroundColor='#1e293b'; c.style.color='#e2e8f0'; });
-  } else {
-    cards().forEach(function(c){ c.style.backgroundColor=''; c.style.color=''; });
-  }
+  if(ADV.theme==='dark'){ cards().forEach(function(c){ c.style.backgroundColor='#1e293b'; c.style.color='#e2e8f0'; }); }
+  else { cards().forEach(function(c){ c.style.backgroundColor=''; c.style.color=''; }); }
 }
 function changeBodyFont(d){
   ADV.bodyFontSize = Math.max(14, Math.min(26, ADV.bodyFontSize + d));
@@ -276,11 +270,7 @@ function aiSearch(q){
   var query = foldAr(q);
   var all = cards();
   var info = document.getElementById('aiSearchInfo');
-  if(!query){
-    all.forEach(function(c){ c.style.display=''; c.style.outline=''; });
-    if(info) info.textContent = 'يتم عرض كل المنشورات';
-    return;
-  }
+  if(!query){ all.forEach(function(c){ c.style.display=''; c.style.outline=''; }); if(info) info.textContent='يتم عرض كل المنشورات'; return; }
   var synonyms = {
     'دعاء':['دعاء','مناجاه','ابتهال','تضرع'],
     'نشيد':['نشيد','انشوده','اغنيه','استراحه'],
@@ -301,9 +291,7 @@ function aiSearch(q){
     if(hay.indexOf(query) > -1) score += 100;
     words.forEach(function(w){ if(w.length > 1 && hay.indexOf(w) > -1) score += 20; });
     Object.keys(synonyms).forEach(function(key){
-      if(query.indexOf(key) > -1){
-        synonyms[key].forEach(function(syn){ if(hay.indexOf(syn) > -1) score += 15; });
-      }
+      if(query.indexOf(key) > -1){ synonyms[key].forEach(function(syn){ if(hay.indexOf(syn) > -1) score += 15; }); }
     });
     if(score > 0){ c.style.display=''; c.style.outline='2px solid #059669'; c.style.borderRadius='12px'; found++; }
     else { c.style.display='none'; c.style.outline=''; }
@@ -346,47 +334,4 @@ function buildAISearch(){
   var wrap=document.createElement('div'); wrap.id='aiSearchWrap';
   wrap.innerHTML='<input id="aiSearchInput" placeholder="🔍 بحث ذكي: اكتب ضيق، فرج، حكمة، قصة، نشيد...">'
   +'<div class="aiRow"><button id="aiSearchBtn" style="background:#065f46;color:#fff">بحث</button><button id="aiReadBtn" style="background:#0ea5e9;color:#fff">🔊 استمع</button><button id="aiVoiceBtn" style="background:#f59e0b;color:#fff">🎤 أمر صوتي</button></div>'
-  +'<div class="aiRow"><button id="theme-btn" style="background:#f1f5f9;border:1px solid #ddd">🌙 ليلي</button><button id="font-minus" style="background:#f1f5f9;border:1px solid #ddd">A-</button><span style="align-self:center">الخط: <b id="font-size-lbl">'+ADV.bodyFontSize+'</b></span><button id="font-plus" style="background:#f1f5f9;border:1px solid #ddd">A+</button><button id="show-fav" style="background:#fef2f2;border:1px solid #fecaca">❤️ مفضلتي (<span id="fav-count">0</span>)</button></div>'
-  +'<div id="aiSearchInfo">يتم عرض كل المنشورات</div>';
-  var anchor=document.querySelector('main, .container, #content, body');
-  if(anchor && anchor.firstChild) anchor.insertBefore(wrap, anchor.firstChild);
-  else document.body.prepend(wrap);
-  document.getElementById('aiSearchBtn').onclick=function(){ aiSearch(document.getElementById('aiSearchInput').value); };
-  document.getElementById('aiSearchInput').addEventListener('input', function(){ aiSearch(this.value); });
-  document.getElementById('aiSearchInput').addEventListener('keydown', function(e){ if(e.key==='Enter') aiSearch(this.value); });
-  document.getElementById('aiReadBtn').onclick=aiReadCurrent;
-  document.getElementById('aiVoiceBtn').onclick=aiStartVoice;
-  document.getElementById('theme-btn').onclick=toggleTheme;
-  document.getElementById('font-plus').onclick=function(){ changeBodyFont(1); };
-  document.getElementById('font-minus').onclick=function(){ changeBodyFont(-1); };
-  document.getElementById('show-fav').onclick=function(){
-    if(!ADV.favs.length){ alert('مفضلتك فارغة، اضغط 🤍 حفظ على أي منشور'); return; }
-    var list=cards().filter(function(c){ return ADV.favs.indexOf(keyOf(c))>-1; });
-    if(!list.length){ alert('مفضلتك: '+ADV.favs.length+' منشور'); return; }
-    list.forEach(function(c){ c.style.display=''; });
-    cards().forEach(function(c){ if(ADV.favs.indexOf(keyOf(c))===-1) c.style.display='none'; });
-    list[0].scrollIntoView({behavior:'smooth',block:'center'});
-    document.getElementById('aiSearchInfo').textContent='عرض المفضلة فقط - '+list.length+' منشور. للرجوع اضغط بحث فارغ.';
-  };
-}
-function addProgress(){
-  if(document.getElementById('read-progress')) return;
-  var bar=document.createElement('div'); bar.id='read-progress';
-  bar.style.cssText='position:fixed;top:0;right:0;height:4px;background:#059669;width:0;z-index:10000;transition:width .2s';
-  document.body.appendChild(bar);
-  window.addEventListener('scroll', function(){
-    var h=document.documentElement;
-    var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
-    bar.style.width=p+'%';
-  });
-}
-
-document.addEventListener('DOMContentLoaded',function(){
- loadFonts();seo();lazyImages();applyReadingMode();buildUI();watchLogin();installPrompt();loadRemoteFonts();
- applyFonts(); buildAISearch(); addProgress(); updateFavCount(); applyThemeAndFont();
- setTimeout(function(){enhanceCards();applyFonts();lazyImages();},500);
- setTimeout(function(){enhanceCards();applyFonts();},1500);
- setTimeout(function(){enhanceCards();applyFonts();},3000);
- observeChanges();
-});
-})();
+  +'<div class="aiRow"><button id="theme-btn" style="background:#f1f5f9;border:1px solid #ddd">🌙 ليلي</button><button id="font-minus" style="background:#f1f5f9;border:1px solid #ddd">A-</button><span style="align-self:center">الخط: <b id="font-size-lbl">'+ADV.bodyFontSize+'</b></span><button id="font-plus" style="background:#f1f5f9;border:1px solid #ddd">A+</button><button id="show-f
