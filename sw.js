@@ -1,7 +1,8 @@
-const CACHE = 'alhamzi-library-v70';
+const CACHE = 'alhamzi-library-v71';
 const ASSETS = [
   './',
   './index.html',
+  './library6.html',
   './library-v2.html',
   './library-v3.html',
   './library.js',
@@ -109,11 +110,11 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-  // تجاهل ?v= اللي يجي من المحمل، عشان يتعرف على الملف الصح
   const path = url.pathname;
   const freshFirst =
     event.request.mode === 'navigate' ||
     path.endsWith('/index.html') ||
+    path.endsWith('/library6.html') ||
     path.endsWith('/library-v2.html') ||
     path.endsWith('/library-v3.html') ||
     path.endsWith('/library.js') ||
@@ -152,7 +153,7 @@ self.addEventListener('fetch', event => {
           const cached = await caches.match(event.request, { ignoreSearch: true });
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
+            return caches.match('./library6.html');
           }
           return Response.error();
         })
