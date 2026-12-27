@@ -14,11 +14,23 @@ body{margin:0;font-family:sans-serif;background:#064e3b}
 #installBar{display:none;text-align:center;background:#065f46;padding:10px;border-bottom:2px solid #d97706}
 #installBar button{background:#d97706;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:16px;cursor:pointer}
 #lib{width:100%;height:calc(100vh - 60px);border:0;display:block}
+#lt-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:99999;display:flex;gap:8px;padding:10px 12px;border-radius:999px;background:rgba(6,78,59,.95);border:2px solid #d97706;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#lt-bar button{width:46px;height:46px;border:none;border-radius:50%;font-size:20px;background:#fff;cursor:pointer}
+#lt-bar button:active{background:#fbbf24;transform:scale(.9)}
 </style>
 </head>
 <body>
 <div id="installBar"><button onclick="installApp()">📲 تثبيت تطبيق المكتبة</button></div>
 <iframe id="lib" src="index.html"></iframe>
+<div id="lt-bar">
+<button title="القارئ الصوتي" onclick="ltRead()">🔊</button>
+<button title="المساعد الذكي" onclick="ltAI()">🤖</button>
+<button title="المفضلة" onclick="ltFav()">⭐</button>
+<button title="التحميل" onclick="ltDown()">⬇️</button>
+<button title="الطباعة" onclick="ltPrint()">🖨️</button>
+<button title="المشاركة" onclick="ltShare()">📤</button>
+<button title="نسخ" onclick="ltCopy()">📋</button>
+</div>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var deferredPrompt=null;
@@ -81,6 +93,30 @@ function inject(){
  }catch(e){}
 }
 document.getElementById('lib').addEventListener('load',function(){inject();setInterval(inject,1000);});
+/* شريط الأدوات لكل النوافذ */
+var ltCur=null;
+function ltHook(){
+ try{
+  var d=doc();if(!d||d._lt)return;d._lt=1;
+  d.addEventListener('click',function(e){
+   var p=e.target.closest('article,.post,.card,.clipCard,section,div');
+   if(p&&p.innerText&&p.innerText.trim().length>40){
+    ltCur=p;
+    d.querySelectorAll('.lt-sel').forEach(function(x){x.style.outline='';x.classList.remove('lt-sel');});
+    p.classList.add('lt-sel');p.style.outline='3px solid #fbbf24';
+   }
+  });
+ }catch(e){}
+}
+setInterval(ltHook,1000);
+function ltTxt(){try{return (ltCur?ltCur.innerText:doc().body.innerText).trim();}catch(e){return document.title;}}
+function ltRead(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(ltTxt());u.lang='ar-SA';speechSynthesis.speak(u);}
+function ltAI(){alert('🤖 ملخص ذكي:\n\n'+ltTxt().split(/[.!؟\n]/).filter(function(x){return x.trim().length>20;}).slice(0,3).join('۔ '));}
+function ltFav(){var f=JSON.parse(localStorage.getItem('favPosts')||'[]');f.push(ltTxt());localStorage.setItem('favPosts',JSON.stringify(f));alert('⭐ انحفظ في المفضلة');}
+function ltDown(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ltTxt()],{type:'text/plain;charset=utf-8'}));a.download='منشور-المكتبة.txt';a.click();}
+function ltPrint(){document.getElementById('lib').contentWindow.print();}
+function ltShare(){if(navigator.share)navigator.share({title:document.title,text:ltTxt(),url:location.href});else window.open('https://wa.me/?text='+encodeURIComponent(ltTxt()));}
+function ltCopy(){navigator.clipboard.writeText(ltTxt()).then(function(){alert('📋 تم النسخ');});}
 </script>
 </body>
 </html>
