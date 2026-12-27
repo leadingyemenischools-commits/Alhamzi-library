@@ -1,8 +1,11 @@
-const CACHE = 'alhamzi-library-v71';
+const CACHE = 'alhamzi-library-v72';
 const ASSETS = [
   './',
   './index.html',
+  './library5.html',
   './library6.html',
+  './library7.html',
+  './gallery6.html',
   './library-v2.html',
   './library-v3.html',
   './library.js',
@@ -31,6 +34,9 @@ const ASSETS = [
   './nasheed4.mp3',
   './nasheed5.mp3',
   './nasheed6.mp3',
+  './posts.json',
+  './settings.json',
+  './sections.json',
   './windows.json',
   './app-bayan-1.html',
   './app-bayan-2.html'
@@ -66,7 +72,9 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (event.request.headers.has('range')) {
-    event.respondWith(fetch(event.request));
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(event.request, { ignoreSearch: true }))
+    );
     return;
   }
   if (
@@ -84,11 +92,19 @@ self.addEventListener('fetch', event => {
     url.pathname.endsWith('/windows.json')
   ) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-store' }).catch(async () => {
-        const cached = await caches.match(event.request);
-        if (cached) return cached;
-        return Response.error();
-      })
+      fetch(event.request, { cache: 'no-store' })
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(async () => {
+          const cached = await caches.match(event.request, { ignoreSearch: true });
+          if (cached) return cached;
+          return Response.error();
+        })
     );
     return;
   }
@@ -114,22 +130,13 @@ self.addEventListener('fetch', event => {
   const freshFirst =
     event.request.mode === 'navigate' ||
     path.endsWith('/index.html') ||
+    path.endsWith('/library5.html') ||
     path.endsWith('/library6.html') ||
+    path.endsWith('/library7.html') ||
+    path.endsWith('/gallery6.html') ||
     path.endsWith('/library-v2.html') ||
     path.endsWith('/library-v3.html') ||
-    path.endsWith('/library.js') ||
-    path.endsWith('/editor-settings.js') ||
-    path.endsWith('/library-fix.js') ||
-    path.endsWith('/library-pro.js') ||
-    path.endsWith('/library-advanced.js') ||
-    path.endsWith('/library-media.js') ||
-    path.endsWith('/library-rest.js') ||
-    path.endsWith('/library-pwa.js') ||
-    path.endsWith('/library-ai.js') ||
-    path.endsWith('/library-stats.js') ||
-    path.endsWith('/library-audio.js') ||
-    path.endsWith('/library-share.js') ||
-    path.endsWith('/library-admin.js') ||
+    path.endsWith('.js') ||
     path.endsWith('/manifest.json') ||
     path.endsWith('/logo-transparent.png') ||
     path.endsWith('/editor-logo.png') ||
@@ -153,7 +160,7 @@ self.addEventListener('fetch', event => {
           const cached = await caches.match(event.request, { ignoreSearch: true });
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
-            return caches.match('./library6.html');
+            return caches.match('./library7.html');
           }
           return Response.error();
         })
