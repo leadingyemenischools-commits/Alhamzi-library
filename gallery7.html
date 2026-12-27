@@ -80,10 +80,10 @@ const files=[
 "٢٠٢٦١٢٢٥_١٨٥٦٠٩.png"
 ];
 const total=files.length;
-const base='https://raw.githubusercontent.com/leadingyemenischools-commits/Alhamzi-library/main/';
+const base='https://cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/';
 const orig=i=>base+encodeURIComponent(files[i]);
-const thumb=i=>'https://wsrv.nl/?url='+encodeURIComponent(orig(i))+'&w=240&output=webp&q=55';
-const full=i=>'https://wsrv.nl/?url='+encodeURIComponent(orig(i))+'&w=800&output=webp&q=72';
+const thumb=i=>orig(i);
+const full=i=>orig(i);
 
 let current=0, timer=null, thumbsDone=false, loaded=0;
 const grid=document.getElementById('grid');
@@ -121,12 +121,11 @@ function loadOne(i,attempt){
     if(attempt<4){
       setTimeout(()=>loadOne(i,attempt+1),1000*(attempt+1));
     }else{
-      img.src=orig(i);
       img.classList.add('done');
       loadOne(i+1,0);
     }
   };
-  pre.src=thumb(i)+(attempt?'&r='+attempt:'');
+  pre.src=thumb(i)+(attempt?'?r='+attempt:'');
 }
 loadOne(0,0);
 
@@ -143,11 +142,7 @@ function buildThumbs(){
 
 function show(){
   const big=document.getElementById('big');
-  big.src=thumb(current); // تظهر المصغّرة فورًا
-  const pre=new Image();
-  pre.onload=()=>{ if(big.dataset.i==current) big.src=pre.src; };
-  big.dataset.i=current;
-  pre.src=full(current);
+  big.src=full(current);
   big.classList.remove('zoom');
   document.getElementById('count').textContent=(current+1)+' / '+total;
   document.getElementById('download').href=orig(current);
