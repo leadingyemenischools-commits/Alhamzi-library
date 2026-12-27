@@ -5,70 +5,123 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>المكتبة</title>
 <style>
-  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b3d2e}
-  #bar{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#0b3d2e,#14532d);color:#f5c542;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-bottom:2px solid #f5c542}
-  #bar button{background:#f5c542;color:#0b3d2e;border:0;border-radius:20px;padding:8px 16px;font-weight:bold;cursor:pointer}
-  iframe{width:100%;height:calc(100vh - 52px);border:0;display:block;background:#fff}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b3d2e}
+#top{position:sticky;top:0;z-index:20;background:#0b3d2e;padding:8px;display:flex;gap:8px;justify-content:center;border-bottom:2px solid #f5c542}
+#top button{background:#f5c542;color:#0b3d2e;border:0;border-radius:20px;padding:8px 14px;font-weight:bold;cursor:pointer}
+iframe{width:100%;height:calc(100vh - 50px);border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
 
-<div id="bar">
-  <button onclick="go('index.html')">📚 المنشورات</button>
-  <button onclick="go('library6.html')">🎧 الصوتيات</button>
-  <button onclick="go('gallery6.html')">🖼️ المعرض</button>
+<div id="top">
+<button onclick="go('index.html')">📚 المنشورات</button>
+<button onclick="go('library6.html')">🎧 الصوتيات</button>
+<button onclick="go('gallery6.html')">🖼️ المعرض</button>
 </div>
 
 <iframe id="frame" src="index.html"></iframe>
 
 <script>
-const frame = document.getElementById('frame');
-function go(page){ frame.src = page; }
+const frame=document.getElementById('frame');
+function go(p){speechSynthesis.cancel();frame.src=p}
 
-frame.addEventListener('load', () => {
-  try {
-    const doc = frame.contentDocument;
-    if (!doc || doc.getElementById('gold-style')) return;
+function addBars(doc){
+  if(!doc || !doc.body) return;
 
-    const style = doc.createElement('style');
-    style.id = 'gold-style';
-    style.textContent = `
-      .gold-bar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
-        margin:12px 0 4px;padding:8px;border-radius:12px;
-        background:linear-gradient(90deg,#0b3d2e,#166534);
-        border:1px solid #f5c542}
-      .gold-bar button{background:#f5c542;color:#0b3d2e;border:0;
-        border-radius:16px;padding:6px 12px;font-weight:bold;cursor:pointer;font-size:14px}
-    `;
-    doc.head.appendChild(style);
+  if(!doc.getElementById('gold-style')){
+    const s=doc.createElement('style');
+    s.id='gold-style';
+    s.textContent=`
+    .gold-bar{display:flex;gap:6px;overflow-x:auto;padding:8px;margin:10px 0;
+      background:linear-gradient(90deg,#0b3d2e,#166534);
+      border:1px solid #f5c542;border-radius:12px}
+    .gold-bar button{background:#f5c542;color:#0b3d2e;border:0;border-radius:16px;
+      padding:7px 12px;font-weight:bold;white-space:nowrap;cursor:pointer}`;
+    doc.head.appendChild(s);
+  }
 
-    const posts = doc.querySelectorAll('article, .post, .card, .item, .window, section');
-    const targets = posts.length ? posts : [doc.body];
+  // يدخل حتى النوافذ الداخلية
+  doc.querySelectorAll('iframe').forEach(f=>{
+    try{addBars(f.contentDocument)}catch(e){}
+  });
 
-    targets.forEach(post => {
-      if (post.querySelector(':scope > .gold-bar')) return;
-      const bar = doc.createElement('div');
-      bar.className = 'gold-bar';
-      bar.innerHTML = `
-        <button data-a="copy">📋 نسخ</button>
-        <button data-a="share">🔗 مشاركة</button>
-        <button data-a="fav">⭐ مفضلة</button>
-        <button data-a="read">🔊 قراءة</button>
-        <button data-a="print">🖨️ طباعة</button>`;
-      bar.addEventListener('click', e => {
-        const a = e.target.dataset.a;
-        if (!a) return;
-        const text = post.innerText.replace(/📋 نسخ|🔗 مشاركة|⭐ مفضلة|🔊 قراءة|🖨️ طباعة/g,'').trim();
-        if (a === 'copy') navigator.clipboard.writeText(text).then(()=>alert('تم النسخ ✅'));
-        if (a === 'share') navigator.share ? navigator.share({text}) : navigator.clipboard.writeText(text);
-        if (a === 'fav') { localStorage.setItem('fav-' + text.slice(0,40), text); alert('أُضيف للمفضلة ⭐'); }
-        if (a === 'read') { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='ar-SA'; speechSynthesis.speak(u); }
-        if (a === 'print') frame.contentWindow.print();
-      });
-      post.appendChild(bar);
+  let items=[...doc.querySelectorAll('article,.post,.card,.item,section,li,div')];
+  items=items.filter(el=>{
+    const t=(el.innerText||'').trim();
+    const hasMedia=el.querySelector('audio,video,img');
+    return el.offsetParent!==null && !el.classList.contains('gold-bar') &&
+      !el.querySelector(':scope > .gold-bar') &&
+      ((t.length>70) || (hasMedia && t.length>10));
+  });
+
+  // يختار المنشور نفسه، مو الصفحة كلها
+  items=items.filter(el=>{
+    const t=(el.innerText||'').trim().length;
+    return ![...el.children].some(c=>{
+      const ct=(c.innerText||'').trim().length;
+      return ct>70 && ct>=t*0.8;
     });
-  } catch(e) { console.log(e); }
-});
+  });
+
+  items.forEach(post=>{
+    if(post.querySelector(':scope > .gold-bar')) return;
+    const bar=doc.createElement('div');
+    bar.className='gold-bar';
+    bar.innerHTML=`
+      <button data-a="read">🔊 القارئ الصوتي</button>
+      <button data-a="fav">⭐ المفضلة</button>
+      <button data-a="translate">🌐 الترجمة</button>
+      <button data-a="assistant">🤖 مساعد المكتبة الذكي</button>
+      <button data-a="copy">📋 النسخ</button>
+      <button data-a="paste">📌 اللصق</button>
+      <button data-a="share">🔗 المشاركة</button>
+      <button data-a="print">🖨️ الطباعة</button>`;
+
+    bar.onclick=async e=>{
+      const a=e.target.dataset.a; if(!a)return;
+      const clone=post.cloneNode(true);
+      clone.querySelectorAll('.gold-bar').forEach(x=>x.remove());
+      const text=clone.innerText.trim();
+
+      if(a==='read'){
+        if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+        const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.9;
+        speechSynthesis.speak(u);
+      }
+      if(a==='fav'){
+        let f=JSON.parse(localStorage.getItem('library-favs')||'[]');
+        f.push(text);localStorage.setItem('library-favs',JSON.stringify(f));
+        alert('أُضيف للمفضلة ⭐');
+      }
+      if(a==='translate')
+        window.open('https://translate.google.com/?sl=auto&tl=en&text='+encodeURIComponent(text.slice(0,1000)),'_blank');
+      if(a==='assistant'){
+        const q=prompt('🤖 اسأل عن أي كلمة في هذا المنشور:');
+        if(q) alert(text.split('\n').filter(x=>x.includes(q)).join('\n')||'ما لقيتها في هذا المنشور');
+      }
+      if(a==='copy'){await navigator.clipboard.writeText(text);alert('تم النسخ 📋')}
+      if(a==='paste'){
+        try{alert('الملصوق:\n'+await navigator.clipboard.readText())}
+        catch(e){alert('المتصفح منع اللصق')}
+      }
+      if(a==='share'){
+        if(navigator.share)await navigator.share({title:'المكتبة',text:text.slice(0,1000)});
+        else{await navigator.clipboard.writeText(text);alert('تم النسخ للمشاركة 🔗')}
+      }
+      if(a==='print'){
+        const w=window.open('','_blank');
+        w.document.write('<html dir="rtl"><body style="font-family:Tahoma">'+clone.innerHTML+'</body></html>');
+        w.document.close();w.print();
+      }
+    };
+    post.appendChild(bar);
+  });
+}
+
+// يفحص كل ثانية عشان المنشورات اللي تتحمل متأخر
+setInterval(()=>{
+  try{addBars(frame.contentDocument)}catch(e){}
+},1000);
 </script>
 </body>
 </html>
