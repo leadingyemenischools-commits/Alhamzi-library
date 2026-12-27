@@ -36,7 +36,7 @@ footer{text-align:center;padding:22px;color:#fde68a}
 <body>
 <div id="prog"><div></div></div>
 <header>
-<img class="logo" src="editor.png">
+<img class="logo" src="https://cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/editor.png">
 <h1>🖼️ سلسلة الانتماء</h1>
 <p>الفكري - الثقافي - الإيماني</p>
 <p>12 لوحة | 📚 مكتبة الحمزي الإلكترونية</p>
@@ -59,15 +59,18 @@ footer{text-align:center;padding:22px;color:#fde68a}
 </div>
 
 <script>
+var base='cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/';
+function orig(n){return 'https://'+base+n;}
+function thumb(n){return 'https://wsrv.nl/?url='+base+n+'&w=800&output=jpg';}
 var names=["entima1.jpg","entima2.jpg","entima3.jpg","entima4.jpg","entima5.jpg","entima6.jpg","entima7.jpg","entima8.jpg","entima9.jpg","entima10.jpg","entima11.jpg","entima12.jpg"];
 var h="";
 names.forEach(function(n,i){
  var t="الانتماء الفكري - الثقافي - الإيماني ("+(i+1)+")";
  h+='<div class="card" style="animation-delay:'+(i*0.08)+'s"><span class="num">'+(i+1)+' / 12</span><h3>🖼️ '+t+'</h3>';
- h+='<img loading="lazy" src="'+n+'" alt="'+t+'" onclick="openLight('+i+')">';
+ h+='<img loading="lazy" src="'+thumb(n)+'" onerror="this.onerror=null;this.src=\''+orig(n)+'\'" alt="'+t+'" onclick="openLight('+i+')">';
  h+='<div class="tools">';
  h+='<button title="المفضلة" onclick="this.textContent=\'❤️\';alert(\'⭐ انحفظت في المفضلة\')">⭐</button>';
- h+='<a title="التحميل" href="'+n+'" download>⬇️</a>';
+ h+='<a title="التحميل" href="'+orig(n)+'" download>⬇️</a>';
  h+='<button title="الطباعة" onclick="window.print()">🖨️</button>';
  h+='<button title="المشاركة" onclick="shareOne(\''+t+'\')">📤</button>';
  h+='<button title="تكبير" onclick="openLight('+i+')">🔍</button>';
@@ -80,7 +83,7 @@ function openLight(i){cur=i;show();document.getElementById('light').style.displa
 function closeLight(){document.getElementById('light').style.display='none';clearInterval(timer);}
 function move(d){cur=(cur+d+12)%12;show();}
 function show(){
- document.getElementById('big').src=names[cur];
+ document.getElementById('big').src=orig(names[cur]);
  document.getElementById('count').textContent='لوحة '+(cur+1)+' من 12';
 }
 function play(){openLight(0);clearInterval(timer);timer=setInterval(function(){move(1);},3500);}
