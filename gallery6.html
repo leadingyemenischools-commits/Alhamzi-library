@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلسلة الانتماء | مكتبة الحمزي</title>
+<meta name="theme-color" content="#064e3b">
+<meta property="og:title" content="🖼️ سلسلة الانتماء الفكري الثقافي الإيماني">
+<meta property="og:description" content="12 لوحة من مكتبة الحمزي الإلكترونية">
+<meta property="og:image" content="entima1.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:radial-gradient(circle at top,#065f46,#022c22 70%);color:#fff}
+header{text-align:center;padding:28px 14px 20px;border-bottom:3px solid #d97706;background:linear-gradient(180deg,rgba(251,191,36,.18),transparent)}
+header .logo{width:96px;height:96px;object-fit:cover;border-radius:50%;border:4px solid #fbbf24;box-shadow:0 0 28px rgba(251,191,36,.65)}
+header h1{color:#fbbf24;margin:10px 0 4px;font-size:27px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+header p{color:#fde68a;margin:4px}
+.gold{background:linear-gradient(135deg,#fde68a,#d97706);color:#422006;border:none;padding:12px 20px;border-radius:999px;font-size:16px;font-weight:bold;cursor:pointer;margin:6px;box-shadow:0 6px 18px rgba(217,119,6,.5)}
+#prog{position:sticky;top:0;z-index:50;height:8px;background:#022c22}
+#prog div{height:100%;width:0;background:linear-gradient(90deg,#d97706,#fbbf24);transition:.3s}
+.card{position:relative;background:rgba(6,95,70,.92);border:2px solid #d97706;border-radius:20px;margin:16px;padding:12px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:up .7s both}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.num{position:absolute;top:-12px;right:16px;background:linear-gradient(135deg,#fde68a,#d97706);color:#422006;font-weight:bold;padding:5px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.card h3{color:#fde68a;text-align:center;margin:14px 0 10px}
+.card img{width:100%;border-radius:14px;display:block;cursor:zoom-in}
+.tools{display:flex;justify-content:center;gap:7px;margin-top:11px;padding:7px;border-radius:999px;background:linear-gradient(135deg,#064e3b,#022c22);border:2px solid #fbbf24}
+.tools button,.tools a{width:40px;height:40px;border:none;border-radius:50%;font-size:17px;background:linear-gradient(135deg,#fde68a,#d97706);cursor:pointer;text-align:center;line-height:40px;text-decoration:none}
+#light{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center}
+#light img{max-width:100%;max-height:82vh}
+#light .bar{display:flex;gap:10px;margin-top:12px}
+#light button{width:52px;height:52px;border-radius:50%;border:2px solid #fbbf24;background:#064e3b;color:#fde68a;font-size:22px;cursor:pointer}
+#count{color:#fbbf24;font-weight:bold;margin-top:8px}
+footer{text-align:center;padding:22px;color:#fde68a}
+</style>
+</head>
+<body>
+<div id="prog"><div></div></div>
+<header>
+<img class="logo" src="editor.png">
+<h1>🖼️ سلسلة الانتماء</h1>
+<p>الفكري - الثقافي - الإيماني</p>
+<p>12 لوحة | 📚 مكتبة الحمزي الإلكترونية</p>
+<p>المحرر: الشهيد الحمزي</p>
+<button class="gold" onclick="openLight(0)">▶️ ابدأ العرض</button>
+<button class="gold" onclick="play()">🎞️ عرض تلقائي</button>
+<button class="gold" onclick="shareAll()">📤 شارك السلسلة</button>
+</header>
+<div id="box"></div>
+<footer>علم يُنتفع به، وأثر يبقى، وصوت حي في القلوب 🌿</footer>
+
+<div id="light">
+<img id="big">
+<div id="count"></div>
+<div class="bar">
+<button onclick="move(1)">◀</button>
+<button onclick="closeLight()">✕</button>
+<button onclick="move(-1)">▶</button>
+</div>
+</div>
+
+<script>
+var names=["entima1.jpg","entima2.jpg","entima3.jpg","entima4.jpg","entima5.jpg","entima6.jpg","entima7.jpg","entima8.jpg","entima9.jpg","entima10.jpg","entima11.jpg","entima12.jpg"];
+var h="";
+names.forEach(function(n,i){
+ var t="الانتماء الفكري - الثقافي - الإيماني ("+(i+1)+")";
+ h+='<div class="card" style="animation-delay:'+(i*0.08)+'s"><span class="num">'+(i+1)+' / 12</span><h3>🖼️ '+t+'</h3>';
+ h+='<img loading="lazy" src="'+n+'" alt="'+t+'" onclick="openLight('+i+')">';
+ h+='<div class="tools">';
+ h+='<button title="المفضلة" onclick="this.textContent=\'❤️\';alert(\'⭐ انحفظت في المفضلة\')">⭐</button>';
+ h+='<a title="التحميل" href="'+n+'" download>⬇️</a>';
+ h+='<button title="الطباعة" onclick="window.print()">🖨️</button>';
+ h+='<button title="المشاركة" onclick="shareOne(\''+t+'\')">📤</button>';
+ h+='<button title="تكبير" onclick="openLight('+i+')">🔍</button>';
+ h+='</div></div>';
+});
+document.getElementById('box').innerHTML=h;
+
+var cur=0,timer=null;
+function openLight(i){cur=i;show();document.getElementById('light').style.display='flex';}
+function closeLight(){document.getElementById('light').style.display='none';clearInterval(timer);}
+function move(d){cur=(cur+d+12)%12;show();}
+function show(){
+ document.getElementById('big').src=names[cur];
+ document.getElementById('count').textContent='لوحة '+(cur+1)+' من 12';
+}
+function play(){openLight(0);clearInterval(timer);timer=setInterval(function(){move(1);},3500);}
+function shareOne(t){if(navigator.share)navigator.share({title:t,text:t,url:location.href});else window.open('https://wa.me/?text='+encodeURIComponent(t+'\n'+location.href));}
+function shareAll(){shareOne('🖼️ سلسلة الانتماء الفكري الثقافي الإيماني 1 إلى 12 | مكتبة الحمزي');}
+window.addEventListener('scroll',function(){
+ var p=window.scrollY/(document.body.scrollHeight-innerHeight)*100;
+ document.querySelector('#prog div').style.width=p+'%';
+});
+</script>
+</body>
+</html>
