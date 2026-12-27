@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأناشيد | مكتبة الحمزي الإلكترونية</title>
+<style>
+body{font-family:sans-serif;background:#064e3b;margin:0;color:#fff;padding:16px}
+.header{text-align:center;background:#065f46;border:2px solid #d97706;border-radius:16px;padding:20px 16px;margin-bottom:16px}
+.header img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:4px solid #fbbf24}
+.header h1{color:#fbbf24;margin:12px 0 4px;font-size:26px}
+.header p{color:#a7f3d0;margin:4px 0}
+.header .slogan{color:#fde68a;font-size:17px;margin:8px 0}
+.card{background:#065f46;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 10px}
+button{width:100%;padding:14px;border:none;border-radius:10px;background:#d97706;color:#fff;font-size:16px;cursor:pointer}
+iframe{width:100%;height:240px;border:0;border-radius:10px;background:#111}
+a{color:#fbbf24}
+.invite{display:block;text-align:center;background:#d97706;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-size:17px;margin:20px 0}
+.footer{text-align:center;color:#a7f3d0;padding:10px}
+</style>
+</head>
+<body>
+<div class="header">
+<img src="editor.png" alt="صورة المحرر الشهيد">
+<h1>مكتبة الحمزي الإلكترونية</h1>
+<p class="slogan">علم يُنتفع به، وأثر يبقى، وصوت حي في القلوب</p>
+<p>المحرر: الشهيد الحمزي</p>
+<p>قائمة الأناشيد 1 إلى 42</p>
+</div>
+<div id="clips42"></div>
+<a class="invite" href="https://raw.githack.com/leadingyemenischools-commits/Alhamzi-library/main/index.html">📚 دعوة لزيارة مكتبة الحمزي الإلكترونية، اضغط هنا</a>
+<div class="footer">مكتبة الحمزي الإلكترونية</div>
+<script>
+var ids=("d8827741-3b8f-485d-ac2b-4d27b87c1fc5,9dc9ca30-3b1e-4886-8224-37388cb9c1b7,2051e223-2810-47f9-b72a-c3008516a2f5,ac222f00-9312-4bac-af96-c8532632eba1,27888b18-64db-411a-88d1-eae36f1e87c0,6e123dd4-44c1-4375-839e-1d0252fc53ab,90b1bb18-d1f6-49eb-a863-e061602754c0,fcc849f2-1110-4212-bcfd-a26861deb267,f415706c-0218-422c-a9a3-c9a31e26283f,3b8b5c77-598f-451b-a809-046cd44178d9,0e988ed8-b6da-4817-811d-c4148e930afb,046b7d44-f9fc-4710-82dd-f22a3a303a73,c7f7e906-86ba-41de-990a-02a6cfb6be40,a9edc4d3-8584-412f-a615-7cab8b837c89,f9f485cb-28e8-45b4-b642-183020b734a3,31f8b788-672f-4a80-ae52-6076886db3d6,a9edc4d3-8584-412f-a615-7cab8b837c89,f9f485cb-28e8-45b4-b642-183020b734a3,31f8b788-672f-4a80-ae52-6076886db3d6,13f220d0-372c-4bc4-839f-b8256817eece,2d41c2bb-848b-459d-9622-2055cadb6506,67555155-5218-4e58-b756-c1b39b10e51b,b0b56691-9c7d-4c44-a9d3-665078409338,a2e32403-de38-487b-a188-5f1e7fdb2095,c18bc058-cf68-4ce1-8a93-0f47c1e0d59b,3a9453cd-aac1-43d4-be10-a6d623178313,393d5bc5-28fe-4113-a654-4f148ac004b7,1bd53ed8-10b8-434c-a9f4-070e126d4c4d,79d4c896-5620-4b24-a0cf-dd213a609615,4b0ed57c-f1b9-46cd-8271-65f7fc54ab2c,c4d344b8-2f04-470d-a61f-4e282d3f9c8b,b4decc68-5300-4cce-8ee4-4efc4dc66c96,9db0d424-5306-40ac-9030-0b5df25f777f,0b710205-611d-46f7-a27b-7252cad59a30,4d4da3ed-fd4e-4095-a7be-16f04607c584,893e24ff-3bac-4300-8a64-f94fcedd1856,638c9cff-646f-4c1e-9c03-7512df6811b1,e3e600c3-11cd-4186-b76f-6c35cf57b9c7,f3386cba-989e-488d-b38b-328e31be42b5,,e46693f1-2457-47ca-a724-f91b952c12e6,d1050a61-0246-4a41-b806-f723f61122a3").split(",");
+function playClip(el,id){
+ el.outerHTML='<iframe src="https://suno.com/embed/'+id+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen loading="lazy"></iframe>';
+}
+document.getElementById('clips42').innerHTML=ids.map(function(id,i){
+ if(!id)return '<div class="card"><h3>🎵 40 - أوبريت اليمن - آل الحمزي صوت العز</h3><p><a href="https://songai.io/song/male-voice-1-deep-strong-hijaz-mawwal-ya-ei8gp5fu3" target="_blank">فتح المقطع</a></p></div>';
+ return '<div class="card"><h3>🎵 مقطع '+(i+1)+'</h3><button onclick="playClip(this,\''+id+'\')">▶ تشغيل مقطع '+(i+1)+'</button></div>';
+}).join('');
+</script>
+</body>
+</html>
