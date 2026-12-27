@@ -7,12 +7,11 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
 body{background:#0b0b0f;color:#fff}
-header{position:sticky;top:0;z-index:10;background:rgba(11,11,15,.9);backdrop-filter:blur(12px);padding:16px;text-align:center;border-bottom:1px solid #222}
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,15,.9);padding:16px;text-align:center;border-bottom:1px solid #222}
 header h1{font-size:24px}
 header p{color:#aaa;font-size:13px;margin-top:4px}
 .tools{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 button{background:#1c1c24;color:#fff;border:1px solid #333;padding:9px 16px;border-radius:30px;cursor:pointer;font-size:14px}
-button:active{transform:scale(.96)}
 button.gold{background:#c9a227;color:#000;border:none;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr);gap:8px;padding:12px}}
@@ -23,9 +22,8 @@ button.gold{background:#c9a227;color:#000;border:none;font-weight:bold}
 .viewer{position:fixed;inset:0;background:#000;z-index:99;display:none;flex-direction:column}
 .viewer.open{display:flex}
 .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
-.bar .count{color:#ccc}
-.stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
-.stage img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .25s}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage img{max-width:100%;max-height:100%;object-fit:contain}
 .stage img.zoom{transform:scale(2)}
 .nav{display:flex;justify-content:center;gap:10px;padding:16px;flex-wrap:wrap}
 .thumbs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 14px}
@@ -35,7 +33,6 @@ footer{text-align:center;color:#666;padding:22px;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>✦ الاستديو ✦</h1>
 <p id="status">12 صورة بالترتيب</p>
@@ -44,14 +41,12 @@ footer{text-align:center;color:#666;padding:22px;font-size:13px}
 <button onclick="toggleSlide()">⏯ عرض تلقائي</button>
 </div>
 </header>
-
 <div class="grid" id="grid"></div>
 <footer>اضغط أي صورة للتكبير</footer>
-
 <div class="viewer" id="viewer">
 <div class="bar">
 <button onclick="closeViewer()">✕ إغلاق</button>
-<span class="count" id="count"></span>
+<span id="count"></span>
 <button onclick="fullscreen()">⛶ ملء الشاشة</button>
 </div>
 <div class="stage" id="stage"><img id="big"></div>
@@ -63,33 +58,19 @@ footer{text-align:center;color:#666;padding:22px;font-size:13px}
 </div>
 <div class="thumbs" id="thumbs"></div>
 </div>
-
 <script>
 const files=[
-"٢٠٢٦١٢٢٥_١٨٤١٣٥.png",
-"٢٠٢٦١٢٢٥_١٨٤٣١٤.png",
-"٢٠٢٦١٢٢٥_١٨٤٤٤٩.png",
-"٢٠٢٦١٢٢٥_١٨٣٨٥٢.png",
-"٢٠٢٦١٢٢٥_١٨٤٦١٣.png",
-"٢٠٢٦١٢٢٥_١٨٤٧٣٤.png",
-"٢٠٢٦١٢٢٥_١٨٤٩٠٠.png",
-"٢٠٢٦١٢٢٥_١٨٥٠٠٢.png",
-"٢٠٢٦١٢٢٥_١٨٥١٥٤.png",
-"٢٠٢٦١٢٢٥_١٨٥٣٣٥.png",
-"٢٠٢٦١٢٢٥_١٨٥٤٥٠.png",
-"٢٠٢٦١٢٢٥_١٨٥٦٠٩.png"
+"٢٠٢٦١٢٢٥_١٨٤١٣٥.png","٢٠٢٦١٢٢٥_١٨٤٣١٤.png","٢٠٢٦١٢٢٥_١٨٤٤٤٩.png","٢٠٢٦١٢٢٥_١٨٣٨٥٢.png",
+"٢٠٢٦١٢٢٥_١٨٤٦١٣.png","٢٠٢٦١٢٢٥_١٨٤٧٣٤.png","٢٠٢٦١٢٢٥_١٨٤٩٠٠.png","٢٠٢٦١٢٢٥_١٨٥٠٠٢.png",
+"٢٠٢٦١٢٢٥_١٨٥١٥٤.png","٢٠٢٦١٢٢٥_١٨٥٣٣٥.png","٢٠٢٦١٢٢٥_١٨٥٤٥٠.png","٢٠٢٦١٢٢٥_١٨٥٦٠٩.png"
 ];
 const total=files.length;
 const base='https://cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/';
 const orig=i=>base+encodeURIComponent(files[i]);
-const thumb=i=>orig(i);
-const full=i=>orig(i);
-
-let current=0, timer=null, thumbsDone=false, loaded=0;
+let current=0,timer=null,thumbsDone=false,loaded=0;
 const grid=document.getElementById('grid');
 const thumbs=document.getElementById('thumbs');
 const imgs=[];
-
 files.forEach((f,i)=>{
   const d=document.createElement('div');
   d.className='item';
@@ -97,17 +78,15 @@ files.forEach((f,i)=>{
   const img=document.createElement('img');
   img.alt='صورة '+(i+1);
   d.appendChild(img);
-  d.innerHTML+='<span class="num">'+(i+1)+'</span>';
+  const n=document.createElement('span');
+  n.className='num';
+  n.textContent=i+1;
+  d.appendChild(n);
   grid.appendChild(d);
   imgs.push(img);
 });
-
-// تحميل متسلسل: صورة وحدة في كل مرة
 function loadOne(i,attempt){
-  if(i>=total){
-    document.getElementById('status').textContent='12 صورة بالترتيب ✅';
-    return;
-  }
+  if(i>=total){document.getElementById('status').textContent='12 صورة بالترتيب ✅';return;}
   const img=imgs[i];
   const pre=new Image();
   pre.onload=()=>{
@@ -118,36 +97,29 @@ function loadOne(i,attempt){
     loadOne(i+1,0);
   };
   pre.onerror=()=>{
-    if(attempt<4){
-      setTimeout(()=>loadOne(i,attempt+1),1000*(attempt+1));
-    }else{
-      img.classList.add('done');
-      loadOne(i+1,0);
-    }
+    if(attempt<4)setTimeout(()=>loadOne(i,attempt+1),1000*(attempt+1));
+    else{img.classList.add('done');loadOne(i+1,0);}
   };
-  pre.src=thumb(i)+(attempt?'?r='+attempt:'');
+  pre.src=orig(i)+(attempt?'?r='+attempt:'');
 }
 loadOne(0,0);
-
 function buildThumbs(){
   if(thumbsDone)return;
   thumbsDone=true;
   files.forEach((f,i)=>{
     const img=document.createElement('img');
-    img.src=thumb(i);
+    img.src=orig(i);
     img.onclick=()=>openViewer(i);
     thumbs.appendChild(img);
   });
 }
-
 function show(){
   const big=document.getElementById('big');
-  big.src=full(current);
+  big.src=orig(current);
   big.classList.remove('zoom');
   document.getElementById('count').textContent=(current+1)+' / '+total;
   document.getElementById('download').href=orig(current);
   [...thumbs.children].forEach((t,i)=>t.classList.toggle('active',i===current));
-  thumbs.children[current]?.scrollIntoView({inline:'center',behavior:'smooth'});
 }
 function openViewer(i){buildThumbs();current=i;document.getElementById('viewer').classList.add('open');show()}
 function closeViewer(){document.getElementById('viewer').classList.remove('open');stopSlide()}
@@ -160,11 +132,6 @@ function toggleSlide(){
   openViewer(current);
   timer=setInterval(()=>move(1),3000);
 }
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowLeft')move(1);
-  if(e.key==='ArrowRight')move(-1);
-  if(e.key==='Escape')closeViewer();
-});
 let startX=0;
 const stage=document.getElementById('stage');
 stage.addEventListener('touchstart',e=>startX=e.touches[0].clientX);
