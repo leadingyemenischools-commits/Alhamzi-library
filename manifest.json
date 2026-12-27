@@ -4,8 +4,8 @@
   "description": "مكتبة الحمزي الإلكترونية الذكية - أدعية وأذكار وحكم وخطب وكتب - تعمل بدون نت",
   "lang": "ar",
   "dir": "rtl",
-  "id": "./index.html",
-  "start_url": "./index.html",
+  "id": "./library6.html",
+  "start_url": "./library6.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -39,6 +39,19 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "الأناشيد والصوتيات",
+      "short_name": "الأناشيد",
+      "description": "افتح قائمة الأناشيد 1 إلى 42",
+      "url": "./library6.html",
+      "icons": [
+        {
+          "src": "logo-transparent.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
     {
       "name": "المكتبة الذكية V2",
       "short_name": "V2",
