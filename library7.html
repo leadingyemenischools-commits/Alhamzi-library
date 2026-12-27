@@ -14,90 +14,99 @@ iframe{width:100%;height:calc(100vh - 50px);border:0;display:block;background:#f
 <body>
 
 <div id="top">
-<button onclick="go('index.html')">📚 المنشورات</button>
+<button onclick="go('library5.html')">📚 المنشورات</button>
 <button onclick="go('library6.html')">🎧 الصوتيات</button>
 <button onclick="go('gallery6.html')">🖼️ المعرض</button>
 </div>
 
-<iframe id="frame" src="index.html"></iframe>
+<iframe id="frame" src="library5.html"></iframe>
 
 <script>
+// تفعيل الشغل بدون نت
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js')
+    .then(()=>console.log('Offline ready ✅'))
+    .catch(e=>console.log(e));
+}
+
 const frame=document.getElementById('frame');
 function go(p){speechSynthesis.cancel();frame.src=p}
 
 function addBars(doc){
-  if(!doc || !doc.body) return;
+  if(!doc||!doc.body)return;
 
   if(!doc.getElementById('gold-style')){
     const s=doc.createElement('style');
     s.id='gold-style';
     s.textContent=`
     .gold-bar{display:flex;gap:6px;overflow-x:auto;padding:8px;margin:10px 0;
-      background:linear-gradient(90deg,#0b3d2e,#166534);
-      border:1px solid #f5c542;border-radius:12px}
+    background:linear-gradient(90deg,#0b3d2e,#166534);
+    border:1px solid #f5c542;border-radius:12px;clear:both}
     .gold-bar button{background:#f5c542;color:#0b3d2e;border:0;border-radius:16px;
-      padding:7px 12px;font-weight:bold;white-space:nowrap;cursor:pointer}`;
-    doc.head.appendChild(s);
+    padding:7px 12px;font-weight:bold;white-space:nowrap;cursor:pointer}`;
+    (doc.head||doc.body).appendChild(s);
   }
 
-  // يدخل حتى النوافذ الداخلية
   doc.querySelectorAll('iframe').forEach(f=>{
     try{addBars(f.contentDocument)}catch(e){}
   });
 
   let items=[...doc.querySelectorAll('article,.post,.card,.item,section,li,div')];
+
   items=items.filter(el=>{
     const t=(el.innerText||'').trim();
-    const hasMedia=el.querySelector('audio,video,img');
-    return el.offsetParent!==null && !el.classList.contains('gold-bar') &&
-      !el.querySelector(':scope > .gold-bar') &&
-      ((t.length>70) || (hasMedia && t.length>10));
+    return !el.dataset.goldDone &&
+      !el.classList.contains('gold-bar') &&
+      !el.closest('.gold-bar') &&
+      !el.querySelector('.gold-bar') &&
+      t.length>40 && t.length<5000;
   });
 
-  // يختار المنشور نفسه، مو الصفحة كلها
   items=items.filter(el=>{
     const t=(el.innerText||'').trim().length;
     return ![...el.children].some(c=>{
       const ct=(c.innerText||'').trim().length;
-      return ct>70 && ct>=t*0.8;
+      return ct>40 && ct>=t*0.75;
     });
   });
 
   items.forEach(post=>{
-    if(post.querySelector(':scope > .gold-bar')) return;
+    post.dataset.goldDone='1';
     const bar=doc.createElement('div');
     bar.className='gold-bar';
     bar.innerHTML=`
-      <button data-a="read">🔊 القارئ الصوتي</button>
-      <button data-a="fav">⭐ المفضلة</button>
-      <button data-a="translate">🌐 الترجمة</button>
-      <button data-a="assistant">🤖 مساعد المكتبة الذكي</button>
-      <button data-a="copy">📋 النسخ</button>
-      <button data-a="paste">📌 اللصق</button>
-      <button data-a="share">🔗 المشاركة</button>
-      <button data-a="print">🖨️ الطباعة</button>`;
+    <button data-a="read">🔊 القارئ الصوتي</button>
+    <button data-a="fav">⭐ المفضلة</button>
+    <button data-a="translate">🌐 الترجمة</button>
+    <button data-a="assistant">🤖 مساعد المكتبة الذكي</button>
+    <button data-a="copy">📋 النسخ</button>
+    <button data-a="paste">📌 اللصق</button>
+    <button data-a="share">🔗 المشاركة</button>
+    <button data-a="print">🖨️ الطباعة</button>`;
 
     bar.onclick=async e=>{
-      const a=e.target.dataset.a; if(!a)return;
+      const a=e.target.dataset.a;if(!a)return;
       const clone=post.cloneNode(true);
       clone.querySelectorAll('.gold-bar').forEach(x=>x.remove());
       const text=clone.innerText.trim();
 
       if(a==='read'){
         if(speechSynthesis.speaking){speechSynthesis.cancel();return}
-        const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.9;
-        speechSynthesis.speak(u);
+        const u=new SpeechSynthesisUtterance(text);
+        u.lang='ar-SA';u.rate=.9;speechSynthesis.speak(u);
       }
       if(a==='fav'){
         let f=JSON.parse(localStorage.getItem('library-favs')||'[]');
         f.push(text);localStorage.setItem('library-favs',JSON.stringify(f));
         alert('أُضيف للمفضلة ⭐');
       }
-      if(a==='translate')
+      if(a==='translate'){
+        if(!navigator.onLine){alert('الترجمة تحتاج نت 🌐');return}
         window.open('https://translate.google.com/?sl=auto&tl=en&text='+encodeURIComponent(text.slice(0,1000)),'_blank');
+      }
       if(a==='assistant'){
         const q=prompt('🤖 اسأل عن أي كلمة في هذا المنشور:');
-        if(q) alert(text.split('\n').filter(x=>x.includes(q)).join('\n')||'ما لقيتها في هذا المنشور');
+        if(q)alert(text.split('\n').filter(x=>x.includes(q)).join('\n')||'ما لقيتها في هذا المنشور');
       }
       if(a==='copy'){await navigator.clipboard.writeText(text);alert('تم النسخ 📋')}
       if(a==='paste'){
@@ -118,7 +127,6 @@ function addBars(doc){
   });
 }
 
-// يفحص كل ثانية عشان المنشورات اللي تتحمل متأخر
 setInterval(()=>{
   try{addBars(frame.contentDocument)}catch(e){}
 },1000);
