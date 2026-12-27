@@ -14,69 +14,22 @@
   "categories": ["books", "education", "lifestyle"],
   "icons": [
     {
-      "src": "logo-transparent.png",
+      "src": "logo.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "logo-transparent.png",
+      "src": "logo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "logo-transparent.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "logo-transparent.png",
+      "src": "logo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "الأناشيد والصوتيات",
-      "short_name": "الأناشيد",
-      "description": "افتح قائمة الأناشيد 1 إلى 42",
-      "url": "./library6.html",
-      "icons": [
-        {
-          "src": "logo-transparent.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "المكتبة الذكية V2",
-      "short_name": "V2",
-      "description": "افتح النسخة الذكية - مساعد ذكي وترجمة وبدون نت",
-      "url": "./library-v2.html",
-      "icons": [
-        {
-          "src": "logo-transparent.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "المكتبة الأصلية",
-      "short_name": "المكتبة",
-      "description": "افتح المكتبة الأصلية",
-      "url": "./index.html",
-      "icons": [
-        {
-          "src": "logo-transparent.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
     }
   ]
 }
