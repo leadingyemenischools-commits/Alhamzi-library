@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المكتبة</title>
+<style>
+  body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b3d2e}
+  #bar{position:sticky;top:0;z-index:10;background:linear-gradient(90deg,#0b3d2e,#14532d);color:#f5c542;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-bottom:2px solid #f5c542}
+  #bar button{background:#f5c542;color:#0b3d2e;border:0;border-radius:20px;padding:8px 16px;font-weight:bold;cursor:pointer}
+  iframe{width:100%;height:calc(100vh - 52px);border:0;display:block;background:#fff}
+</style>
+</head>
+<body>
+
+<div id="bar">
+  <button onclick="go('index.html')">📚 المنشورات</button>
+  <button onclick="go('library6.html')">🎧 الصوتيات</button>
+  <button onclick="go('gallery6.html')">🖼️ المعرض</button>
+</div>
+
+<iframe id="frame" src="index.html"></iframe>
+
+<script>
+const frame = document.getElementById('frame');
+function go(page){ frame.src = page; }
+
+frame.addEventListener('load', () => {
+  try {
+    const doc = frame.contentDocument;
+    if (!doc || doc.getElementById('gold-style')) return;
+
+    const style = doc.createElement('style');
+    style.id = 'gold-style';
+    style.textContent = `
+      .gold-bar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+        margin:12px 0 4px;padding:8px;border-radius:12px;
+        background:linear-gradient(90deg,#0b3d2e,#166534);
+        border:1px solid #f5c542}
+      .gold-bar button{background:#f5c542;color:#0b3d2e;border:0;
+        border-radius:16px;padding:6px 12px;font-weight:bold;cursor:pointer;font-size:14px}
+    `;
+    doc.head.appendChild(style);
+
+    const posts = doc.querySelectorAll('article, .post, .card, .item, .window, section');
+    const targets = posts.length ? posts : [doc.body];
+
+    targets.forEach(post => {
+      if (post.querySelector(':scope > .gold-bar')) return;
+      const bar = doc.createElement('div');
+      bar.className = 'gold-bar';
+      bar.innerHTML = `
+        <button data-a="copy">📋 نسخ</button>
+        <button data-a="share">🔗 مشاركة</button>
+        <button data-a="fav">⭐ مفضلة</button>
+        <button data-a="read">🔊 قراءة</button>
+        <button data-a="print">🖨️ طباعة</button>`;
+      bar.addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        const text = post.innerText.replace(/📋 نسخ|🔗 مشاركة|⭐ مفضلة|🔊 قراءة|🖨️ طباعة/g,'').trim();
+        if (a === 'copy') navigator.clipboard.writeText(text).then(()=>alert('تم النسخ ✅'));
+        if (a === 'share') navigator.share ? navigator.share({text}) : navigator.clipboard.writeText(text);
+        if (a === 'fav') { localStorage.setItem('fav-' + text.slice(0,40), text); alert('أُضيف للمفضلة ⭐'); }
+        if (a === 'read') { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='ar-SA'; speechSynthesis.speak(u); }
+        if (a === 'print') frame.contentWindow.print();
+      });
+      post.appendChild(bar);
+    });
+  } catch(e) { console.log(e); }
+});
+</script>
+</body>
+</html>
