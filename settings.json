@@ -33,6 +33,39 @@
   },
   "windowActivity": {},
   "customSections": [],
-  "rest": null,
-  "updatedAt": "2026-12-27T17:47:16.073Z"
+  "rest": {
+    "enabled": true,
+    "showOnEntry": true,
+    "autoplay": true,
+    "defaultIndex": 0,
+    "volume": 0.28,
+    "repeatAll": true,
+    "tracks": [
+      {
+        "title": "أوبريت مكتبة الشهيد",
+        "url": "operetta.mp3"
+      },
+      {
+        "title": "عهد لا يموت",
+        "url": "operetta2.mp3"
+      },
+      {
+        "title": "نشيد المكتبة 3",
+        "url": "nasheed3.mp3"
+      },
+      {
+        "title": "نشيد المكتبة 4",
+        "url": "nasheed4.mp3"
+      },
+      {
+        "title": "نشيد المكتبة 5",
+        "url": "nasheed5.mp3"
+      },
+      {
+        "title": "نشيد المكتبة 6",
+        "url": "nasheed6.mp3"
+      }
+    ]
+  },
+  "updatedAt": "2026-12-27T17:47:36.060Z"
 }
