@@ -85,7 +85,7 @@ const grid=document.getElementById('grid');
 const thumbs=document.getElementById('thumbs');
 
 for(let i=1;i<=total;i++){
-  const src=files[i-1];
+  const src=encodeURIComponent(files[i-1]);
   grid.innerHTML+=`<div class="item" onclick="openViewer(${i-1})">
     <img src="${src}" loading="lazy" alt="صورة ${i}">
     <span class="num">${i}</span></div>`;
@@ -93,7 +93,7 @@ for(let i=1;i<=total;i++){
 }
 
 function show(){
-  const src=files[current];
+  const src=encodeURIComponent(files[current]);
   const big=document.getElementById('big');
   big.src=src;
   big.classList.remove('zoom');
