@@ -71,39 +71,24 @@ const thumb=i=>'https://wsrv.nl/?url='+encodeURIComponent(base+files[i])+'&w=400
 let current=0,timer=null,thumbsDone=false,loaded=0;
 const grid=document.getElementById('grid');
 const thumbs=document.getElementById('thumbs');
-const imgs=[];
 files.forEach((f,i)=>{
   const d=document.createElement('div');
   d.className='item';
   d.onclick=()=>openViewer(i);
   const img=document.createElement('img');
   img.alt='صورة '+(i+1);
+  img.fetchPriority='high';
+  img.onload=()=>{img.classList.add('done');loaded++;
+    document.getElementById('status').textContent=loaded>=total?'12 صورة بالترتيب ✅':'تحمّلت '+loaded+' من '+total;};
+  img.onerror=()=>{img.onerror=null;img.src=orig(i);img.classList.add('done');};
+  img.src=thumb(i);
   d.appendChild(img);
   const n=document.createElement('span');
   n.className='num';
   n.textContent=i+1;
   d.appendChild(n);
   grid.appendChild(d);
-  imgs.push(img);
 });
-function loadOne(i,attempt){
-  if(i>=total){document.getElementById('status').textContent='12 صورة بالترتيب ✅';return;}
-  const img=imgs[i];
-  const pre=new Image();
-  pre.onload=()=>{
-    img.src=pre.src;
-    img.classList.add('done');
-    loaded++;
-    document.getElementById('status').textContent='تحمّلت '+loaded+' من '+total;
-    loadOne(i+1,0);
-  };
-  pre.onerror=()=>{
-    if(attempt<4)setTimeout(()=>loadOne(i,attempt+1),1000*(attempt+1));
-    else{img.classList.add('done');loadOne(i+1,0);}
-  };
-  pre.src=thumb(i)+(attempt?'&r='+attempt:'');
-}
-loadOne(0,0);
 function buildThumbs(){
   if(thumbsDone)return;
   thumbsDone=true;
