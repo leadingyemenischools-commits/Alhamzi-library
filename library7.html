@@ -51,10 +51,13 @@ if('serviceWorker' in navigator){
 }
 
 const frame=document.getElementById('frame');
-function go(p){speechSynthesis.cancel();frame.src=p}
+function go(p){speechSynthesis.cancel();frame.src=p+'?v='+Date.now()}
 
 function addBars(doc){
   if(!doc||!doc.body)return;
+  // لا تفحص الصوتيات ولا المعرض، عشان ما تعلّق المشغلات
+  const u=(doc.location&&doc.location.href)||'';
+  if(u.indexOf('library6')>=0||u.indexOf('gallery')>=0)return;
 
   if(!doc.getElementById('gold-style')){
     const s=doc.createElement('style');
@@ -67,10 +70,6 @@ function addBars(doc){
     padding:7px 12px;font-weight:bold;white-space:nowrap;cursor:pointer}`;
     (doc.head||doc.body).appendChild(s);
   }
-
-  doc.querySelectorAll('iframe').forEach(f=>{
-    try{addBars(f.contentDocument)}catch(e){}
-  });
 
   let items=[...doc.querySelectorAll('article,.post,.card,.item,section,li,div')];
 
