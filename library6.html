@@ -69,10 +69,11 @@ function inject(){
  if(done)return;
  try{
   var d=doc();if(!d||!d.body)return;
+  if(d.getElementById('clip1')){done=true;return;}
   var els=d.querySelectorAll('h1,h2,h3,div,p,span,button');
   for(var i=0;i<els.length;i++){
-   var t=els[i].textContent.trim();
-   if(els[i].children.length==0&&(t=='إضافة نشيد'||t=='اضافة نشيد'||t=='الاناشيد والصوتيات')){
+   var t=els[i].textContent.replace(/\s+/g,' ').trim();
+   if(t.length<60&&(t.indexOf('إضافة نشيد')>=0||t.indexOf('اضافة نشيد')>=0||t.indexOf('الاناشيد والصوتيات')>=0||t.indexOf('الأناشيد والصوتيات')>=0)){
     var box=d.createElement('div');box.innerHTML=clipsHTML();
     els[i].parentNode.insertBefore(box,els[i]);
     done=true;return;
@@ -80,7 +81,7 @@ function inject(){
   }
  }catch(e){}
 }
-document.getElementById('lib').addEventListener('load',function(){inject();setInterval(inject,1000);});
+document.getElementById('lib').addEventListener('load',function(){done=false;inject();setInterval(inject,1000);});
 /* أدوات صغيرة تحت كل منشور في كل النوافذ */
 function ltAct(a,btn){
  var p=btn.closest('.lt-post');if(!p)return;
