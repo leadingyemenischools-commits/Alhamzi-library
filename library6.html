@@ -13,12 +13,15 @@
 body{margin:0;font-family:sans-serif;background:#064e3b}
 #installBar{display:none;text-align:center;background:#065f46;padding:10px;border-bottom:2px solid #d97706}
 #installBar button{background:#d97706;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:16px;cursor:pointer}
-#lib{width:100%;height:calc(100vh - 60px);border:0;display:block}
+#goldBar{background:linear-gradient(135deg,#fde68a,#d97706,#fbbf24);color:#064e3b;font-weight:bold;padding:10px 0;overflow:hidden;white-space:nowrap;border-bottom:3px solid #fbbf24}
+#goldBar span{display:inline-block;padding-left:100%;animation:goldMove 18s linear infinite}
+@keyframes goldMove{from{transform:translateX(0)}to{transform:translateX(100%)}}
 </style>
 </head>
 <body>
 <div id="installBar"><button onclick="installApp()">📲 تثبيت تطبيق المكتبة</button></div>
-<iframe id="lib" src="library7.html"></iframe>
+<div id="goldBar"><span>📚 مكتبة الحمزي الإلكترونية ✦ علم يُنتفع به، وأثر يبقى، وصوت حي في القلوب ✦ قائمة الأناشيد 1 إلى 42 ✦ المحرر: الشهيد الحمزي ✦</span></div>
+<div id="clips"></div>
 <script>
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 var deferredPrompt=null;
@@ -26,12 +29,12 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 function installApp(){if(deferredPrompt)deferredPrompt.prompt();else alert('من قائمة المتصفح ⋮ اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية');}
 setTimeout(function(){document.getElementById('installBar').style.display='block';},3000);
 var ids=("d8827741-3b8f-485d-ac2b-4d27b87c1fc5,9dc9ca30-3b1e-4886-8224-37388cb9c1b7,2051e223-2810-47f9-b72a-c3008516a2f5,ac222f00-9312-4bac-af96-c8532632eba1,27888b18-64db-411a-88d1-eae36f1e87c0,6e123dd4-44c1-4375-839e-1d0252fc53ab,90b1bb18-d1f6-49eb-a863-e061602754c0,fcc849f2-1110-4212-bcfd-a26861deb267,f415706c-0218-422c-a9a3-c9a31e26283f,3b8b5c77-598f-451b-a809-046cd44178d9,0e988ed8-b6da-4817-811d-c4148e930afb,046b7d44-f9fc-4710-82dd-f22a3a303a73,c7f7e906-86ba-41de-990a-02a6cfb6be40,a9edc4d3-8584-412f-a615-7cab8b837c89,f9f485cb-28e8-45b4-b642-183020b734a3,31f8b788-672f-4a80-ae52-6076886db3d6,a9edc4d3-8584-412f-a615-7cab8b837c89,f9f485cb-28e8-45b4-b642-183020b734a3,31f8b788-672f-4a80-ae52-6076886db3d6,13f220d0-372c-4bc4-839f-b8256817eece,2d41c2bb-848b-459d-9622-2055cadb6506,67555155-5218-4e58-b756-c1b39b10e51b,b0b56691-9c7d-4c44-a9d3-665078409338,a2e32403-de38-487b-a188-5f1e7fdb2095,c18bc058-cf68-4ce1-8a93-0f47c1e0d59b,3a9453cd-aac1-43d4-be10-a6d623178313,393d5bc5-28fe-4113-a654-4f148ac004b7,1bd53ed8-10b8-434c-a9f4-070e126d4c4d,79d4c896-5620-4b24-a0cf-dd213a609615,4b0ed57c-f1b9-46cd-8271-65f7fc54ab2c,c4d344b8-2f04-470d-a61f-4e282d3f9c8b,b4decc68-5300-4cce-8ee4-4efc4dc66c96,9db0d424-5306-40ac-9030-0b5df25f777f,0b710205-611d-46f7-a27b-7252cad59a30,4d4da3ed-fd4e-4095-a7be-16f04607c584,893e24ff-3bac-4300-8a64-f94fcedd1856,638c9cff-646f-4c1e-9c03-7512df6811b1,e3e600c3-11cd-4186-b76f-6c35cf57b9c7,f3386cba-989e-488d-b38b-328e31be42b5,,e46693f1-2457-47ca-a724-f91b952c12e6,d1050a61-0246-4a41-b806-f723f61122a3").split(",");
-var done=false,showFav=false;
+var showFav=false;
 var favs=JSON.parse(localStorage.getItem('favClips')||'[]');
-function doc(){return document.getElementById('lib').contentDocument;}
+function doc(){return document;}
 function readPage(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance('مكتبة الحمزي الإلكترونية. علم ينتفع به، وأثر يبقى، وصوت حي في القلوب. قائمة الأناشيد من واحد إلى اثنين وأربعين.');u.lang='ar-SA';speechSynthesis.speak(u);}
 function stopRead(){speechSynthesis.cancel();}
-function printPage(){document.getElementById('lib').contentWindow.print();}
+function printPage(){window.print();}
 function sharePage(){var t='🎵 قائمة الأناشيد 1 إلى 42 | مكتبة الحمزي الإلكترونية\n'+location.href;if(navigator.share)navigator.share({title:document.title,text:t,url:location.href});else window.open('https://wa.me/?text='+encodeURIComponent(t));}
 function fav(n,btn){var i=favs.indexOf(n);if(i>=0){favs.splice(i,1);btn.textContent='🤍';}else{favs.push(n);btn.textContent='❤️';}localStorage.setItem('favClips',JSON.stringify(favs));}
 function toggleFav(){showFav=!showFav;doc().querySelectorAll('.clipCard').forEach(function(c){var n=parseInt(c.getAttribute('data-n'));c.style.display=(!showFav||favs.indexOf(n)>=0)?'':'none';});}
@@ -44,79 +47,28 @@ function clipsHTML(){
  h+='<h3 style="color:#fbbf24">مكتبة الحمزي الإلكترونية</h3>';
  h+='<p style="color:#fde68a">علم يُنتفع به، وأثر يبقى، وصوت حي في القلوب</p>';
  h+='<p>المحرر: الشهيد الحمزي</p><p>قائمة الأناشيد 1 إلى 42</p><div>';
- h+='<button style="'+btn+'" onclick="parent.readPage()">🔊 القارئ الصوتي</button>';
- h+='<button style="'+btn+'" onclick="parent.stopRead()">⏹ إيقاف</button>';
- h+='<button style="'+btn+'" onclick="parent.toggleFav()">❤️ المفضلة</button>';
- h+='<button style="'+btn+'" onclick="parent.printPage()">🖨 طباعة</button>';
- h+='<button style="'+btn+'" onclick="parent.sharePage()">📤 مشاركة</button>';
- h+='<button style="'+btn+'" onclick="parent.toggleAssistant()">🤖 مساعد المكتبة الذكي</button>';
- h+='<button style="'+btn+'" onclick="parent.installApp()">📲 تثبيت تطبيق المكتبة</button></div>';
+ h+='<button style="'+btn+'" onclick="readPage()">🔊 القارئ الصوتي</button>';
+ h+='<button style="'+btn+'" onclick="stopRead()">⏹ إيقاف</button>';
+ h+='<button style="'+btn+'" onclick="toggleFav()">❤️ المفضلة</button>';
+ h+='<button style="'+btn+'" onclick="printPage()">🖨 طباعة</button>';
+ h+='<button style="'+btn+'" onclick="sharePage()">📤 مشاركة</button>';
+ h+='<button style="'+btn+'" onclick="toggleAssistant()">🤖 مساعد المكتبة الذكي</button>';
+ h+='<button style="'+btn+'" onclick="installApp()">📲 تثبيت تطبيق المكتبة</button></div>';
  h+='<div id="assistantBox" style="display:none;margin-top:12px"><p>🤖 اكتب رقم المقطع، مثال: 5</p>';
- h+='<input placeholder="اكتب هنا ثم إدخال" onkeydown="if(event.key==\'Enter\')parent.answer(this)" style="width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;box-sizing:border-box">';
+ h+='<input placeholder="اكتب هنا ثم إدخال" onkeydown="if(event.key==\'Enter\')answer(this)" style="width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;box-sizing:border-box">';
  h+='<p id="assistantReply"></p></div></div>';
  ids.forEach(function(id,i){
   var n=i+1,heart=favs.indexOf(n)>=0?'❤️':'🤍';
   h+='<div class="clipCard" data-n="'+n+'" id="clip'+n+'" style="background:#065f46;border-radius:12px;padding:16px;margin:12px;color:#fff">';
   h+='<h3 style="display:flex;justify-content:space-between;align-items:center"><span>🎵 '+(n==40?'40 - أوبريت اليمن':'مقطع '+n)+'</span>';
-  h+='<button onclick="parent.fav('+n+',this)" style="background:none;border:none;font-size:24px;cursor:pointer">'+heart+'</button></h3>';
+  h+='<button onclick="fav('+n+',this)" style="background:none;border:none;font-size:24px;cursor:pointer">'+heart+'</button></h3>';
   if(!id)h+='<a style="color:#fbbf24" href="https://songai.io/song/male-voice-1-deep-strong-hijaz-mawwal-ya-ei8gp5fu3" target="_blank">فتح المقطع</a>';
   else h+='<iframe src="https://suno.com/embed/'+id+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:100%;height:240px;border:0;border-radius:10px;background:#111"></iframe>';
   h+='</div>';
  });
  return h;
 }
-function inject(){
- if(done)return;
- try{
-  var d=doc();if(!d||!d.body)return;
-  if(d.getElementById('clip1')){done=true;return;}
-  var els=d.querySelectorAll('h1,h2,h3,div,p,span,button');
-  for(var i=0;i<els.length;i++){
-   var t=els[i].textContent.replace(/\s+/g,' ').trim();
-   if(t.length<60&&(t.indexOf('إضافة نشيد')>=0||t.indexOf('اضافة نشيد')>=0||t.indexOf('الاناشيد والصوتيات')>=0||t.indexOf('الأناشيد والصوتيات')>=0)){
-    var box=d.createElement('div');box.innerHTML=clipsHTML();
-    els[i].parentNode.insertBefore(box,els[i]);
-    done=true;return;
-   }
-  }
- }catch(e){}
-}
-document.getElementById('lib').addEventListener('load',function(){done=false;inject();setInterval(inject,1000);});
-/* أدوات صغيرة تحت كل منشور في كل النوافذ */
-function ltAct(a,btn){
- var p=btn.closest('.lt-post');if(!p)return;
- var c=p.cloneNode(true);var t=c.querySelector('.lt-tools');if(t)t.remove();
- var x=c.innerText.trim();
- if(a=='read'){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(x);u.lang='ar-SA';speechSynthesis.speak(u);}
- if(a=='ai')alert('🤖 ملخص ذكي:\n\n'+x.split(/[.!؟\n]/).filter(function(s){return s.trim().length>20;}).slice(0,3).join('۔ '));
- if(a=='fav'){var f=JSON.parse(localStorage.getItem('favPosts')||'[]');f.push(x);localStorage.setItem('favPosts',JSON.stringify(f));alert('⭐ انحفظ في المفضلة');}
- if(a=='down'){var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([x],{type:'text/plain;charset=utf-8'}));l.download='منشور-المكتبة.txt';l.click();}
- if(a=='print')document.getElementById('lib').contentWindow.print();
- if(a=='share'){if(navigator.share)navigator.share({title:document.title,text:x,url:location.href});else window.open('https://wa.me/?text='+encodeURIComponent(x));}
- if(a=='copy')navigator.clipboard.writeText(x).then(function(){alert('📋 تم النسخ');});
-}
-function ltAdd(){
- try{
-  var d=doc();if(!d||!d.body)return;
-  var posts=d.querySelectorAll('article,.post,.card,.clipCard,[class*="post"],[class*="card"]');
-  posts.forEach(function(p){
-   if(p.querySelector(':scope > .lt-tools'))return;
-   if(!p.innerText||p.innerText.trim().length<40)return;
-   if(p.querySelector('article,.post,.card,.clipCard'))return;
-   p.classList.add('lt-post');
-   var bar=d.createElement('div');bar.className='lt-tools';
-   bar.style.cssText='display:flex;justify-content:center;gap:6px;margin:10px 4px 4px;padding:7px;border-radius:999px;background:linear-gradient(135deg,#064e3b,#065f46);border:2px solid #fbbf24;box-shadow:0 4px 14px rgba(217,119,6,.45);direction:rtl';
-   [['read','🔊'],['ai','🤖'],['fav','⭐'],['down','⬇️'],['print','🖨️'],['share','📤'],['copy','📋']].forEach(function(it){
-    var b=d.createElement('button');b.textContent=it[1];
-    b.style.cssText='width:34px;height:34px;border:none;border-radius:50%;font-size:16px;background:linear-gradient(135deg,#fde68a,#d97706);cursor:pointer;padding:0';
-    b.onclick=function(){parent.ltAct(it[0],b);};
-    bar.appendChild(b);
-   });
-   p.appendChild(bar);
-  });
- }catch(e){}
-}
-setInterval(ltAdd,1200);
+document.getElementById('clips').innerHTML=clipsHTML();
 </script>
 </body>
 </html>
