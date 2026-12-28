@@ -1,4 +1,4 @@
-const CACHE = 'alhamzi-library-v72';
+const CACHE = 'alhamzi-library-v73';
 const ASSETS = [
   './',
   './index.html',
@@ -6,6 +6,7 @@ const ASSETS = [
   './library6.html',
   './library7.html',
   './gallery6.html',
+  './gallery7.html',
   './library-v2.html',
   './library-v3.html',
   './library.js',
@@ -134,6 +135,7 @@ self.addEventListener('fetch', event => {
     path.endsWith('/library6.html') ||
     path.endsWith('/library7.html') ||
     path.endsWith('/gallery6.html') ||
+    path.endsWith('/gallery7.html') ||
     path.endsWith('/library-v2.html') ||
     path.endsWith('/library-v3.html') ||
     path.endsWith('.js') ||
@@ -148,7 +150,7 @@ self.addEventListener('fetch', event => {
     path.endsWith('/');
   if (freshFirst) {
     event.respondWith(
-      fetch(event.request)
+      fetch(event.request, { cache: 'no-store' })
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
