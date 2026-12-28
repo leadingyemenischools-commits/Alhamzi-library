@@ -60,14 +60,14 @@ footer{text-align:center;color:#666;padding:22px;font-size:13px}
 </div>
 <script>
 const files=[
-"٢٠٢٦١٢٢٥_١٨٤١٣٥.png","٢٠٢٦١٢٢٥_١٨٤٣١٤.png","٢٠٢٦١٢٢٥_١٨٤٤٤٩.png","٢٠٢٦١٢٢٥_١٨٣٨٥٢.png",
+"٢٠٢٦١٢٢٥_١٨٢٨٥٢.png","٢٠٢٦١٢٢٥_١٨٤١٣٥.png","٢٠٢٦١٢٢٥_١٨٤٢١٤.png","٢٠٢٦١٢٢٥_١٨٤٤٤٩.png",
 "٢٠٢٦١٢٢٥_١٨٤٦١٣.png","٢٠٢٦١٢٢٥_١٨٤٧٣٤.png","٢٠٢٦١٢٢٥_١٨٤٩٠٠.png","٢٠٢٦١٢٢٥_١٨٥٠٠٢.png",
-"٢٠٢٦١٢٢٥_١٨٥١٥٤.png","٢٠٢٦١٢٢٥_١٨٥٣٣٥.png","٢٠٢٦١٢٢٥_١٨٥٤٥٠.png","٢٠٢٦١٢٢٥_١٨٥٦٠٩.png"
+"٢٠٢٦١٢٢٥_١٨٥١٥٤.png","٢٠٢٦١٢٢٥_١٨٥٢٣٥.png","٢٠٢٦١٢٢٥_١٨٥٤٥٠.png","٢٠٢٦١٢٢٥_١٨٥٦٠٩.png"
 ];
 const total=files.length;
 const base='cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/';
 const orig=i=>'https://'+base+encodeURIComponent(files[i]);
-const thumb=i=>'https://wsrv.nl/?url='+base+encodeURIComponent(files[i])+'&w=400&h=400&fit=cover&output=jpg';
+const thumb=i=>'https://wsrv.nl/?url='+encodeURIComponent(base+files[i])+'&w=400&h=400&fit=cover&output=jpg';
 let current=0,timer=null,thumbsDone=false,loaded=0;
 const grid=document.getElementById('grid');
 const thumbs=document.getElementById('thumbs');
