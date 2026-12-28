@@ -3,20 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>المكتبة</title>
+<title>📚 مكتبة الحمزي الإلكترونية</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="📚 مكتبة الحمزي الإلكترونية">
+<meta property="og:description" content="🎧 القائمة الصوتية | 🖼️ معرض الصور | 📚 المنشورات">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/editor.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b3d2e}
+#head{text-align:center;padding:12px 8px 4px;background:#0b3d2e}
+#head img{width:84px;height:84px;object-fit:cover;border-radius:50%;border:3px solid #f5c542}
+#head h1{color:#f5c542;font-size:20px;margin:6px 0 2px}
+#head p{color:#fff;font-size:13px;margin:0}
 #top{position:sticky;top:0;z-index:20;background:#0b3d2e;padding:8px;display:flex;gap:8px;justify-content:center;border-bottom:2px solid #f5c542}
 #top button{background:#f5c542;color:#0b3d2e;border:0;border-radius:20px;padding:8px 14px;font-weight:bold;cursor:pointer}
-iframe{width:100%;height:calc(100vh - 50px);border:0;display:block;background:#fff}
+iframe{width:100%;height:calc(100vh - 190px);border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
 
+<div id="head">
+<img src="https://cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/editor.png" alt="المحرر">
+<h1>📚 مكتبة الحمزي الإلكترونية</h1>
+<p>المحرر: الشهيد الحمزي</p>
+</div>
+
 <div id="top">
 <button onclick="go('library5.html')">📚 المنشورات</button>
-<button onclick="go('library6.html')">🎧 الصوتيات</button>
-<button onclick="go('gallery6.html')">🖼️ المعرض</button>
+<button onclick="go('library6.html')">🎧 القائمة الصوتية</button>
+<button onclick="go('gallery6.html')">🖼️ معرض الصور</button>
 </div>
 
 <iframe id="frame" src="library5.html"></iframe>
