@@ -31,12 +31,18 @@ iframe{width:100%;height:calc(100vh - 190px);border:0;display:block;background:#
 <div id="top">
 <button onclick="go('library5.html')">📚 المنشورات</button>
 <button onclick="go('library6.html')">🎧 القائمة الصوتية</button>
-<button onclick="go('gallery6.html')">🖼️ معرض الصور</button>
+<button onclick="go('gallery7.html')">🖼️ معرض الصور</button>
 </div>
 
 <iframe id="frame" src="library5.html"></iframe>
 
 <script>
+// تجهيز صور المعرض في الخلفية عشان تطلع فورًا
+["٢٠٢٦١٢٢٥_١٨٢٨٥٢.png","٢٠٢٦١٢٢٥_١٨٤١٣٥.png","٢٠٢٦١٢٢٥_١٨٤٢١٤.png","٢٠٢٦١٢٢٥_١٨٤٤٤٩.png","٢٠٢٦١٢٢٥_١٨٤٦١٣.png","٢٠٢٦١٢٢٥_١٨٤٧٣٤.png","٢٠٢٦١٢٢٥_١٨٤٩٠٠.png","٢٠٢٦١٢٢٥_١٨٥٠٠٢.png","٢٠٢٦١٢٢٥_١٨٥١٥٤.png","٢٠٢٦١٢٢٥_١٨٥٢٣٥.png","٢٠٢٦١٢٢٥_١٨٥٤٥٠.png","٢٠٢٦١٢٢٥_١٨٥٦٠٩.png"].forEach(function(f){
+  var i=new Image();
+  i.src='https://wsrv.nl/?url='+encodeURIComponent('cdn.jsdelivr.net/gh/leadingyemenischools-commits/Alhamzi-library@main/'+f)+'&w=400&h=400&fit=cover&output=jpg';
+});
+
 // تفعيل الشغل بدون نت
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js')
